@@ -15,6 +15,7 @@
   --dim: #9a958d; /* quieter text */
   --faint: #3a3734; /* rules, and quiet fills */
   --hot: #ffe500; /* the one accent */
+  --red: #d3231c; /* stamp ink, only on yellow */
   --photo: #171514; /* behind a photo while it loads */
   --field: #151312; /* form fields */
   --hairline: #1d1b1a; /* the lines between table rows */

@@ -306,6 +306,14 @@ dt { color: var(--dim); }
 .lead dt { margin-bottom: 8px; font: 650 var(--text-xs)/1.4 var(--wide); letter-spacing: 0.05em; text-transform: uppercase; color: inherit; }
 .lead dd { margin: 0; font: 400 clamp(28px, 3vw, 38px)/1.08 var(--tall); text-wrap: balance; }
 .lead .credit { margin-top: auto; font-size: var(--text-xs); overflow-wrap: anywhere; }
+/* the show number, stamped by the end of the title. Multiplied like ink, so the black type stays black under it. */
+.lead > div { position: relative; }
+.seal { position: absolute; top: 14px; right: 12px; width: 136px; rotate: -12deg; fill: none; stroke: var(--red); mix-blend-mode: multiply; pointer-events: none; }
+.lead.bare .seal { right: 28px; }
+.lead .seal + p { margin-right: 124px; }
+.seal text { fill: var(--red); stroke: none; text-transform: uppercase; }
+.seal .ring { font: 700 17px var(--wide); }
+.seal .no { font: 400 66px var(--tall); text-transform: none; }
 .lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .lead :focus-visible { outline-color: var(--bg); }
 .note { margin-top: 12px; max-width: var(--measure-m); }
@@ -593,6 +601,9 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
   .lead { grid-template-columns: 1fr; }
   .lead > div { padding: 20px 16px 26px; }
   .lead .tile { order: -1; }
+  .lead h2 { font-size: min(46px, 12vw); }
+  .lead .seal + p { margin-right: 76px; }
+  .seal, .lead.bare .seal { top: 6px; right: 6px; width: min(84px, 21.5vw); }
   .lead dl, .lead.bare dl { grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-block: 26px; }
 }
 @media (max-width: 420px) {

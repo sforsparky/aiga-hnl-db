@@ -3,6 +3,7 @@
 // The pictures are mapped to yellow like the ones in scripts/world-images.mjs. A venue missing from venues.json gets none.
 import { Image } from 'astro:assets';
 import type { Show } from '@/data/shows';
+import Seal from './Seal.astro';
 import venues from '@/data/venues.json';
 const { show } = Astro.props as { show: Show };
 const pic = (venues as Record<string, { image: string; shows?: string; by: string; license: string; terms: string; source: string }>)[show.venue ?? ''];
@@ -11,6 +12,7 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/venues/
 <div class:list={['lead', { bare: !pic }]}>
   <div>
     <h2>Hawai‘i’s 5-O {show.year}</h2>
+    <Seal no={show.no} />
     <p>AIGA Honolulu’s design competition and awards show</p>
     <dl>
       {show.venue && <div><dt>Venue</dt><dd>{show.venue}</dd></div>}
@@ -19,5 +21,5 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/venues/
     </dl>
     {pic && <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, <a href={pic.terms} rel="license noopener">{pic.license}</a>. Cropped and recolored.</p>}
   </div>
-  {pic && <span class="tile"><Image src={pictures[`../assets/venues/${pic.image}.jpg`].default} alt={pic.shows ?? show.venue!} width={960} /></span>}
+  {pic && <span class="tile"><Image src={pictures[`../assets/venues/${pic.image}.jpg`].default} alt={pic.shows ?? show.venue!} width={960} loading="eager" /></span>}
 </div>
