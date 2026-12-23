@@ -33,6 +33,9 @@ for (const corner of [0, across - 1]) {
   if (photos[corner] && aim(photos[corner]) && swap > 0) [photos[corner], photos[swap]] = [photos[swap], photos[corner]];
 }
 const wall = Array.from({ length: across }, (_, c) => hung.filter((_, i) => i % across === c));
+// One or two photos near the middle, clear of the type, look like loose prints.
+const mid = Math.floor(across / 2);
+const loose = (c: number, r: number) => photos.length > 2 && r === 0 && (c === mid || (across === 5 && c === 3));
 const longest = (text: string) => Math.max(...text.split(' ').map((w) => w.length));
 
 // What search results and shared links say.
@@ -50,7 +53,7 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
 ---
 <Base title={title} trail={label} description={description} current={yr}>
   <div class="yearhead" slot="scene">
-    <div class="photos" aria-hidden="true">{wall.map((col, c) => <div style={`flex-grow:${wide[c]}`}>{col.map((src, r) => <span style={`flex-grow:${tall[c][r % 3]}`}>{typeof src === 'string' ? <b style={`--long:${longest(src)}`}>{src}</b> : <Image src={src} style={aim(src)} alt="" width={640} />}</span>)}</div>)}</div>
+    <div class="photos" aria-hidden="true">{wall.map((col, c) => <div style={`flex-grow:${wide[c]}`}>{col.map((src, r) => <span class:list={{ snap: loose(c, r), left: c === mid }} style={`flex-grow:${tall[c][r % 3]}`}>{typeof src === 'string' ? <b style={`--long:${longest(src)}`}>{src}</b> : <Image src={src} style={aim(src)} alt="" width={640} />}</span>)}</div>)}</div>
     <div class="title">
       <div class="name"><h1>{label}</h1>
       <p class="scrawl">{sum.replaceAll(' ', '\u00a0').replace('\u00a0&', ' &')}</p></div>
@@ -71,15 +74,18 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
     </nav>
   )}
   {show && (
-    <Band title="Hawai‘i’s 5-O Winners" id="winners">
-      <dl class="facts" slot="lead">
-        <div><dt>Show</dt><dd>No. {show.show.no}</dd></div>
-        {show.show.venue && <div><dt>Venue</dt><dd>{show.show.venue}</dd></div>}
-        <div><dt>Judges</dt>{show.show.judges.map((j) => <dd>{j}</dd>)}</div>
-        <div><dt>President</dt><dd>{show.show.president}</dd></div>
-      </dl>
+    <Band title="The Winners" id="winners">
+      <div class="lead" slot="lead">
+        <h2>Hawai‘i’s 5-O {yr}</h2>
+        <p>AIGA Honolulu’s design competition and awards show</p>
+        <dl>
+          {show.show.venue && <div><dt>Venue</dt><dd>{show.show.venue}</dd></div>}
+          <div><dt>Judges</dt>{show.show.judges.map((j) => <dd>{j}</dd>)}</div>
+          <div><dt>President</dt><dd>{show.show.president}</dd></div>
+        </dl>
+      </div>
       <Fragment slot="rail">
-        <p>The chapter’s design competition. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
+        <p><b class="hot">Yellow</b> awards were the judges’ top picks.</p>
         <p><a href="/winners/">Search Every Show</a></p>
       </Fragment>
       <Show {...show} alone />
