@@ -117,6 +117,7 @@ const boards = [
 
 <script>
   import { capsule, type Plot } from '@/components/capsule';
+  import { grow } from '@/components/grow';
 
   const $ = <T extends HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
   const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -150,4 +151,6 @@ const boards = [
   };
   for (const b of boardBtns) b.addEventListener('click', () => showBoard(b.dataset.board!));
   showBoard('all');
+
+  grow($('.sums dd, .board li'));
 </script>

@@ -138,7 +138,7 @@ h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppe
 .capsule canvas { height: 360px; touch-action: pan-y; }
 .layers { position: absolute; left: 0; top: 0; bottom: 0; width: 108px; display: grid; background: var(--bg); }
 .layers a { display: flex; color: inherit; align-items: center; justify-content: space-between; padding-inline: 10px; font: 400 27px/1 var(--tall); }
-.layers small { font: 500 12.5px/1 var(--wide); }
+.layers small { font: 500 12.5px/1 var(--wide); text-align: right; }
 .layers [data-state='lost'] { color: var(--dim); }
 @media (hover: hover) { .layers a:hover { text-decoration: none; } }
 .layers [data-on] { background: var(--hot); color: var(--bg); }
@@ -311,6 +311,12 @@ tr:target { outline: 2px solid var(--hot); outline-offset: 2px; }
 .board b { text-align: right; font-weight: 400; color: var(--hot); }
 .bar { height: 13px; background: repeating-linear-gradient(-45deg, var(--faint) 0 1px, transparent 1px 4px); }
 .bar i { display: block; height: 100%; background: var(--grain), var(--hot); filter: url(#ink); }
+/* statistics grow in on the first look: see grow.ts. The bar is uncovered, not stretched, so its rough edge holds still */
+[data-grow] .bar i { clip-path: inset(-6px); transition: clip-path 700ms var(--out) var(--wait); }
+@media screen {
+  dd[data-grow='out'], [data-grow='out'] b { opacity: 0; }
+  [data-grow='out'] .bar i { clip-path: inset(-6px 100% -6px -6px); }
+}
 @media (hover: hover) { .board a:hover { text-decoration: none; } }
 @media (hover: hover) { .board a:hover .bar i { background-color: var(--bone); } }
 
