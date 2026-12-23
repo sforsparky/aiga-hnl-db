@@ -33,6 +33,7 @@ const found = shows.filter((s) => s.list.length).length;
 </Base>
 
 <script>
+  import { fold } from '@/components/fold';
   const $ = <T extends HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
   const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
   const q = one<HTMLInputElement>('#q');
@@ -41,7 +42,7 @@ const found = shows.filter((s) => s.list.length).length;
   let tier = 'all';
 
   function apply() {
-    const term = q.value.trim().toLowerCase(), narrowed = term !== '' || tier !== 'all';
+    const term = fold(q.value.trim()), narrowed = term !== '' || tier !== 'all';
     let shown = 0;
     for (const sec of shows) {
       let hits = 0;
@@ -49,7 +50,7 @@ const found = shows.filter((s) => s.list.length).length;
         tr.hidden = !((tier === 'all' || tr.dataset.tier === tier) && (!term || tr.dataset.s!.includes(term)));
         if (!tr.hidden) hits++;
         const team = tr.querySelector<HTMLDetailsElement>('.team'); // open the credits when that's where the name was found
-        if (team) team.open = term !== '' && team.querySelector('dl')!.textContent!.toLowerCase().includes(term);
+        if (team) team.open = term !== '' && fold(team.querySelector('dl')!.textContent!).includes(term);
       }
       sec.hidden = narrowed && !hits;
       shown += hits;

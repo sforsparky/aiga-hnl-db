@@ -1,6 +1,7 @@
 ---
 // One show: its facts and its award list. `alone` is for the year's own page, which already has the year, the facts and the photos.
 import { Image } from 'astro:assets';
+import { fold } from './fold';
 import type { ImageMetadata } from 'astro';
 import Album from './Album.astro';
 import type { shows } from '@/data/archive';
@@ -57,7 +58,7 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/books/*
       </thead>
       <tbody>
         {list.map((r, i) => (
-          <tr id={alone ? `w${i + 1}` : undefined} data-tier={r.tier} data-s={[r.t, r.f, r.firm, r.c, r.p, r.a, ...(r.team ?? []).flat()].filter(Boolean).join(' ').toLowerCase()}>
+          <tr id={alone ? `w${i + 1}` : undefined} data-tier={r.tier} data-s={fold([r.t, r.f, r.firm, r.c, r.p, r.a, ...(r.team ?? []).flat()].filter(Boolean).join(' '))}>
             <td class="t">{r.t}{r.n && <small>{r.n}</small>}
               {r.team && (
                 <details class="team">
