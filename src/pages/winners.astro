@@ -1,0 +1,74 @@
+---
+import Base from '@/layouts/Base.astro';
+import Show from '@/components/Show.astro';
+import { rows, shows } from '@/data/archive';
+const found = shows.filter((s) => s.list.length).length;
+---
+<Base title="Every 5-O Winner" description={`Search ${rows.length} winners of Hawai‘i’s 5-O, AIGA Honolulu’s design competition, from 2001 to 2017.`}>
+  <Fragment slot="title">
+    <h1>5-O Winners</h1>
+    <div>
+      <p>Hawai‘i’s 5-O was the chapter’s design competition, from the first show in 2001 to the tenth in 2017.</p>
+      <p class="inside">{rows.length} awards from {found} of {shows.length} shows</p>
+    </div>
+  </Fragment>
+
+  <section class="band wrap" id="winners">
+    <div class="rail">
+      <h2>Search Every Show</h2>
+      <p>Try a studio, a client, a printer or a project. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
+    </div>
+    <div class="body">
+      <div class="tools" id="tools" hidden>
+        <div class="tabs" id="tiers" role="group" aria-label="Award type">
+          <button type="button" data-tier="all">Everything</button>
+          <button type="button" data-tier="top">Top Picks</button>
+          <button type="button" data-tier="student">Students</button>
+        </div>
+        <label class="search"><span class="vh">Search every show</span>
+          <input type="search" id="q" placeholder="search every show" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+      <p class="dim count" id="count" aria-live="polite"></p>
+      {shows.toReversed().map((s) => <Show {...s} />)}
+      <p id="none" hidden>No award matches that. Try a studio, a client or a printer.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const $ = <T extends HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
+  const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const q = one<HTMLInputElement>('#q');
+  const shows = $('.show'), tiers = $<HTMLButtonElement>('#tiers button');
+  const total = $('.show tbody tr').length;
+  let tier = 'all';
+
+  function apply() {
+    const term = q.value.trim().toLowerCase(), narrowed = term !== '' || tier !== 'all';
+    let shown = 0;
+    for (const sec of shows) {
+      let hits = 0;
+      for (const tr of sec.querySelectorAll<HTMLElement>('tbody tr')) {
+        tr.hidden = !((tier === 'all' || tr.dataset.tier === tier) && (!term || tr.dataset.s!.includes(term)));
+        if (!tr.hidden) hits++;
+        const team = tr.querySelector<HTMLDetailsElement>('.team'); // open the credits when that's where the name was found
+        if (team) team.open = term !== '' && team.querySelector('dl')!.textContent!.toLowerCase().includes(term);
+      }
+      sec.hidden = narrowed && !hits;
+      shown += hits;
+    }
+    one('#none').hidden = shown > 0;
+    one('#count').textContent = `${shown} of ${total} awards`;
+    for (const b of tiers) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
+  }
+  for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; apply(); });
+  q.addEventListener('input', () => {
+    const term = q.value.trim();
+    history.replaceState(null, '', term ? `?${new URLSearchParams({ q: term })}` : location.pathname);
+    apply();
+  });
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  one('#tools').hidden = false;
+  apply();
+</script>

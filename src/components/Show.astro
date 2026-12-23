@@ -1,0 +1,61 @@
+---
+// One show: its facts and its award list. `alone` is for the year's own page, which already has the year and photos.
+import Album from './Album.astro';
+import type { shows } from '@/data/archive';
+const { show, list, alone = false } = Astro.props as (typeof shows)[number] & { alone?: boolean };
+const hasClient = list.some((r) => r.c), hasPrinter = list.some((r) => r.p);
+---
+<article class="show">
+  {alone
+    ? <p><em class={`stamp ${show.state}`}>{show.status}</em></p>
+    : <h3><a href={`/${show.year}/`}>{show.year}</a> <em class={`stamp ${show.state}`}>{show.status}</em></h3>}
+  {!alone && show.album && <div class="shots"><Album ids={[show.album]} of={`${show.year} show`} /></div>}
+  <dl>
+    <div><dt>show</dt><dd>No. {show.no}{show.venue && `, ${show.venue}`}</dd></div>
+    <div><dt>judges</dt><dd>{show.judges.join(', ')}</dd></div>
+    <div><dt>president</dt><dd>{show.president}</dd></div>
+    {show.sources.length > 0 && (
+      <div>
+        <dt>source</dt>
+        <dd>
+          {show.sources.map((s, i) => (
+            <Fragment>{i > 0 && ', '}{s.href ? <a href={s.href} rel="noopener">{s.label}</a> : s.label}</Fragment>
+          ))}
+        </dd>
+      </div>
+    )}
+  </dl>
+  {show.book && <p class="book"><a class="btn" href={show.book.href} target="_blank">Open the {show.year} Winners Book</a> <span class="dim">PDF, {show.book.size}. Contributed by {show.book.link ? <a href={show.book.link} rel="noopener">{show.book.by}</a> : show.book.by}</span></p>}
+  {show.note && <p class="dim note">{show.note}</p>}
+  {list.length > 0 ? (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Studio or Designer</th>
+          {(hasClient || hasPrinter) && <th scope="col">{hasClient && hasPrinter ? 'Client / Printer or Site' : hasClient ? 'Client' : 'Printer or Site'}</th>}
+          <th scope="col">Award</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.map((r, i) => (
+          <tr id={alone ? `w${i + 1}` : undefined} data-tier={r.tier} data-s={[r.t, r.f, r.firm, r.c, r.p, r.a, ...(r.team ?? []).flat()].filter(Boolean).join(' ').toLowerCase()}>
+            <td class="t">{r.t}{r.n && <small>{r.n}</small>}
+              {r.team && (
+                <details class="team">
+                  <summary>Team<span class="vh"> for {r.t}</span></summary>
+                  <dl>{r.team.map(([role, names]) => <div><dt>{role}</dt><dd>{names}</dd></div>)}</dl>
+                </details>
+              )}
+            </td>
+            <td>{r.f || <i>credit missing</i>}</td>
+            {(hasClient || hasPrinter) && <td>{r.c}{r.c && r.p && <br />}{r.p}</td>}
+            <td class="a">{r.a}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <p class="note"><a href="/add/" data-kind="Winners List or Book">Have the list? Send it in.</a></p>
+  )}
+</article>

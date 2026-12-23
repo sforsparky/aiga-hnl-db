@@ -1,0 +1,45 @@
+// Guards the hand-edited data: known totals, complete rows, and nothing private.
+import { existsSync, readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const text = readFileSync(new URL('../src/data/winners.json', import.meta.url), 'utf8');
+const rows = JSON.parse(text);
+const EXPECTED = { 2001: 5, 2002: 8, 2003: 56, 2005: 61, 2007: 66, 2011: 20, 2013: 54, 2015: 51, 2017: 53 }; // update when records are added
+const counts = {};
+for (const r of rows) {
+  assert(r.t && r.a && Number.isInteger(r.y), `Incomplete row: ${JSON.stringify(r)}`);
+  for (const pair of r.team ?? []) assert(pair.length === 2 && pair.every((s) => s && s === s.trim()), `Bad credit on ${r.t}: ${pair}`);
+  counts[r.y] = (counts[r.y] ?? 0) + 1;
+}
+assert.deepEqual(counts, EXPECTED);
+assert(!/@|docs\.google|mail\.google/.test(text), 'Email address or private link in winners.json');
+
+// Events: real dates, and every album has a cover and a photo count.
+const { EVENTS, SHOWS } = await import('../src/data/shows.ts');
+const albums = JSON.parse(readFileSync(new URL('../src/data/albums.json', import.meta.url), 'utf8'));
+for (const [date, name, , , , ids = []] of EVENTS) {
+  assert(name && (date === '' || (/^\d{4}(-\d\d(-\d\d)?)?$/.test(date) && !Number.isNaN(Date.parse(date)))), `Bad event: ${date} ${name}`);
+  for (const id of ids) assert(albums[id] && existsSync(new URL(`../src/assets/albums/${id}.jpg`, import.meta.url)), `No cover for album ${id}`);
+}
+assert.deepEqual(EVENTS.map((e) => e[0] || '9'), EVENTS.map((e) => e[0] || '9').sort(), 'Events out of date order');
+for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../public${s.book.href}`, import.meta.url)), `No Winners Book saved for ${s.year}`);
+for (const s of SHOWS) assert(!s.album || albums[s.album], `Unknown album on the ${s.year} show`);
+assert(!/@[a-z]|\d{3}[-.]\d{4}/i.test(JSON.stringify(EVENTS)), 'Email address or phone number in the events');
+// Design news: every dated year has one story, with a title, a note and a Wikipedia page.
+const world = JSON.parse(readFileSync(new URL('../src/data/world.json', import.meta.url), 'utf8'));
+const years = [...new Set([...SHOWS.map((s) => String(s.year)), ...EVENTS.map((e) => e[0].slice(0, 4))])].filter(Boolean).sort();
+assert.deepEqual(Object.keys(world), years, 'Years in world.json');
+for (const [yr, c] of Object.entries(world)) assert(c.length === 3 && c.every((s) => s && s === s.trim()) && !/\s/.test(c[2]), `Bad design news in ${yr}`);
+// Their pictures: one for each story, saved, with the credit its license asks for.
+const pictures = JSON.parse(readFileSync(new URL('../src/data/world-images.json', import.meta.url), 'utf8'));
+assert.deepEqual(Object.keys(pictures).sort(), Object.values(world).map((c) => c[2]).sort(), 'Pictures in world-images.json');
+for (const [page, p] of Object.entries(pictures)) {
+  assert(p.by && p.license && p.image && /^https:\/\/commons\.wikimedia\.org\//.test(p.source), `Bad picture credit: ${page}`);
+  assert(existsSync(new URL(`../src/assets/world/${p.image}.jpg`, import.meta.url)), `No picture saved for ${page}`);
+}
+// The updates log: real dates, newest first, and no private details.
+const { UPDATES } = await import('../src/data/updates.ts');
+for (const u of UPDATES) assert(/^\d{4}-\d\d-\d\d$/.test(u.date) && !Number.isNaN(Date.parse(u.date)) && u.what && u.more, `Bad update: ${u.what}`);
+assert.deepEqual(UPDATES.map((u) => u.date), UPDATES.map((u) => u.date).sort().reverse(), 'Updates out of date order');
+assert(!/@/.test(JSON.stringify(UPDATES)), 'Email address in the updates');
+console.log(`${rows.length} awards and ${EVENTS.length} events OK`);

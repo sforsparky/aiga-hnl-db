@@ -1,0 +1,24 @@
+---
+// The picture shown when someone shares a link: the home masthead, cropped to 1200 by 630.
+// It only exists in `npm run dev`, at /og/card: see the README to print it again.
+import Base from '@/layouts/Base.astro';
+import Mosaic from '@/components/Mosaic.astro';
+export const getStaticPaths = () => (import.meta.env.DEV ? [{ params: { card: 'card' } }] : []);
+---
+<Base description="">
+  <div class="yearhead front" slot="scene">
+    <Mosaic />
+    <div class="title">
+      <h1><span><b>AIGA Honolulu</b></span> <span><b>Time Capsule</b></span></h1>
+    </div>
+  </div>
+</Base>
+<style is:global>
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  body > :is(main, footer), .mast, astro-dev-toolbar { display: none !important; }
+  .yearhead.front { height: 630px; }
+  .front .title { padding: 0 48px 48px; }
+  .front h1 { font-size: 204px; }
+  .front h1 span + span { margin-top: -5px; } /* closes the rough seam, which reads as a glitch at thumbnail size */
+  .front .photos::before { background: #0b0a0a40; } /* no menu or intro here to darken the photos for */
+</style>

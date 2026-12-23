@@ -1,0 +1,4 @@
+---
+const { back } = Astro.props as { back?: boolean };
+---
+<svg class="arrow" viewBox="0 0 48 32" aria-hidden="true"><path d={back ? 'M46 16H4M17 3 4 16l13 13' : 'M2 16h42M31 3l13 13-13 13'} /></svg>

@@ -1,0 +1,138 @@
+---
+import Base from '@/layouts/Base.astro';
+import Show from '@/components/Show.astro';
+import { Image } from 'astro:assets';
+import Arrow from '@/components/Arrow.astro';
+import Dial from '@/components/Dial.astro';
+import Album from '@/components/Album.astro';
+import world from '@/data/world.json';
+import worldImages from '@/data/world-images.json';
+import { YEARS, UNDATED, count, aim, photosIn } from '@/data/archive';
+
+export const getStaticPaths = () => YEARS.map((y, i) => ({ params: { year: y.yr }, props: { ...y, prev: YEARS[i - 1], next: YEARS[i + 1] } }));
+type Year = (typeof YEARS)[number];
+const { yr, label, show, events, prev, next } = Astro.props as Year & { prev?: Year; next?: Year };
+
+const [news, note, page] = (world as Record<string, string[]>)[yr] ?? []; // [title, note, Wikipedia page]
+const pic = (worldImages as Record<string, { image: string; shows?: string; by: string; license: string; terms?: string; source: string }>)[page];
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/world/*.jpg', { eager: true });
+const won = show?.list.length ?? 0;
+const sum = [won && count(won, 'award'), events.length && count(events.length, 'event')].filter(Boolean).join(' & ');
+const photos = photosIn(events);
+// Behind the year: columns of uneven width, each split at its own heights. Every column fills, whatever the photo count.
+const wide = [1.3, 0.8, 1.55, 1, 1.2], tall = [[5, 3, 4], [2.6, 4, 3], [4, 5, 2.6], [3, 2.4, 5], [5, 4, 2.6]];
+// A year with no photos gets its events set as posters instead. When a name repeats, its subtitle tells them apart.
+const posters = photos.length ? [] : events.map(([, name, sub]) => (sub && events.filter((e) => e[1] === name).length > 1 ? sub : name));
+const hung = photos.length ? photos : posters;
+const across = Math.min(5, Math.ceil(hung.length / (hung.length > 3 ? 2 : 1)));
+// The header's yellow boxes sit on the top corners, so those go to photos with nobody to cover: ones with no crop to aim.
+for (const corner of [0, across - 1]) {
+  const swap = photos.findIndex((p, i) => !aim(p) && i !== 0 && i !== across - 1);
+  if (photos[corner] && aim(photos[corner]) && swap > 0) [photos[corner], photos[swap]] = [photos[swap], photos[corner]];
+}
+const wall = Array.from({ length: across }, (_, c) => hung.filter((_, i) => i % across === c));
+const longest = (text: string) => Math.max(...text.split(' ').map((w) => w.length));
+
+// What search results and shared links say.
+const and = (names: string[]) => new Intl.ListFormat('en-US').format(names);
+const held = events.length ? count(events.length, 'AIGA Honolulu event') : '';
+const names = and([...new Set(events.map((e) => e[1]))].slice(0, 3));
+const title = yr === UNDATED ? 'Events Without a Date' : show ? `Hawai‘i’s 5-O ${yr}: ${won ? 'Winners' : 'Winners Wanted'}${held && ' & Events'}` : `${yr} Events`;
+const description = !show
+  ? `${held} ${yr === UNDATED ? 'nobody has dated yet' : `from ${yr}`}, including ${names}.`
+  : won
+    ? `${count(won, 'award')} from Hawai‘i’s 5-O ${yr}, AIGA Honolulu’s design competition${show.show.judges.length ? `, judged by ${and(show.show.judges)}` : ''}.${held && ` Plus ${count(events.length, 'chapter event')} from that year.`}`
+    : `The winners list from Hawai‘i’s 5-O ${yr}, AIGA Honolulu’s design competition, couldn’t be found online. Have a copy?${held && ` Plus ${count(events.length, 'chapter event')} from that year.`}`;
+// Dates known only to the month show just the month.
+const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 ? `${iso}-15` : iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: iso.length < 10 ? undefined : 'numeric', timeZone: 'UTC' });
+---
+<Base title={title} trail={label} description={description} current={yr}>
+  <div class="yearhead" slot="scene">
+    <div class="photos" aria-hidden="true">{wall.map((col, c) => <div style={`flex-grow:${wide[c]}`}>{col.map((src, r) => <span style={`flex-grow:${tall[c][r % 3]}`}>{typeof src === 'string' ? <b style={`--long:${longest(src)}`}>{src}</b> : <Image src={src} style={aim(src)} alt="" width={640} />}</span>)}</div>)}</div>
+    <div class="title">
+      <div class="name"><h1>{label}</h1>
+      <p class="scrawl">{sum.replaceAll(' ', '\u00a0').replace('\u00a0&', ' &')}</p></div>
+      {show && !won && <p class="lost">We couldn’t find the {yr} winners online. <a href="/add/" data-kind="Winners List or Book">Got the list? Add it.</a></p>}
+      {posters.length > 0 && yr !== UNDATED && <p class="lost">No photos from {yr} yet. <a href="/add/" data-kind="Photo">Got some? Add them.</a></p>}
+    </div>
+    <Dial current={yr} />
+  </div>
+
+  <div class="pane">
+  {show && events.length > 0 && (
+    <nav class="hop" aria-label="On this page">
+      <div class="wrap tabs">
+        <a href="#winners">5-O Winners <small class={won ? undefined : 'wide-only'}>{won || 'Not Online'}</small></a>
+        <a href="#events">Past Events <small>{events.length}</small></a>
+      </div>
+    </nav>
+  )}
+  {show && (
+    <section class="band wrap" id="winners">
+      <div class="rail">
+        <h2>Hawai‘i’s 5-O Winners</h2>
+        <p>The chapter’s design competition. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
+        <p><a href="/winners/">Search Every Show</a></p>
+      </div>
+      <div class="body">
+        <Show {...show} alone />
+      </div>
+    </section>
+  )}
+
+  {events.length > 0 && (
+    <section class="band wrap" id="events">
+      <div class="rail">
+        <h2>Past Events</h2>
+        {events.some((e) => e[5]) && <p>Each photo opens its full gallery on the chapter’s <a href="https://www.flickr.com/photos/aigahonolulu/albums/" rel="noopener">Flickr</a>, in a new tab.</p>}
+        {yr === UNDATED && <p>Know when one of these happened? <a href="/add/" data-kind="Correction">Tell us.</a></p>}
+      </div>
+      <div class="body">
+        <ul class="events">
+          {events.map(([date, name, sub, venue, who, albums]) => (
+            <li>
+              <span class="dim">{day(date)}</span>
+              <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue) && <small>{[who, venue].filter(Boolean).join(', ')}</small>}</span>
+              {albums && <span class="shots"><Album ids={albums} of={[name, sub].filter(Boolean).join(', ')} /></span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {news && (
+    <section class="world wrap">
+      <span class="tile"><Image src={pictures[`../assets/world/${pic.image}.jpg`].default} alt={pic.shows ?? news} width={960} loading="lazy" /></span>
+      <div>
+        <h2>Meanwhile, in Design</h2>
+        <h3>{news}</h3>
+        <p>{note}</p>
+        <a class="more" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener">Read More on Wikipedia</a>
+        <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, {pic.terms ? <a href={pic.terms} rel="license noopener">{pic.license}</a> : pic.license}. Cropped and recolored.</p>
+      </div>
+    </section>
+  )}
+
+  <nav class="pager wrap" aria-label="More years">
+    {prev && <a href={`/${prev.yr}/`} rel="prev"><Arrow back /><span><small>Previous</small>{prev.label}</span></a>}
+    {next && <a href={`/${next.yr}/`} rel="next"><span><small>Next</small>{next.label}</span><Arrow /></a>}
+  </nav>
+  </div>
+</Base>
+
+<script>
+  import { dial } from '@/components/dial';
+
+  dial();
+
+  // The switch marks the section you are reading. Looked up each time, since the timeline swaps the page's content.
+  const mark = () => {
+    const events = document.querySelector('main > .pane:not([inert]) #events');
+    const on = events && events.getBoundingClientRect().top < innerHeight / 2 ? 1 : 0;
+    document.querySelectorAll('.pane:not([inert]) .hop a').forEach((a, i) => (i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('year', mark);
+  mark();
+</script>

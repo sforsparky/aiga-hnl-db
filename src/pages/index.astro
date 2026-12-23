@@ -1,0 +1,173 @@
+---
+import Base from '@/layouts/Base.astro';
+import Jump from '@/components/Jump.astro';
+import Mosaic from '@/components/Mosaic.astro';
+import { EVENTS } from '@/data/shows';
+import albums from '@/data/albums.json';
+import { rows, shows } from '@/data/archive';
+
+const description =
+  'An unofficial archive of AIGA Honolulu: the winners of Hawai‘i’s 5-O design show from 2001 to 2017, and the chapter’s events and photos from 1996 to 2022.';
+const found = shows.filter((s) => s.list.length).length;
+const sums = [
+  [rows.length, 'awards'],
+  [`${found}/${shows.length}`, 'winners lists'],
+  [EVENTS.length, 'events'],
+  [Object.values(albums).reduce((n, a) => n + a.n, 0).toLocaleString('en-US'), 'photos on Flickr'],
+];
+const plots = shows.toReversed().map(({ show, list }) => ({
+  year: String(show.year),
+  sheets: list.map((r, i) => ({ title: r.t, by: r.f || 'credit missing', top: r.tier === 'top', href: `/${show.year}/#w${i + 1}` })),
+}));
+
+// Studio counts. Student work is left out so schools don't crowd the studios, and printing
+// awards are left out because they mostly repeat a piece that already won for design.
+const tally = new Map<string, { all: number; top: number }>();
+for (const r of rows) {
+  if (!r.firm || r.tier === 'student' || /Printing|Print Excellence/.test(r.a)) continue;
+  const t = tally.get(r.firm) ?? { all: 0, top: 0 };
+  t.all++;
+  if (r.tier === 'top') t.top++;
+  tally.set(r.firm, t);
+}
+const board = (key: 'all' | 'top') =>
+  [...tally]
+    .map(([firm, t]) => ({ firm, n: t[key] }))
+    .filter((f) => f.n > 0)
+    .sort((a, b) => b.n - a.n || a.firm.localeCompare(b.firm))
+    .filter((f, _, all) => f.n >= Math.max(2, all[11]?.n ?? 0)); // about a dozen, never splitting a tie
+const boards = [
+  { key: 'all', label: 'All Awards', list: board('all') },
+  { key: 'top', label: 'Top Picks Only', list: board('top') },
+];
+---
+<Base description={description}>
+  <div class="yearhead front" slot="scene">
+    <Mosaic />
+    <div class="title">
+      <h1><span><b>AIGA Honolulu</b></span> <span><b>Time Capsule</b></span></h1>
+      <div><p>An unofficial archive of the chapter’s talks, print tours, portfolio shows, parties and design competition, 1996 to 2022. Pick a year to look inside, then add something of your own.</p></div>
+    </div>
+  </div>
+
+  <section class="about wrap" id="about">
+    <h2>What’s in Here</h2>
+    <p class="found">AIGA Honolulu put on talks, workshops, print tours, portfolio shows and a design competition. Its website went offline and took the records with it. This is what has been recovered so far.</p>
+    <dl class="sums">
+      {sums.map(([n, what]) => <div><dt>{what}</dt><dd>{n}</dd></div>)}
+    </dl>
+    <div class="next">
+      <p>The winners of Hawai‘i’s 5-O, the chapter’s design competition, and the events and photos around it. <a href="/winners/">Search Every Winner</a></p>
+      <a class="btn" href="/add/">Add Something</a>
+    </div>
+  </section>
+
+  <section id="years">
+    <h2 class="vh">Browse by Year</h2>
+    <Jump />
+  </section>
+
+  <section class="band wrap" id="studios">
+    <div class="rail">
+      <h2>Most Awarded</h2>
+      <p><mark>{boards[0].list[0].n}</mark> awards went to {boards[0].list[0].firm}, the most in the lists found so far.</p>
+      <p>Student and printing awards are left out, and different spellings of one studio count as one.</p>
+    </div>
+    <div class="body">
+      <div class="tabs" id="boards" role="group" aria-label="Count by" hidden>
+        {boards.map((b) => <button type="button" data-board={b.key}>{b.label}</button>)}
+      </div>
+      {boards.map((b) => (
+        <div class="board" data-board={b.key}>
+          <h3 class="vh">{b.label}</h3>
+          <ol>
+            {b.list.map((f) => (
+              <li>
+                <a href={`/winners/?${new URLSearchParams({ q: f.firm })}`}>
+                  <span>{f.firm}</span>
+                  <span class="bar"><i style={`width:${(f.n / b.list[0].n) * 100}%`}></i></span>
+                  <b>{f.n}</b>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band wrap" id="missing">
+    <div class="rail">
+      <h2>Still Missing</h2>
+      <p>If any of this sits on your shelf or an old hard drive, send it in. Stories count too.</p>
+      <p><a class="btn" href="/add/">Send It In</a></p>
+    </div>
+    <div class="body">
+      <ul class="gaps">
+        <li><b>2009</b> The whole winners list.</li>
+        <li><b>2011</b> The other 45 of the 65 recognized pieces.</li>
+        <li><b>2001 & 2002</b> Everything below the top picks.</li>
+        <li><b>2015</b> Two winners, and the credits for two more.</li>
+        <li><b>Winners Books</b> Any year except 2007, scanned or photographed.</li>
+        <li><b>Everything Else</b> Posters, newsletters and stories from any year, and photos from before 2006.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wrap" id="capsule" hidden>
+    <div class="rail">
+      <h2>The Time Capsule</h2>
+      <p>Every sheet is one award from Hawai‘i’s 5-O. <b class="hot">Yellow</b> ones were the judges’ top picks. Point at a year to look inside.</p>
+      <p class="inside" id="inside" aria-live="polite"></p>
+    </div>
+    <div class="body">
+      <div class="capsule">
+        <canvas aria-hidden="true"></canvas>
+        <nav class="layers" aria-label="Shows by year, newest at the surface">
+          {shows.toReversed().map(({ show, list }) => (
+            <a href={`/${show.year}/`} data-year={show.year} data-state={show.state}><span>{show.year}</span> <small>{list.length || 'Not online'}</small></a>
+          ))}
+        </nav>
+        <div class="tip" aria-hidden="true" hidden></div>
+      </div>
+    </div>
+    <script is:inline type="application/json" id="plots" set:html={JSON.stringify(plots).replaceAll('<', '\\u003c')} />
+  </section>
+</Base>
+
+<script>
+  import { capsule, type Plot } from '@/components/capsule';
+
+  const $ = <T extends HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
+  const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const press = (list: HTMLButtonElement[], key: string, val: string) => {
+    for (const b of list) b.setAttribute('aria-pressed', String(b.dataset[key] === val));
+  };
+
+  // ---------- the header's own site title, back once the big one has scrolled under it ----------
+  new IntersectionObserver(([e]) => one('.mast').classList.toggle('docked', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px' }).observe(one('.front h1'));
+
+  // ---------- the capsule: point at a year to look inside, click to open its page ----------
+  const plots: Plot[] = JSON.parse(one('#plots').textContent!);
+  for (const id of ['#capsule', '#boards']) one(id).hidden = false;
+  const fill = capsule(one<HTMLCanvasElement>('#capsule canvas'), one('.layers'), one('#capsule .tip'), plots, (s) => { location.href = s.href; });
+  const layers = $<HTMLAnchorElement>('.layers a');
+  function show(year: string) {
+    const n = plots.find((p) => p.year === year)!.sheets.length;
+    for (const a of layers) a.toggleAttribute('data-on', a.dataset.year === year);
+    fill(year);
+    const a = Object.assign(document.createElement('a'), { href: `/${year}/`, textContent: `Open ${year}` });
+    one('#inside').replaceChildren(n ? `${year}: ${n} awards inside. ` : `${year}: the winners list isn’t online yet. `, a);
+  }
+  for (const a of layers) for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => show(a.dataset.year!));
+  show('2017');
+
+  // ---------- most awarded ----------
+  const boardBtns = $<HTMLButtonElement>('#boards button');
+  const showBoard = (key: string) => {
+    press(boardBtns, 'board', key);
+    for (const el of $('.board')) el.hidden = el.dataset.board !== key;
+  };
+  for (const b of boardBtns) b.addEventListener('click', () => showBoard(b.dataset.board!));
+  showBoard('all');
+</script>

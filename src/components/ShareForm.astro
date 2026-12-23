@@ -1,0 +1,148 @@
+---
+// The contribution form and what replaces it once an entry is sent. Lives in the modal on every page, and on /add/ for direct links and no JS.
+// Netlify collects the entries, by the form's name. Its own thank-you page covers a browser without JS.
+const KINDS = ['Memory or Story', 'Photo', 'Poster or Printed Piece', 'Winners List or Book', 'Newsletter or Document', 'Correction', 'Removal Request', 'Something Else'];
+---
+<form class="form" id="share" name="aigahnl-share" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
+  <input type="hidden" name="form-name" value="aigahnl-share" />
+  <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <p class="wide">Send a file, a link or a story. Any one of them is enough.</p>
+  <label class="wide">File, up to 8 MB
+    <input type="file" name="file" accept="image/*,.pdf,.zip,.doc,.docx,.csv,.xlsx,.txt" />
+  </label>
+  <label class="wide">Or a link to bigger files <input type="url" name="link" placeholder="https://" /></label>
+  <label class="wide">Tell the story: who, what, where <textarea name="story" rows="4"></textarea></label>
+  <label>What is it?
+    <select name="kind">{KINDS.map((k) => <option>{k}</option>)}</select>
+  </label>
+  <label>Year, if you know it <input name="year" inputmode="numeric" maxlength="4" autocomplete="off" pattern="(19|20)[0-9][0-9]" placeholder="2007" title="A four-digit year" /></label>
+  <label>Your name <input name="name" autocomplete="name" required /></label>
+  <label>Your email <input type="email" name="email" autocomplete="email" autocapitalize="off" required /></label>
+  <label class="wide check"><input type="checkbox" name="permission" value="yes" required /> <span>I made this or have permission to share it, and it can be published here with credit.</span></label>
+  <p class="wide dim">Your email is only for questions about your entry and is never published. <a href="/privacy/">Privacy & Terms</a></p>
+  <div class="wide send"><button class="btn">Send It In</button> <p id="status" role="status"></p></div>
+</form>
+<div class="sent" id="sent" hidden>
+  <h2 tabindex="-1">Got It. Mahalo!</h2>
+  <p>Your entry is in. It gets read before anything goes on the site.</p>
+  <dl></dl>
+  <p class="send"><button class="btn" type="button" data-again>Add Another</button> <a class="btn" href="/" data-done>Back to the Archive</a></p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#share')!, sent = document.querySelector<HTMLElement>('#sent')!, status = document.querySelector<HTMLElement>('#status')!;
+  const field = <T extends HTMLElement = HTMLInputElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+  const file = field('file'), link = field('link'), story = field<HTMLTextAreaElement>('story'), kind = field<HTMLSelectElement>('kind'), year = field('year'), permission = field('permission');
+  const dialog = form.closest('dialog');
+
+  // ---------- validation: our own words beside each field, in place of the browser's bubbles ----------
+  form.noValidate = true;
+  for (const label of form.querySelectorAll('label')) { // a box per field, so its note sits under it without joining its name
+    const box = document.createElement('div');
+    box.className = label.classList.contains('wide') ? 'wide' : '';
+    label.replaceWith(box);
+    box.append(label);
+  }
+  const isLink = (v: string) => { try { return /^https?:$/.test(new URL(v).protocol); } catch { return false; } };
+  const rules: Record<string, () => string | false> = {
+    file: () => {
+      const f = file.files?.[0];
+      if (!f) return !link.value.trim() && !story.value.trim() && 'Add a file, a link or a story.';
+      if (f.size > 8e6) return 'That file is over 8 MB. Paste a link to it instead.';
+      return !f.type.startsWith('image/') && !/\.(pdf|zip|docx?|csv|xlsx|txt)$/i.test(f.name) && 'That kind of file can’t be sent. Try an image, PDF, ZIP, Word, Excel, CSV or text file.';
+    },
+    link: () => !!link.value.trim() && !isLink(link.value.trim()) && 'Paste the full address, starting with https://',
+    year: () => !!year.value.trim() && !(/^(19|20)\d\d$/.test(year.value.trim()) && +year.value <= new Date().getFullYear()) && 'Use a four-digit year, like 2007, or leave it empty.',
+    name: () => !field('name').value.trim() && 'Add your name.',
+    email: () => !field('email').value.trim() ? 'Add your email, in case there’s a question.' : (field('email').validity.typeMismatch || !/\.\S+$/.test(field('email').value.trim())) && 'That email looks incomplete.',
+    permission: () => !permission.disabled && !permission.checked && 'Tick this so your entry can be published.',
+  };
+  const check = (name: string) => {
+    const el = field(name), says = rules[name]() || '';
+    let note = document.getElementById(`why-${name}`);
+    if (says && !note) {
+      note = Object.assign(document.createElement('small'), { id: `why-${name}`, className: 'why' });
+      el.closest('label')!.after(note);
+      el.setAttribute('aria-describedby', note.id);
+    }
+    if (note) { note.textContent = says; note.hidden = !says; }
+    if (says) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !says;
+  };
+  // a mistake shows when you leave the field and clears as you fix it
+  form.addEventListener('change', (e) => { const el = e.target as HTMLInputElement; if (el.name in rules && el.value.trim()) check(el.name); });
+  form.addEventListener('input', () => { for (const el of form.querySelectorAll<HTMLInputElement>('[aria-invalid]')) check(el.name); if (!form.querySelector('[aria-invalid]')) status.textContent = ''; });
+
+  // a correction or removal with no file shares nothing new, so it needs no permission
+  const ask = () => {
+    permission.disabled = !file.files?.length && /^(Correction|Removal Request)$/.test(kind.value);
+    permission.closest('div')!.hidden = permission.disabled;
+    if (permission.disabled) check('permission');
+  };
+  kind.addEventListener('change', ask);
+
+  // guess the kind and year from the file's name
+  file.addEventListener('change', () => {
+    const f = file.files?.[0];
+    if (!f) return ask();
+    kind.value = /winner|5-?o\b/i.test(f.name) ? 'Winners List or Book'
+      : /poster|flyer|invite/i.test(f.name) ? 'Poster or Printed Piece'
+      : f.type.startsWith('image/') ? 'Photo' : 'Newsletter or Document';
+    year.value ||= /(?<!\d)(199\d|20[012]\d)(?!\d)/.exec(f.name)?.[1] ?? '';
+    ask();
+  });
+
+  // ---------- send without leaving the page, then show what was sent ----------
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const wrong = Object.keys(rules).filter((name) => !check(name));
+    if (wrong.length) {
+      status.textContent = wrong.length === 1 ? 'One thing to fix first.' : `${wrong.length} things to fix first.`;
+      const first = [...form.elements].find((el) => wrong.includes((el as HTMLInputElement).name)) as HTMLElement;
+      first.focus();
+      return;
+    }
+    const btn = form.querySelector('button')!, data = new FormData(form);
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/add/', { method: 'POST', body: data });
+      if (!res.ok) throw new Error(String(res.status));
+      const text = (name: string) => String(data.get(name) ?? '').trim();
+      const kept = [['What', text('kind')], ['Year', text('year')], ['File', file.files?.[0]?.name ?? ''], ['Link', text('link')], ['Story', text('story')], ['From', text('name')], ['Replies go to', text('email')]];
+      sent.querySelector('dl')!.replaceChildren(...kept.filter(([, v]) => v).map(([k, v]) => {
+        const row = document.createElement('div');
+        row.append(Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v }));
+        return row;
+      }));
+      form.reset();
+      ask();
+      status.textContent = '';
+      form.hidden = true; sent.hidden = false;
+      sent.querySelector('h2')!.focus();
+    } catch {
+      status.textContent = 'That didn’t go through, and nothing was saved. Your entry is still here, so please try again.';
+    }
+    btn.disabled = false;
+  });
+  const again = () => { form.hidden = false; sent.hidden = true; };
+  sent.querySelector('[data-again]')!.addEventListener('click', () => { again(); file.focus(); });
+
+  // ---------- the modal: any link to /add/ opens it in place ----------
+  if (dialog) {
+    const done = sent.querySelector<HTMLElement>('[data-done]')!;
+    done.textContent = 'Close';
+    addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href="/add/"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (!sent.hidden) again();
+      if (a.dataset.kind) { kind.value = a.dataset.kind; ask(); }
+      dialog.showModal();
+    });
+    done.addEventListener('click', (e) => { e.preventDefault(); dialog.close(); });
+    dialog.querySelector('.shut')!.addEventListener('click', () => dialog.close());
+    // a press that starts on the backdrop closes it; one that starts in the card (selecting text) does not
+    dialog.addEventListener('pointerdown', (e) => { if (e.target === dialog) dialog.close(); });
+  }
+</script>

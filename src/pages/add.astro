@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+import ShareForm from '@/components/ShareForm.astro';
+---
+<Base title="Add Something" description="Send a photo, poster, winners list, newsletter or story to the unofficial AIGA Honolulu archive.">
+  <Fragment slot="title">
+    <h1>Add Something</h1>
+    <div><p>Photos, posters, winners lists, newsletters and stories from any year. Every entry is read before it goes on the site.</p></div>
+  </Fragment>
+  <section class="band wrap">
+    <div class="rail">
+      <h2>What Helps Most</h2>
+      <p>The 2009 winners, any Winners Book except 2007, and anything from before 2006.</p>
+    </div>
+    <div class="body"><ShareForm /></div>
+  </section>
+</Base>

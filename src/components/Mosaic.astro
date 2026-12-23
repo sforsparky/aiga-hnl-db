@@ -1,0 +1,13 @@
+---
+// The wall of album covers behind the home masthead. Decoration only: the years below it are the links.
+// This order fills both the 6 and 3 column grids with no gaps: moving a big tile can open one.
+import { Image } from 'astro:assets';
+import { FEATURED, aim } from '@/data/archive';
+const BIG = new Set([0, 2, 7, 9]);
+// `sizes` is each tile's width on a wide screen. Phones show them twice as wide, but the grain hides the difference.
+---
+<div class="photos" aria-hidden="true">
+  <ul class="mosaic">
+    {FEATURED.map((src, i) => <li class:list={{ big: BIG.has(i) }}><Image src={src} style={aim(src)} alt="" widths={[240, 400, 640]} sizes={BIG.has(i) ? '34vw' : '17vw'} loading="eager" fetchpriority={i ? undefined : 'high'} /></li>)}
+  </ul>
+</div>

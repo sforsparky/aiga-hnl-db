@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"aiga-hnl-db","runtimeExecutable":"sh","runtimeArgs":["-c","npx astro preview --port ${PORT:-4338}"],"port":4338,"autoPort":true}]}

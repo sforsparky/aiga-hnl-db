@@ -1,0 +1,39 @@
+---
+// The Browse by Year menu: a row per decade, years lined up by their last digit, and a preview of the year you point at.
+import { Image } from 'astro:assets';
+import { YEARS, UNDATED, count, aim, photosIn } from '@/data/archive';
+const { current } = Astro.props as { current?: string };
+const dated = YEARS.filter((y) => y.yr !== UNDATED);
+const decades = [...new Set(dated.map((y) => y.yr.slice(0, 3)))].map((d) => ({ d, years: dated.filter((y) => y.yr.startsWith(d)) }));
+const first = dated.some((y) => y.yr === current) ? current : '2017';
+---
+<div class="browse">
+  <div class="decades">
+    {decades.map(({ d, years }) => (
+      <section>
+        <h2>{d}0s</h2>
+        <ul>
+          {years.map(({ yr, show, events }) => (
+            <li style={`--digit:${Number(yr[3]) + 1}`}>
+              <a href={`/${yr}/`} data-year={yr} data-state={show?.show.state} aria-current={yr === current ? 'page' : undefined}
+                aria-label={[yr, show && (show.list.length ? count(show.list.length, 'award') : 'winners not online'), count(events.length, 'event')].filter(Boolean).join(', ')}>{yr}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="key"><i></i> 5-O winners <i data-lost></i> 5-O winners, not online</p>
+  </div>
+  <div class="peek" aria-hidden="true">
+    {dated.map(({ yr, show, events }) => {
+      const [photo] = photosIn(events);
+      return (
+        <figure data-peek={yr} hidden={yr !== first}>
+          {photo ? <Image src={photo} style={aim(photo)} alt="" width={640} loading="lazy" /> : <span>{yr}</span>}
+          <figcaption><b>{yr}</b> {[show && (show.list.length ? count(show.list.length, 'award') : 'winners not online'), count(events.length, 'event')].filter(Boolean).join(', ')}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+</div>
+<p class="also"><a href="/winners/">All 5-O Winners</a> <a href="/#studios">Most Awarded</a> <a href={`/${UNDATED}/`}>Events Without a Date</a></p>

@@ -1,0 +1,24 @@
+---
+// Pick a year by its photo, newest first. Years with no surviving photos share a slim row at the end.
+import { Image } from 'astro:assets';
+import { YEARS, UNDATED, FEATURED, aim, photosIn } from '@/data/archive';
+const years = YEARS.map(({ yr, label, events }) => {
+  const photos = photosIn(events);
+  return { yr, label, photo: yr === UNDATED ? undefined : photos.find((p) => !FEATURED.includes(p)) ?? photos[0] }; // not one already in the masthead, if there is a choice
+});
+const dated = years.filter((y) => y.yr !== UNDATED).reverse();
+const seen = dated.filter((y) => y.photo), unseen = [...dated.filter((y) => !y.photo), ...years.filter((y) => y.yr === UNDATED)];
+// Eight photos interlock into one uneven block, and every other block is mirrored.
+// shortcut: a last block of fewer than eight falls back to an even row, draw it a pattern if that happens.
+// Each tile's share of the screen's width, [phone, wider], for picking a file size. Phones get 0.6 of theirs: the grain hides the difference.
+const share = [[67, 42], [33, 25], [50, 34], [50, 34], [50, 25], [50, 17], [33, 25], [67, 34]];
+const blocks = Array.from({ length: Math.ceil(seen.length / 8) }, (_, i) => seen.slice(i * 8, i * 8 + 8));
+---
+{blocks.map((block) => (
+  <ul class:list={['jump', block.length === 8 && 'tiles']}>
+    {block.map(({ yr, photo }, i) => <li><a href={`/${yr}/`}><Image src={photo!} style={aim(photo!)} alt="" widths={[360, 480, 900]} sizes={`(max-width: 699px) ${share[i][0] * 0.6}vw, ${share[i][1]}vw`} loading="lazy" /><b>{yr}</b></a></li>)}
+  </ul>
+))}
+<ul class="jump plain">
+  {unseen.map(({ yr, label }) => <li><a href={`/${yr}/`}><b>{label}</b></a></li>)}
+</ul>

@@ -1,0 +1,27 @@
+---
+// Every year on one line, centered on the current one. Clicking or dragging slides the page to that year: see dial.ts.
+import { YEARS, UNDATED, count } from '@/data/archive';
+const { current } = Astro.props as { current: string };
+// A show's dot has an area in step with its awards, so a year with more to see looks it. Lists we don’t have get a middling ring.
+const most = Math.max(...YEARS.map((y) => y.show?.list.length ?? 0));
+const dot = (show: (typeof YEARS)[number]['show']) => (show ? Math.round(show.list.length ? 12 + 24 * Math.sqrt(show.list.length / most) : 22) : 11);
+// Every year gets its own cut-out: a circle pushed in and out by three to seven lobes, in turns no two years share.
+const shape = (i: number) => {
+  const lobes = 3 + ((i * 2) % 5), deep = 0.42 / lobes + 0.012 * (i % 4), turn = i * 2.4;
+  return `M${Array.from({ length: 60 }, (_, n) => {
+    const a = (n / 60) * 2 * Math.PI, r = 45 * (1 + deep * Math.sin(lobes * a + turn) + 0.07 * Math.sin(2 * a + turn * 1.7));
+    return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+  }).join('L')}Z`;
+};
+---
+<nav class="dial" aria-label="Every year">
+  <div style={`--at:${YEARS.findIndex((y) => y.yr === current)}`}>
+    {YEARS.map(({ yr, label, show, events }, i) => (
+      <a href={`/${yr}/`} draggable="false" data-label={label} data-state={show ? show.show.state : 'none'} aria-current={yr === current ? 'page' : undefined}>
+        <i style={`--dot:${dot(show)}px`}><svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><path id={`dot${yr}`} d={shape(i)} vector-effect="non-scaling-stroke" /></defs><use href={`#dot${yr}`} class="ring" /><use href={`#dot${yr}`} class="gap" /><use href={`#dot${yr}`} /></svg></i>{yr === UNDATED ? <span aria-label={label}>?</span> : <span>{yr}</span>}
+        <small>{show ? (show.list.length ? count(show.list.length, 'award') : 'Not online') : count(events.length, 'event')}</small>
+      </a>
+    ))}
+  </div>
+  <p class="heard" role="status"></p>
+</nav>
