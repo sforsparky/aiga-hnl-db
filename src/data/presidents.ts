@@ -17,7 +17,7 @@ export const PRESIDENTS: { name: string; from?: number; to?: number; likely?: tr
   { name: 'Chris Magpoc', from: 2009, to: 2011 },
   { name: 'Angelica Rabang', from: 2011, to: 2015 },
   { name: 'Malia Wisch', from: 2015, to: 2018 },
-  { name: 'Stevie-Lyn Kim', from: 2018, to: 2019, note: 'Through at least 2019' },
+  { name: 'Stevie-Lyn Kim', from: 2018, to: 2019 },
   { name: 'Chase Conching', note: 'After Stevie-Lyn Kim' },
 ];
 
