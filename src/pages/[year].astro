@@ -5,8 +5,8 @@ import { Image } from 'astro:assets';
 import Arrow from '@/components/Arrow.astro';
 import Dial from '@/components/Dial.astro';
 import Album from '@/components/Album.astro';
-import world from '@/data/world.json';
-import worldImages from '@/data/world-images.json';
+import Band from '@/components/Band.astro';
+import Meanwhile from '@/components/Meanwhile.astro';
 import { ledIn } from '@/data/presidents';
 import { YEARS, UNDATED, count, aim, photosIn } from '@/data/archive';
 
@@ -14,9 +14,6 @@ export const getStaticPaths = () => YEARS.map((y, i) => ({ params: { year: y.yr 
 type Year = (typeof YEARS)[number];
 const { yr, label, show, events, prev, next } = Astro.props as Year & { prev?: Year; next?: Year };
 
-const [news, note, page] = (world as Record<string, string[]>)[yr] ?? []; // [title, note, Wikipedia page]
-const pic = (worldImages as Record<string, { image: string; shows?: string; by: string; license: string; terms?: string; source: string }>)[page];
-const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/world/*.jpg', { eager: true });
 const won = show?.list.length ?? 0;
 const sum = [won && count(won, 'award'), events.length && count(events.length, 'event')].filter(Boolean).join(' & ');
 const led = show || yr === UNDATED ? [] : ledIn(+yr); // a show already names its president
@@ -70,52 +67,35 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
     </nav>
   )}
   {show && (
-    <section class="band wrap" id="winners">
-      <div class="rail">
-        <h2>Hawai‘i’s 5-O Winners</h2>
+    <Band title="Hawai‘i’s 5-O Winners" id="winners">
+      <Fragment slot="rail">
         <p>The chapter’s design competition. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
         <p><a href="/winners/">Search Every Show</a></p>
-      </div>
-      <div class="body">
-        <Show {...show} alone />
-      </div>
-    </section>
+      </Fragment>
+      <Show {...show} alone />
+    </Band>
   )}
 
   {events.length > 0 && (
-    <section class="band wrap" id="events">
-      <div class="rail">
-        <h2>Past Events</h2>
+    <Band title="Past Events" id="events">
+      <Fragment slot="rail">
         {led.length > 0 && <p>Chapter president{led.length > 1 && 's'}: <a href="/presidents/">{led.map((p) => `${p.likely ? 'probably ' : ''}${p.name}`).join(', then ')}</a></p>}
         {events.some((e) => e[5]) && <p>Each photo opens its full gallery on the chapter’s <a href="https://www.flickr.com/photos/aigahonolulu/albums/" rel="noopener">Flickr</a>, in a new tab.</p>}
         {yr === UNDATED && <p>Know when one of these happened? <a href="/add/" data-kind="Correction">Tell us.</a></p>}
-      </div>
-      <div class="body">
-        <ul class="events">
-          {events.map(([date, name, sub, venue, who, albums]) => (
-            <li>
-              <span class="dim">{day(date)}</span>
-              <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue) && <small>{[who, venue].filter(Boolean).join(', ')}</small>}</span>
-              {albums && <span class="shots"><Album ids={albums} of={[name, sub].filter(Boolean).join(', ')} /></span>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      </Fragment>
+      <ul class="events">
+        {events.map(([date, name, sub, venue, who, albums]) => (
+          <li>
+            <span class="dim">{day(date)}</span>
+            <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue) && <small>{[who, venue].filter(Boolean).join(', ')}</small>}</span>
+            {albums && <span class="shots"><Album ids={albums} of={[name, sub].filter(Boolean).join(', ')} /></span>}
+          </li>
+        ))}
+      </ul>
+    </Band>
   )}
 
-  {news && (
-    <section class="world wrap">
-      <span class="tile"><Image src={pictures[`../assets/world/${pic.image}.jpg`].default} alt={pic.shows ?? news} width={960} loading="lazy" /></span>
-      <div>
-        <h2>Meanwhile, in Design</h2>
-        <h3>{news}</h3>
-        <p>{note}</p>
-        <a class="more" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener">Read More on Wikipedia</a>
-        <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, {pic.terms ? <a href={pic.terms} rel="license noopener">{pic.license}</a> : pic.license}. Cropped and recolored.</p>
-      </div>
-    </section>
-  )}
+  <Meanwhile year={yr} />
 
   <nav class="pager wrap" aria-label="More years">
     {prev && <a href={`/${prev.yr}/`} rel="prev"><Arrow back /><span><small>Previous</small>{prev.label}</span></a>}

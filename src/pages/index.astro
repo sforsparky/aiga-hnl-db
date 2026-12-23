@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Band from '@/components/Band.astro';
+import Flyer from '@/components/Flyer.astro';
 import Jump from '@/components/Jump.astro';
 import Mosaic from '@/components/Mosaic.astro';
 import { EVENTS } from '@/data/shows';
@@ -67,81 +69,50 @@ const boards = [
     <Jump />
   </section>
 
-  <section class="band wrap" id="studios">
-    <div class="rail">
-      <h2>Most Awarded</h2>
+  <Band title="Most Awarded" id="studios">
+    <Fragment slot="rail">
       <p><mark>{boards[0].list[0].n}</mark> awards went to {boards[0].list[0].firm}, the most in the lists found so far.</p>
       <p>Student and printing awards are left out, and different spellings of one studio count as one.</p>
+    </Fragment>
+    <div class="tabs" id="boards" role="group" aria-label="Count by" hidden>
+      {boards.map((b) => <button type="button" data-board={b.key}>{b.label}</button>)}
     </div>
-    <div class="body">
-      <div class="tabs" id="boards" role="group" aria-label="Count by" hidden>
-        {boards.map((b) => <button type="button" data-board={b.key}>{b.label}</button>)}
+    {boards.map((b) => (
+      <div class="board" data-board={b.key}>
+        <h3 class="vh">{b.label}</h3>
+        <ol>
+          {b.list.map((f) => (
+            <li>
+              <a href={`/winners/?${new URLSearchParams({ q: f.firm })}`}>
+                <span>{f.firm}</span>
+                <span class="bar"><i style={`width:${(f.n / b.list[0].n) * 100}%`}></i></span>
+                <b>{f.n}</b>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-      {boards.map((b) => (
-        <div class="board" data-board={b.key}>
-          <h3 class="vh">{b.label}</h3>
-          <ol>
-            {b.list.map((f) => (
-              <li>
-                <a href={`/winners/?${new URLSearchParams({ q: f.firm })}`}>
-                  <span>{f.firm}</span>
-                  <span class="bar"><i style={`width:${(f.n / b.list[0].n) * 100}%`}></i></span>
-                  <b>{f.n}</b>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
-    </div>
-  </section>
+    ))}
+  </Band>
 
-  <section id="missing">
-    <div class="flyer">
-      <div class="sheet">
-        <h2>Missing</h2>
-        <p class="ask">Have You Seen These Records?</p>
-        <div class="lost-book">
-          <div class="cover" aria-hidden="true"><small>Hawai‘i’s 5-O</small><b>2009</b><i>?</i><small>Winners Book</small></div>
-          <p>Last seen at Pauahi Tower in 2009. No photo available.</p>
-        </div>
-        <ul class="gaps">
-          <li><b>2009</b> The whole winners list.</li>
-          <li><b>2011</b> The other 45 of the 65 recognized pieces.</li>
-          <li><b>2001 & 2002</b> Everything below the top picks.</li>
-          <li><b>2015</b> Two winners, and the credits for two more.</li>
-          <li><b>Winners Books</b> Any year except 2007, scanned or photographed.</li>
-          <li><b>Everything Else</b> Posters, newsletters and stories from any year, and photos from before 2006.</li>
-        </ul>
-        <div class="reward">
-          <p><b>Reward: Your Name in the Archive</b> Check your shelves and old hard drives. Stories count too.</p>
-          <a class="btn" href="/add/">Send It In</a>
-        </div>
-      </div>
-      {/* The tear-off tabs. A few are already gone. */}
-      <div class="tabs-off" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span class={[2, 3, 8].includes(i) ? 'gone' : undefined}>{[2, 3, 8].includes(i) ? '' : Astro.site!.host}</span>)}</div>
-    </div>
-  </section>
+  <Flyer />
 
-  <section class="band wrap" id="capsule" hidden>
-    <div class="rail">
-      <h2>The Time Capsule</h2>
+  <Band title="The Time Capsule" id="capsule" hidden>
+    <Fragment slot="rail">
       <p>Every sheet is one award from Hawai‘i’s 5-O. <b class="hot">Yellow</b> ones were the judges’ top picks. Point at a year to look inside.</p>
       <p class="inside" id="inside" aria-live="polite"></p>
+    </Fragment>
+    <div class="capsule">
+      <canvas aria-hidden="true"></canvas>
+      <nav class="layers" aria-label="Shows by year, newest at the surface">
+        {shows.toReversed().map(({ show, list }) => (
+          <a href={`/${show.year}/`} data-year={show.year} data-state={show.state}><span>{show.year}</span> <small>{list.length || 'Not online'}</small></a>
+        ))}
+      </nav>
+      <div class="tip" aria-hidden="true" hidden></div>
     </div>
-    <div class="body">
-      <div class="capsule">
-        <canvas aria-hidden="true"></canvas>
-        <nav class="layers" aria-label="Shows by year, newest at the surface">
-          {shows.toReversed().map(({ show, list }) => (
-            <a href={`/${show.year}/`} data-year={show.year} data-state={show.state}><span>{show.year}</span> <small>{list.length || 'Not online'}</small></a>
-          ))}
-        </nav>
-        <div class="tip" aria-hidden="true" hidden></div>
-      </div>
-    </div>
-    <script is:inline type="application/json" id="plots" set:html={JSON.stringify(plots).replaceAll('<', '\\u003c')} />
-  </section>
+  <script is:inline type="application/json" id="plots" set:html={JSON.stringify(plots).replaceAll('<', '\\u003c')} />
+  </Band>
 </Base>
 
 <script>

@@ -1,0 +1,29 @@
+---
+// What's still missing, as a flyer taped to the wall. Edit the list here when something turns up.
+---
+<section id="missing">
+  <div class="flyer">
+    <div class="sheet">
+      <h2>Missing</h2>
+      <p class="ask">Have You Seen These Records?</p>
+      <div class="lost-book">
+        <div class="cover" aria-hidden="true"><small>Hawai‘i’s 5-O</small><b>2009</b><i>?</i><small>Winners Book</small></div>
+        <p>Last seen at Pauahi Tower in 2009. No photo available.</p>
+      </div>
+      <ul class="gaps">
+        <li><b>2009</b> The whole winners list.</li>
+        <li><b>2011</b> The other 45 of the 65 recognized pieces.</li>
+        <li><b>2001 & 2002</b> Everything below the top picks.</li>
+        <li><b>2015</b> Two winners, and the credits for two more.</li>
+        <li><b>Winners Books</b> Any year except 2007, scanned or photographed.</li>
+        <li><b>Everything Else</b> Posters, newsletters and stories from any year, and photos from before 2006.</li>
+      </ul>
+      <div class="reward">
+        <p><b>Reward: Your Name in the Archive</b> Check your shelves and old hard drives. Stories count too.</p>
+        <a class="btn" href="/add/">Send It In</a>
+      </div>
+    </div>
+    {/* The tear-off tabs. A few are already gone. */}
+    <div class="tabs-off" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span class={[2, 3, 8].includes(i) ? 'gone' : undefined}>{[2, 3, 8].includes(i) ? '' : Astro.site!.host}</span>)}</div>
+  </div>
+</section>

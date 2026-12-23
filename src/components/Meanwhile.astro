@@ -1,0 +1,22 @@
+---
+// What the design world was up to that year: one story on a sheet of yellow paper. Nothing shows for a year without one.
+import { Image } from 'astro:assets';
+import world from '@/data/world.json';
+import worldImages from '@/data/world-images.json';
+const { year } = Astro.props as { year: string };
+const [news, note, page] = (world as Record<string, string[]>)[year] ?? []; // [title, note, Wikipedia page]
+const pic = (worldImages as Record<string, { image: string; shows?: string; by: string; license: string; terms?: string; source: string }>)[page];
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/world/*.jpg', { eager: true });
+---
+{news && (
+  <section class="world wrap">
+    <span class="tile"><Image src={pictures[`../assets/world/${pic.image}.jpg`].default} alt={pic.shows ?? news} width={960} loading="lazy" /></span>
+    <div>
+      <h2>Meanwhile, in Design</h2>
+      <h3>{news}</h3>
+      <p>{note}</p>
+      <a class="more" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener">Read More on Wikipedia</a>
+      <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, {pic.terms ? <a href={pic.terms} rel="license noopener">{pic.license}</a> : pic.license}. Cropped and recolored.</p>
+    </div>
+  </section>
+)}

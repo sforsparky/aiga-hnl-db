@@ -1,40 +1,29 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Band from '@/components/Band.astro';
+import PageTitle from '@/components/PageTitle.astro';
 ---
 <Base title="Privacy & Terms" description="What this archive collects when you visit or send something in, who sees it, and how to have something corrected or taken down.">
-  <Fragment slot="title">
-    <h1>Privacy & Terms</h1>
-    <div><p>This is a volunteer archive kept by one person, Mark Guillermo. Last updated December 22, 2026.</p></div>
-  </Fragment>
-  <section class="band wrap">
-    <div class="rail"><h2>What Gets Collected</h2></div>
-    <div class="body prose">
-      <p>The site uses Google Analytics to count visits. It sets cookies and tells Google which pages you open, what kind of device and browser you use, roughly where you are and which site sent you here. There are no ads, and Google’s ad features are turned off. To opt out, block cookies for this site or use <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google’s opt-out add-on</a>.</p>
-      <p>Netlify, which hosts the site, keeps standard server logs that can include your IP address.</p>
-      <p>If you send something in, the form collects your name, your email, and whatever you attach or write. Netlify stores the entry along with your IP address and browser type, and checks it for spam.</p>
-      <p>Photo albums open on Flickr and the coffee link opens Buy Me a Coffee. Each has its own privacy policy.</p>
-    </div>
-  </section>
-  <section class="band wrap">
-    <div class="rail"><h2>How It’s Used</h2></div>
-    <div class="body prose">
-      <p>Your name is used to credit you. Your email is used only for questions about your entry. It is never published, sold or added to a mailing list.</p>
-      <p>Entries are kept so the archive has a record of where things came from. You can ask for your name, your email or the whole entry to be deleted.</p>
-      <p>If you’re under 18, ask a parent or guardian to send it for you.</p>
-    </div>
-  </section>
-  <section class="band wrap">
-    <div class="rail"><h2>What You Send</h2></div>
-    <div class="body prose">
-      <p>You keep the rights to your work. By sending it, you allow it to be published on this site with credit, and resized or cropped to fit.</p>
-      <p>Only send things you made or have permission to share. If a photo shows someone who wouldn’t want it online, leave it out. Not everything sent in will be published.</p>
-    </div>
-  </section>
-  <section class="band wrap">
-    <div class="rail"><h2>What’s Already Here</h2></div>
-    <div class="body prose">
-      <p>This archive is unofficial and isn’t run by AIGA. The records come from old web pages, newsletters and the chapter’s Flickr albums, so there will be mistakes. The designers and photographers keep the rights to their work.</p>
-      <p>Is something wrong, or should something come down? <a href="/add/" data-kind="Correction">Send a correction</a> or <a href="/add/" data-kind="Removal Request">ask for a removal</a>, and say which page it’s on.</p>
-    </div>
-  </section>
+  <PageTitle slot="title" title="Privacy & Terms">
+    <p>This is a volunteer archive kept by one person, Mark Guillermo. Last updated December 22, 2026.</p>
+  </PageTitle>
+  <Band title="What Gets Collected" class="prose">
+    <p>The site uses Google Analytics to count visits. It sets cookies and tells Google which pages you open, what kind of device and browser you use, roughly where you are and which site sent you here. There are no ads, and Google’s ad features are turned off. To opt out, block cookies for this site or use <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google’s opt-out add-on</a>.</p>
+    <p>Netlify, which hosts the site, keeps standard server logs that can include your IP address.</p>
+    <p>If you send something in, the form collects your name, your email, and whatever you attach or write. Netlify stores the entry along with your IP address and browser type, and checks it for spam.</p>
+    <p>Photo albums open on Flickr and the coffee link opens Buy Me a Coffee. Each has its own privacy policy.</p>
+  </Band>
+  <Band title="How It’s Used" class="prose">
+    <p>Your name is used to credit you. Your email is used only for questions about your entry. It is never published, sold or added to a mailing list.</p>
+    <p>Entries are kept so the archive has a record of where things came from. You can ask for your name, your email or the whole entry to be deleted.</p>
+    <p>If you’re under 18, ask a parent or guardian to send it for you.</p>
+  </Band>
+  <Band title="What You Send" class="prose">
+    <p>You keep the rights to your work. By sending it, you allow it to be published on this site with credit, and resized or cropped to fit.</p>
+    <p>Only send things you made or have permission to share. If a photo shows someone who wouldn’t want it online, leave it out. Not everything sent in will be published.</p>
+  </Band>
+  <Band title="What’s Already Here" class="prose">
+    <p>This archive is unofficial and isn’t run by AIGA. The records come from old web pages, newsletters and the chapter’s Flickr albums, so there will be mistakes. The designers and photographers keep the rights to their work.</p>
+    <p>Is something wrong, or should something come down? <a href="/add/" data-kind="Correction">Send a correction</a> or <a href="/add/" data-kind="Removal Request">ask for a removal</a>, and say which page it’s on.</p>
+  </Band>
 </Base>

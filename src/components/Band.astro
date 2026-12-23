@@ -1,0 +1,11 @@
+---
+// A page section: its heading and notes in the left rail, and whatever it holds beside them. Extra rail content goes in the "rail" slot.
+const { title, class: extra, ...rest } = Astro.props as { title: string; class?: string; id?: string; hidden?: boolean };
+---
+<section class="band wrap" {...rest}>
+  <div class="rail">
+    <h2><slot name="title">{title}</slot></h2>
+    <slot name="rail" />
+  </div>
+  <div class:list={['body', extra]}><slot /></div>
+</section>

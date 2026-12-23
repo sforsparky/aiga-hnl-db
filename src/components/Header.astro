@@ -1,0 +1,20 @@
+---
+// The bar on every page: the site's name, the years menu and the Add button. A plain page's headline goes inside it.
+import Browse from '@/components/Browse.astro';
+const { name, home, current } = Astro.props as { name: string; home: boolean; current?: string };
+---
+<header class="mast">
+  <nav aria-label="Sections">
+    <a class="brand" href="/" aria-current={home ? 'page' : undefined}>{name}</a>
+    <div>
+      <details class="mega">
+        <summary><span class="far">Browse by </span>Year</summary>
+        <div class="panel">
+          <Browse current={current} />
+        </div>
+      </details>
+      <a class="btn" href="/add/">Add<span class="far"> Something</span></a>
+    </div>
+  </nav>
+  <slot />
+</header>

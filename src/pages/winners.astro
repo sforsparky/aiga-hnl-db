@@ -1,39 +1,35 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Band from '@/components/Band.astro';
+import PageTitle from '@/components/PageTitle.astro';
 import Show from '@/components/Show.astro';
 import { rows, shows } from '@/data/archive';
 const found = shows.filter((s) => s.list.length).length;
 ---
 <Base title="Every 5-O Winner" description={`Search ${rows.length} winners of Hawai‘i’s 5-O, AIGA Honolulu’s design competition, from 2001 to 2017.`}>
-  <Fragment slot="title">
-    <h1>5-O Winners</h1>
-    <div>
-      <p>Hawai‘i’s 5-O was the chapter’s design competition, from the first show in 2001 to the tenth in 2017.</p>
-      <p class="inside">{rows.length} awards from {found} of {shows.length} shows</p>
-    </div>
-  </Fragment>
+  <PageTitle slot="title" title="5-O Winners">
+    <p>Hawai‘i’s 5-O was the chapter’s design competition, from the first show in 2001 to the tenth in 2017.</p>
+    <p class="inside">{rows.length} awards from {found} of {shows.length} shows</p>
+  </PageTitle>
 
-  <section class="band wrap" id="winners">
-    <div class="rail">
-      <h2>Search Every Show</h2>
+  <Band title="Search Every Show" id="winners">
+    <Fragment slot="rail">
       <p>Try a studio, a client, a printer or a project. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
-    </div>
-    <div class="body">
-      <div class="tools" id="tools" hidden>
-        <div class="tabs" id="tiers" role="group" aria-label="Award type">
-          <button type="button" data-tier="all">Everything</button>
-          <button type="button" data-tier="top">Top Picks</button>
-          <button type="button" data-tier="student">Students</button>
-        </div>
-        <label class="search"><span class="vh">Search every show</span>
-          <input type="search" id="q" placeholder="search every show" autocomplete="off" spellcheck="false" />
-        </label>
+    </Fragment>
+    <div class="tools" id="tools" hidden>
+      <div class="tabs" id="tiers" role="group" aria-label="Award type">
+        <button type="button" data-tier="all">Everything</button>
+        <button type="button" data-tier="top">Top Picks</button>
+        <button type="button" data-tier="student">Students</button>
       </div>
-      <p class="dim count" id="count" aria-live="polite"></p>
-      {shows.toReversed().map((s) => <Show {...s} />)}
-      <p id="none" hidden>No award matches that. Try a studio, a client or a printer.</p>
+      <label class="search"><span class="vh">Search every show</span>
+        <input type="search" id="q" placeholder="search every show" autocomplete="off" spellcheck="false" />
+      </label>
     </div>
-  </section>
+    <p class="dim count" id="count" aria-live="polite"></p>
+    {shows.toReversed().map((s) => <Show {...s} />)}
+    <p id="none" hidden>No award matches that. Try a studio, a client or a printer.</p>
+  </Band>
 </Base>
 
 <script>
