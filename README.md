@@ -27,7 +27,7 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | Path | What it holds |
 |---|---|
 | `src/data/winners.json` | The awards shown on the site. `team` holds role and name pairs, as the gallery printed them |
-| `public/books/` | Winners Books, shrunk for the web. Studio addresses and phone numbers are taken out first |
+| `public/books/` | Winners Books, shrunk for the web. Studio addresses and phone numbers are taken out first. Each needs its cover in `src/assets/books/` |
 | `src/data/world.json` | One piece of design news for each year: title, note and Wikipedia page |
 | `src/data/world-images.json` | The Wikimedia Commons picture and credit for each piece of design news. Add a file name, then run `node scripts/world-images.mjs` |
 | `src/styles/tokens.css` | The design tokens: colors, type, sizes, spacing at the page edge and motion |
@@ -36,7 +36,7 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | `src/data/boards.ts` | Board lists by year, each with where and when it was printed. Names and roles only |
 | `src/data/shows.ts` | Venue, judges, president and status for each show, plus the events and their Flickr albums |
 | `src/data/albums.json`, `src/assets/albums/` | Photo count, photographer and cover for each album. `at` aims the crop, across then down, to keep heads in frame |
-| `src/components/` | The pieces pages are made of, such as `Header`, `PageTitle`, `Band` (a section) and `Flyer`, plus the time capsule, the halftone screen, the Browse by Year menu and the draggable timeline |
+| `src/components/` | The pieces pages are made of, such as `Header`, `PageTitle`, `Band` (a section), `Roster` (a board) and `Flyer`, plus the time capsule, the halftone screen, the Browse by Year menu and the draggable timeline |
 | `src/data/archive.ts` | Joins the data for the pages |
 | `src/layouts/Base.astro` | The frame every page shares |
 | `src/pages/index.astro` | Home: the photo masthead, a photo for every year and the capsule |

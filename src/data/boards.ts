@@ -1,6 +1,6 @@
 /**
  * Every board list anyone has found, as it stood on the date in `source`. Roles and names are as printed there.
- * `president` files it under that person in presidents.ts, and `years` are the year pages that link to it.
+ * `president` files it under that person in presidents.ts, and `years` are the year pages that show it.
  * Leave a year out rather than guess it from its neighbors. Names and roles only: the originals had phone numbers and emails.
  */
 export const BOARDS: { president: string; label: string; years: number[]; source: string; people: [role: string, name: string][] }[] = [
@@ -65,6 +65,3 @@ export const BOARDS: { president: string; label: string; years: number[]; source
     people: [['Vice President', 'Mario Quezada'], ['Secretary/Operations', 'Sarah Nanbu'], ['Education/Mentorship/Sponsorships', 'Charlie Alfaro'], ['Communications/Engagement', 'Romina Alanis Escano']],
   },
 ];
-
-/** The part of the Past Boards address that opens a list. */
-export const boardId = (label: string) => `board-${label.toLowerCase().replace(/[^a-z\d]+/g, '-')}`;

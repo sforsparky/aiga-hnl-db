@@ -14,8 +14,8 @@ export interface Show {
   /** Flickr album of the show night, a key in albums.json. */
   album?: string;
   sources: { label: string; href?: string }[];
-  /** The printed Winners Book, in public/books. */
-  book?: { href: string; size: string; by: string; link?: string };
+  /** The printed Winners Book, in public/books. Its cover is src/assets/books/<year>.jpg. */
+  book?: { href: string; title: string; pages: number; size: string; by: string; link?: string };
 }
 
 const WB = 'https://web.archive.org/web/';
@@ -50,7 +50,7 @@ export const SHOWS: Show[] = [
     state: 'full', status: 'Full List',
     note: 'Curtis Fong and Brice Tarling judged the printing awards. The web copy of the book leaves out the addresses and phone numbers in its studio directory.',
     sources: [{ label: '2007 Winners Book' }],
-    book: { href: '/books/hawaiis-5-o-2007-winners-book.pdf', size: '15 MB', by: 'Clifford Cheng', link: 'https://www.instagram.com/voicedesign808/' },
+    book: { href: '/books/hawaiis-5-o-2007-winners-book.pdf', title: 'Know Thyself', pages: 92, size: '15 MB', by: 'Clifford Cheng', link: 'https://www.instagram.com/voicedesign808/' },
   },
   {
     year: 2009, no: 6, album: '72157627436186087', venue: 'Pauahi Tower', president: 'Chris Magpoc',

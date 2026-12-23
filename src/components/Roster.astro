@@ -1,0 +1,6 @@
+---
+// Who sat on a board: each role with the person who held it, and where the list was printed.
+const { people, source } = Astro.props as { people: [role: string, name: string][]; source?: string };
+---
+<dl class="roster">{people.map(([role, name]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd>{name}</dd></div>)}</dl>
+{source && <p class="source">{source}</p>}

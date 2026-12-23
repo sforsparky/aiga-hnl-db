@@ -1,5 +1,5 @@
 ---
-// The bar on every page: the site's name, the years menu and the Add button. A plain page's headline goes inside it.
+// The bar on every page: the site's name, the years menu, Past Boards and the Contribute button. On phones Past Boards moves into the menu. A plain page's headline goes inside it.
 import Browse from '@/components/Browse.astro';
 const { name, home, current } = Astro.props as { name: string; home: boolean; current?: string };
 ---
@@ -8,12 +8,13 @@ const { name, home, current } = Astro.props as { name: string; home: boolean; cu
     <a class="brand" href="/" aria-current={home ? 'page' : undefined}>{name}</a>
     <div>
       <details class="mega">
-        <summary><span class="far">Browse by </span>Year</summary>
+        <summary><span class="wide-only">Browse by Year</span><span class="near">Menu</span></summary>
         <div class="panel">
           <Browse current={current} />
         </div>
       </details>
-      <a class="btn" href="/add/">Add<span class="far"> Something</span></a>
+      <a class="wide-only" href="/boards/" aria-current={Astro.url.pathname.startsWith('/boards') ? 'page' : undefined}>Past Boards</a>
+      <a class="btn" href="/add/">Contribute</a>
     </div>
   </nav>
   <slot />

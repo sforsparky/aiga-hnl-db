@@ -23,6 +23,7 @@ for (const [date, name, , , , ids = []] of EVENTS) {
 }
 assert.deepEqual(EVENTS.map((e) => e[0] || '9'), EVENTS.map((e) => e[0] || '9').sort(), 'Events out of date order');
 for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../public${s.book.href}`, import.meta.url)), `No Winners Book saved for ${s.year}`);
+for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../src/assets/books/${s.year}.jpg`, import.meta.url)), `No cover for the ${s.year} Winners Book`);
 for (const s of SHOWS) assert(!s.album || albums[s.album], `Unknown album on the ${s.year} show`);
 assert(!/@[a-z]|\d{3}[-.]\d{4}/i.test(JSON.stringify(EVENTS)), 'Email address or phone number in the events');
 // Design news: every dated year has one story, with a title, a note and a Wikipedia page.
@@ -41,13 +42,12 @@ for (const [page, p] of Object.entries(pictures)) {
 const { PRESIDENTS, ledIn } = await import('../src/data/presidents.ts');
 assert.deepEqual(PRESIDENTS.map((p) => p.from ?? 9999), PRESIDENTS.map((p) => p.from ?? 9999).sort(), 'Presidents out of order');
 for (const s of SHOWS) assert(ledIn(s.year).some((p) => p.name === s.president), `${s.president} wasn’t president in ${s.year}`);
-// Boards: each belongs to a president, has nobody's contact details, and has an address of its own.
-const { BOARDS, boardId } = await import('../src/data/boards.ts');
+// Boards: each belongs to a president, and has nobody's contact details.
+const { BOARDS } = await import('../src/data/boards.ts');
 for (const b of BOARDS) {
   assert(PRESIDENTS.some((p) => p.name === b.president), `Unknown president on the ${b.label} board`);
   assert(b.source && b.years.length && b.people.every((p) => p.length === 2 && p.every((s) => s && s === s.trim())), `Bad ${b.label} board`);
 }
-assert.equal(new Set(BOARDS.map((b) => boardId(b.label))).size, BOARDS.length, 'Two boards share a label');
 assert(!/@|\d{3}[-. ]\d{4}/.test(JSON.stringify(BOARDS)), 'Email address or phone number in the boards');
 // The updates log: real dates, newest first, and no private details.
 const { UPDATES } = await import('../src/data/updates.ts');

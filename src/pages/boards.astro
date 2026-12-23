@@ -3,7 +3,8 @@ import Base from '@/layouts/Base.astro';
 import Band from '@/components/Band.astro';
 import PageTitle from '@/components/PageTitle.astro';
 import { PRESIDENTS } from '@/data/presidents';
-import { BOARDS, boardId } from '@/data/boards';
+import Roster from '@/components/Roster.astro';
+import { BOARDS } from '@/data/boards';
 ---
 <Base title="Past Boards" description="The presidents and board members who ran AIGA Honolulu, from its founding in 1990 on.">
   <PageTitle slot="title" title="Past Boards">
@@ -21,10 +22,9 @@ import { BOARDS, boardId } from '@/data/boards';
           <div>
             {name}{note && <small>{note}</small>}
             {BOARDS.filter((b) => b.president === name).map(({ label, source, people }) => (
-              <details class="team" id={boardId(label)}>
+              <details class="team">
                 <summary>{label} Board</summary>
-                <dl>{people.map(([role, who]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd>{who}</dd></div>)}</dl>
-                <small>{source}</small>
+                <Roster {people} {source} />
               </details>
             ))}
           </div>
@@ -35,12 +35,3 @@ import { BOARDS, boardId } from '@/data/boards';
     <p><a class="btn" href="/add/" data-kind="Correction">Add Something</a></p>
   </Band>
 </Base>
-
-<script>
-  // A link from a year page opens the board it points to. Read from the address, since :target isn't set this early.
-  const board = document.getElementById(location.hash.slice(1));
-  if (board instanceof HTMLDetailsElement) {
-    board.open = true;
-    board.scrollIntoView();
-  }
-</script>
