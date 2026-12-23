@@ -72,6 +72,12 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
   )}
   {show && (
     <Band title="Hawai‘i’s 5-O Winners" id="winners">
+      <dl class="facts" slot="lead">
+        <div><dt>Show</dt><dd>No. {show.show.no}</dd></div>
+        {show.show.venue && <div><dt>Venue</dt><dd>{show.show.venue}</dd></div>}
+        <div><dt>Judges</dt>{show.show.judges.map((j) => <dd>{j}</dd>)}</div>
+        <div><dt>President</dt><dd>{show.show.president}</dd></div>
+      </dl>
       <Fragment slot="rail">
         <p>The chapter’s design competition. <b class="hot">Yellow</b> awards were the judges’ top picks.</p>
         <p><a href="/winners/">Search Every Show</a></p>

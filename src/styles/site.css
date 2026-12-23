@@ -285,6 +285,11 @@ input:not([type='checkbox']), select, textarea { width: 100%; min-height: 42px; 
 .show dl { margin-top: 12px; font-size: var(--text-md); }
 .show dl div { display: grid; grid-template-columns: 11ch 1fr; }
 dt { color: var(--dim); }
+/* a show's facts, set large across the top of its section */
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1.2fr 1.2fr 1fr; gap: 28px 40px; padding-block: 18px 32px; border-top: 2px solid var(--dim); }
+.facts dt { margin-bottom: 10px; font: 650 var(--text-xs)/1.4 var(--wide); letter-spacing: 0.05em; text-transform: uppercase; }
+.facts dd { margin: 0; font: 400 clamp(28px, 3vw, 38px)/1.08 var(--tall); text-wrap: balance; }
+.facts div:first-child dd { color: var(--hot); }
 .note { margin-top: 12px; max-width: var(--measure-m); }
 .book { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; max-width: 620px; margin-top: 24px; padding: 20px; background: var(--field); border: 1px solid var(--faint); }
 .book img { display: block; width: 100%; height: auto; }
@@ -563,6 +568,9 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
   .events .pic { width: 66px; height: 48px; }
   .events .shots { flex-direction: column; }
   .show > .shots { float: none; margin: 14px 0 0; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .facts { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
 }
 @media (max-width: 420px) {
   .hop .tabs { gap: 0 10px; flex-wrap: nowrap; }
