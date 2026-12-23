@@ -129,7 +129,7 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 .mosaic li { position: relative; width: 100%; height: 100%; aspect-ratio: 3 / 2; overflow: hidden; } /* the ratio sets the least height; 100% fills a taller masthead */
 .mosaic .big { grid-area: span 2 / span 2; }
 /* film grain over the black and white, gone with it on hover */
-.jump a:has(img)::after, .photos::after, .pic::before, .tile::before { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: 0.5; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.4 0 0 0 -.7 2.4 0 0 0 -.7 2.4 0 0 0 -.7 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.jump a:has(img)::after, .photos::after, .snap::after, .pic::before, .tile::before { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: 0.5; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.4 0 0 0 -.7 2.4 0 0 0 -.7 2.4 0 0 0 -.7 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
 .title { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 48px; padding-top: 14px; }
 .title > div { flex: 1 1 300px; padding-bottom: 10px; }
 .title p { max-width: var(--measure-s); font-size: var(--text-lg); line-height: 1.5; }
@@ -176,6 +176,8 @@ h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppe
 .photos .snap { z-index: 3; overflow: visible; rotate: 1.5deg; scale: 1.1; box-shadow: 0 0 0 3px var(--bone), 0 5px 16px 3px #0008; }
 .photos .snap.left { rotate: -1.3deg; }
 .photos .snap:only-child { z-index: 1; } /* full height, so back in the fade: the timeline sits on it */
+.photos .snap::after { background-size: 218px; opacity: 0.36; } /* evens out the scale, and the fade that softens the wall's grain */
+.photos .snap:only-child::after { content: none; } /* the wall's own grain covers it there */
 .photos .snap img { filter: url(#expose) brightness(0.82); }
 .photos::after { z-index: 1; }
 /* a year without photos: its events as posters, the longest word filling each one's width */
@@ -544,6 +546,7 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
   .dial { --step: 84px; }
   .photos div:nth-child(n + 4) { display: none; }
   .photos .snap { z-index: 1; box-shadow: 0 0 0 2px var(--bone), 0 4px 10px 2px #0008; } /* back in the fade: the count sits on it here */
+  .photos .snap::after { content: none; }
   .yearhead .title { padding-top: 116px; }
   .front h1 { font-size: 15.6vw; }
   .yearhead .title .lost { position: static; margin-top: 14px; }
