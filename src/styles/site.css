@@ -47,7 +47,7 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 @media (hover: hover) { .mast a:hover { text-decoration: none; } }
 .mast :focus-visible { outline-color: var(--bg); }
 .mast nav, .mast nav > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; font-size: var(--text-md); line-height: 44px; }
-.mast nav { position: relative; }
+.mast nav { position: relative; z-index: 3; } /* above the headline, whose text box reaches up over this row and would take the clicks */
 .mega summary { list-style: none; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .mega[open] .panel { animation: drop 180ms var(--out); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }

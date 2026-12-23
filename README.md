@@ -32,13 +32,12 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | `src/data/world-images.json` | The Wikimedia Commons picture and credit for each piece of design news. Add a file name, then run `node scripts/world-images.mjs` |
 | `src/styles/tokens.css` | The design tokens: colors, type, sizes, spacing at the page edge and motion |
 | `src/styles/site.css` | Every other style, built on the tokens |
-| `src/components/` | The pieces pages are made of, such as `Band` (a section), `PageTitle`, `Header`, `Flyer` and `Meanwhile` |
 | `src/data/presidents.ts` | Chapter presidents and their terms |
 | `src/data/shows.ts` | Venue, judges, president and status for each show, plus the events and their Flickr albums |
 | `src/data/albums.json`, `src/assets/albums/` | Photo count, photographer and cover for each album. `at` aims the crop, across then down, to keep heads in frame |
-| `src/components/` | The time capsule, the halftone screen they print through, the Browse by Year menu and the draggable timeline |
+| `src/components/` | The pieces pages are made of, such as `Header`, `PageTitle`, `Band` (a section) and `Flyer`, plus the time capsule, the halftone screen, the Browse by Year menu and the draggable timeline |
 | `src/data/archive.ts` | Joins the data for the pages |
-| `src/layouts/Base.astro` | Head, menu, footer and styles for every page |
+| `src/layouts/Base.astro` | The frame every page shares |
 | `src/pages/index.astro` | Home: the photo masthead, a photo for every year and the capsule |
 | `src/components/ShareForm.astro` | The Add Something form: opens as a modal from any link to `/add/`, which is also a page of its own |
 | `src/pages/[year].astro` | One page per year, built from the data |
