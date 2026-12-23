@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import { PRESIDENTS } from '@/data/presidents';
+---
+<Base title="Past Presidents" description="Who led AIGA Honolulu, from its founding in 1990 on, with the years each president served.">
+  <Fragment slot="title">
+    <h1>Past Presidents</h1>
+    <div><p>The volunteers who led AIGA Honolulu, from its founding in 1990.</p></div>
+  </Fragment>
+  <section class="band wrap">
+    <div class="rail">
+      <h2>In Order</h2>
+      <p>“About” means the chapter named them as a past president but we haven’t found their dates. Those years are our guess from who came before and after.</p>
+    </div>
+    <div class="body">
+      <ul class="events terms">
+        {PRESIDENTS.map(({ name, from, to, likely, note }) => (
+          <li><span class="dim">{from ? `${likely ? 'About ' : ''}${from}–${to}` : 'Dates unknown'}</span><span>{name}{note && <small>{note}</small>}</span></li>
+        ))}
+      </ul>
+      <p class="note">Were you president, or do you know who was? We’re missing dates from the 1990s and everything after 2019.</p>
+      <p><a class="btn" href="/add/" data-kind="Correction">Add Something</a></p>
+    </div>
+  </section>
+</Base>

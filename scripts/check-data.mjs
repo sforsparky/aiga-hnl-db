@@ -37,6 +37,10 @@ for (const [page, p] of Object.entries(pictures)) {
   assert(p.by && p.license && p.image && /^https:\/\/commons\.wikimedia\.org\//.test(p.source), `Bad picture credit: ${page}`);
   assert(existsSync(new URL(`../src/assets/world/${p.image}.jpg`, import.meta.url)), `No picture saved for ${page}`);
 }
+// Presidents: in order, and the shows agree on who led the chapter.
+const { PRESIDENTS, ledIn } = await import('../src/data/presidents.ts');
+assert.deepEqual(PRESIDENTS.map((p) => p.from ?? 9999), PRESIDENTS.map((p) => p.from ?? 9999).sort(), 'Presidents out of order');
+for (const s of SHOWS) assert(ledIn(s.year).some((p) => p.name === s.president), `${s.president} wasn’t president in ${s.year}`);
 // The updates log: real dates, newest first, and no private details.
 const { UPDATES } = await import('../src/data/updates.ts');
 for (const u of UPDATES) assert(/^\d{4}-\d\d-\d\d$/.test(u.date) && !Number.isNaN(Date.parse(u.date)) && u.what && u.more, `Bad update: ${u.what}`);

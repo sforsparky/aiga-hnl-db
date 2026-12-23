@@ -30,6 +30,7 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | `public/books/` | Winners Books, shrunk for the web. Studio addresses and phone numbers are taken out first |
 | `src/data/world.json` | One piece of design news for each year: title, note and Wikipedia page |
 | `src/data/world-images.json` | The Wikimedia Commons picture and credit for each piece of design news. Add a file name, then run `node scripts/world-images.mjs` |
+| `src/data/presidents.ts` | Chapter presidents and their terms |
 | `src/data/shows.ts` | Venue, judges, president and status for each show, plus the events and their Flickr albums |
 | `src/data/albums.json`, `src/assets/albums/` | Photo count, photographer and cover for each album. `at` aims the crop, across then down, to keep heads in frame |
 | `src/components/` | The time capsule, the halftone screen they print through, the Browse by Year menu and the draggable timeline |

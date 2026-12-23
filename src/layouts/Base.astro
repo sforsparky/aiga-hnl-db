@@ -136,6 +136,7 @@ const facts = JSON.stringify({
           <p>Kept by Mark Guillermo, the chapter’s former digital director. It’s unofficial and isn’t run by AIGA.</p>
           <p>Credits appear as the sources printed them, so some names are spelled more than one way. <a href="/add/" data-kind="Correction">Send a correction.</a></p>
           <p>The site’s code and data are <a href="https://github.com/sforsparky/aiga-hnl-db" target="_blank" rel="noopener">on GitHub.</a> Fix a credit or add a record there.</p>
+          <p>See who led the chapter on the <a href="/presidents/">past presidents</a> page.</p>
         </section>
         <section>
           <h2>Colophon</h2>
@@ -529,6 +530,8 @@ const facts = JSON.stringify({
   @media (hover: hover) { .album:hover { color: var(--hot); text-decoration: none; } }
   .show > .shots { float: right; margin: 0 0 12px 20px; }
   .show table, .show .note { clear: right; }
+  .terms li { grid-template-columns: 17ch 1fr; min-height: 56px; }
+  .terms ~ p { margin-top: 24px; }
   .events small { display: block; color: var(--dim); font-size: 13px; }
 
   .gaps li { display: grid; grid-template-columns: 17ch 1fr; gap: 12px; padding-block: 8px; border-top: 1px solid #1d1b1a; color: var(--dim); }
@@ -681,6 +684,7 @@ const facts = JSON.stringify({
     td:empty { display: none; }
     .gaps li { grid-template-columns: 1fr; gap: 0; }
     .events li { grid-template-columns: 6ch 1fr auto; gap: 10px; padding-inline: 0; }
+    .terms li { grid-template-columns: 16ch 1fr; }
     .events .label { display: none; }
     .events .pic { width: 66px; height: 48px; }
     .events .shots { flex-direction: column; }
