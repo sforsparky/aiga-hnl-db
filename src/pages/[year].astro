@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Show from '@/components/Show.astro';
+import ShowCard from '@/components/ShowCard.astro';
 import { Image } from 'astro:assets';
 import Arrow from '@/components/Arrow.astro';
 import Dial from '@/components/Dial.astro';
@@ -75,15 +76,7 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
   )}
   {show && (
     <Band title="The Winners" id="winners">
-      <div class="lead" slot="lead">
-        <h2>Hawai‘i’s 5-O {yr}</h2>
-        <p>AIGA Honolulu’s design competition and awards show</p>
-        <dl>
-          {show.show.venue && <div><dt>Venue</dt><dd>{show.show.venue}</dd></div>}
-          <div><dt>Judges</dt>{show.show.judges.map((j) => <dd>{j}</dd>)}</div>
-          <div><dt>President</dt><dd>{show.show.president}</dd></div>
-        </dl>
-      </div>
+      <ShowCard show={show.show} slot="lead" />
       <Fragment slot="rail">
         <p><b class="hot">Yellow</b> awards were the judges’ top picks.</p>
         <p><a href="/winners/">Search Every Show</a></p>

@@ -1,0 +1,53 @@
+{
+ "Hawai‘i Convention Center": {
+  "image": "hawaii-convention-center",
+  "by": "David Cornwell",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_the_Hawaii_Convention_Center_at_night_(iau0919a).jpg"
+ },
+ "WCC Palikū Theatre": {
+  "image": "paliku-theatre",
+  "shows": "The Windward Community College campus",
+  "by": "Eric Tessmer",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Windward_Community_College_Kaneohe_(52129694993).jpg"
+ },
+ "Honolulu Design Center": {
+  "image": "honolulu-design-center",
+  "by": "torus",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://www.flickr.com/photos/57449524@N00/2046013484"
+ },
+ "Pauahi Tower": {
+  "image": "pauahi-tower",
+  "by": "w_lemay",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://www.flickr.com/photos/59081381@N03/52257354784"
+ },
+ "Bishop Museum": {
+  "image": "bishop-museum",
+  "shows": "Hawaiian Hall",
+  "by": "Daniel Ramirez",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://www.flickr.com/photos/21442511@N08/22471241648"
+ },
+ "Battleship Missouri": {
+  "image": "battleship-missouri",
+  "by": "cliff1066",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Uss_missouri_memorial.jpg"
+ },
+ "Prince Waikiki": {
+  "image": "prince-waikiki",
+  "by": "Daniel Ramirez",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://www.flickr.com/photos/21442511@N08/4915417038"
+ }
+}

@@ -38,6 +38,13 @@ for (const [page, p] of Object.entries(pictures)) {
   assert(p.by && p.license && p.image && /^https:\/\/commons\.wikimedia\.org\//.test(p.source), `Bad picture credit: ${page}`);
   assert(existsSync(new URL(`../src/assets/world/${p.image}.jpg`, import.meta.url)), `No picture saved for ${page}`);
 }
+
+// Every venue picture belongs to a show, is saved, and credits its photographer and license.
+for (const [venue, p] of Object.entries(JSON.parse(readFileSync(new URL('../src/data/venues.json', import.meta.url), 'utf8')))) {
+  assert(SHOWS.some((s) => s.venue === venue), `No show at ${venue}`);
+  assert(p.by && p.license && p.terms && p.source, `No credit for ${venue}`);
+  assert(existsSync(new URL(`../src/assets/venues/${p.image}.jpg`, import.meta.url)), `No picture saved for ${venue}`);
+}
 // Presidents: in order, and the shows agree on who led the chapter.
 const { PRESIDENTS, ledIn } = await import('../src/data/presidents.ts');
 assert.deepEqual(PRESIDENTS.map((p) => p.from ?? 9999), PRESIDENTS.map((p) => p.from ?? 9999).sort(), 'Presidents out of order');

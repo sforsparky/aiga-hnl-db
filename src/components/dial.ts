@@ -40,7 +40,7 @@ export function dial() {
     if (!page || primed.has(i)) return;
     primed.add(i);
     for (const el of [page.photos, page.pane]) document.adoptNode(el); // images in a parsed page load nothing until they belong to this one
-    for (const img of [...page.photos.querySelectorAll('img'), ...page.pane.querySelectorAll<HTMLImageElement>('.pic img')]) {
+    for (const img of [...page.photos.querySelectorAll('img'), ...page.pane.querySelectorAll<HTMLImageElement>('.pic img, .lead img')]) {
       img.loading = 'eager';
       img.src = img.src; // starts the download
       img.decode().catch(() => {}); // unpacks it now, not mid-slide
