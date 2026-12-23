@@ -1,0 +1,46 @@
+---
+import Base from '@/layouts/Base.astro';
+import Band from '@/components/Band.astro';
+import PageTitle from '@/components/PageTitle.astro';
+import { PRESIDENTS } from '@/data/presidents';
+import { BOARDS, boardId } from '@/data/boards';
+---
+<Base title="Past Boards" description="The presidents and board members who ran AIGA Honolulu, from its founding in 1990 on.">
+  <PageTitle slot="title" title="Past Boards">
+    <p>The volunteers who ran AIGA Honolulu, from its founding in 1990.</p>
+  </PageTitle>
+  <Band title="By President">
+    <Fragment slot="rail">
+      <p>Open a year to see who served with each president. Names and roles are as the chapter printed them.</p>
+      <p>“About” means the chapter named them as a past president but we haven’t found their dates. Those years are our guess from who came before and after.</p>
+    </Fragment>
+    <ul class="events terms">
+      {PRESIDENTS.map(({ name, from, to, likely, note }) => (
+        <li>
+          <span class="dim">{from ? `${likely ? 'About ' : ''}${from}–${to}` : 'Dates unknown'}</span>
+          <div>
+            {name}{note && <small>{note}</small>}
+            {BOARDS.filter((b) => b.president === name).map(({ label, source, people }) => (
+              <details class="team" id={boardId(label)}>
+                <summary>{label} Board</summary>
+                <dl>{people.map(([role, who]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd>{who}</dd></div>)}</dl>
+                <small>{source}</small>
+              </details>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="note">Were you on a board, or do you know who was? We’re missing every list before 2004, plus 2005, 2008, 2010, 2018 and 2020.</p>
+    <p><a class="btn" href="/add/" data-kind="Correction">Add Something</a></p>
+  </Band>
+</Base>
+
+<script>
+  // A link from a year page opens the board it points to. Read from the address, since :target isn't set this early.
+  const board = document.getElementById(location.hash.slice(1));
+  if (board instanceof HTMLDetailsElement) {
+    board.open = true;
+    board.scrollIntoView();
+  }
+</script>

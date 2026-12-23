@@ -1,2 +1,4 @@
 # One address for the archive.
 https://aigahnl.netlify.app/* https://aigahnl.inmydna.com/:splat 301!
+# The boards page started out as a list of presidents.
+/presidents/* /boards/ 301

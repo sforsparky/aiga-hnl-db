@@ -41,6 +41,14 @@ for (const [page, p] of Object.entries(pictures)) {
 const { PRESIDENTS, ledIn } = await import('../src/data/presidents.ts');
 assert.deepEqual(PRESIDENTS.map((p) => p.from ?? 9999), PRESIDENTS.map((p) => p.from ?? 9999).sort(), 'Presidents out of order');
 for (const s of SHOWS) assert(ledIn(s.year).some((p) => p.name === s.president), `${s.president} wasn’t president in ${s.year}`);
+// Boards: each belongs to a president, has nobody's contact details, and has an address of its own.
+const { BOARDS, boardId } = await import('../src/data/boards.ts');
+for (const b of BOARDS) {
+  assert(PRESIDENTS.some((p) => p.name === b.president), `Unknown president on the ${b.label} board`);
+  assert(b.source && b.years.length && b.people.every((p) => p.length === 2 && p.every((s) => s && s === s.trim())), `Bad ${b.label} board`);
+}
+assert.equal(new Set(BOARDS.map((b) => boardId(b.label))).size, BOARDS.length, 'Two boards share a label');
+assert(!/@|\d{3}[-. ]\d{4}/.test(JSON.stringify(BOARDS)), 'Email address or phone number in the boards');
 // The updates log: real dates, newest first, and no private details.
 const { UPDATES } = await import('../src/data/updates.ts');
 for (const u of UPDATES) assert(/^\d{4}-\d\d-\d\d$/.test(u.date) && !Number.isNaN(Date.parse(u.date)) && u.what && u.more, `Bad update: ${u.what}`);

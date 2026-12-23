@@ -33,6 +33,7 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | `src/styles/tokens.css` | The design tokens: colors, type, sizes, spacing at the page edge and motion |
 | `src/styles/site.css` | Every other style, built on the tokens |
 | `src/data/presidents.ts` | Chapter presidents and their terms |
+| `src/data/boards.ts` | Board lists by year, each with where and when it was printed. Names and roles only |
 | `src/data/shows.ts` | Venue, judges, president and status for each show, plus the events and their Flickr albums |
 | `src/data/albums.json`, `src/assets/albums/` | Photo count, photographer and cover for each album. `at` aims the crop, across then down, to keep heads in frame |
 | `src/components/` | The pieces pages are made of, such as `Header`, `PageTitle`, `Band` (a section) and `Flyer`, plus the time capsule, the halftone screen, the Browse by Year menu and the draggable timeline |
