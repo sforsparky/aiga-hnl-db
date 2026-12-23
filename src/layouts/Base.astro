@@ -534,8 +534,39 @@ const facts = JSON.stringify({
   .terms ~ p { margin-top: 24px; }
   .events small { display: block; color: var(--dim); font-size: 13px; }
 
-  .gaps li { display: grid; grid-template-columns: 17ch 1fr; gap: 12px; padding-block: 8px; border-top: 1px solid #1d1b1a; color: var(--dim); }
-  .gaps b { color: var(--hot); font-weight: 400; }
+  /* What's still missing, as a photocopied flyer taped to the wall */
+  #missing { overflow-x: clip; } /* the tape can reach past a narrow screen */
+  .flyer { position: relative; width: min(820px, 100% - 40px); margin: 96px auto; rotate: -1.4deg; color: var(--bg); }
+  .flyer::before, .flyer::after { content: ''; position: absolute; z-index: 1; top: -15px; width: 116px; height: 34px; background: var(--grain), var(--hot); filter: url(#ink); }
+  .flyer::before { left: -34px; rotate: -32deg; }
+  .flyer::after { right: -34px; rotate: 29deg; }
+  .sheet { position: relative; isolation: isolate; display: grid; grid-template-columns: 5fr 8fr; gap: 0 32px; padding: 30px 40px 28px; }
+  .sheet::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#0b0a0a2e 0.7px, transparent 1px) 0 0 / 4px 4px, var(--bone); filter: url(#nick); }
+  .sheet > :is(h2, .ask, .reward) { grid-column: 1 / -1; }
+  .flyer h2 { margin: 0; font: 400 min(33vw, 318px)/0.86 var(--tall); font-stretch: normal; letter-spacing: 0; text-align: center; text-transform: uppercase; color: var(--bg); filter: url(#press); }
+  .ask { margin: 16px 0 26px; padding: 9px 12px; background: var(--bg); color: var(--bone); font: 700 clamp(14px, 2.6vw, 22px)/1.25 var(--wide); font-stretch: 125%; text-align: center; text-transform: uppercase; }
+  .cover { display: flex; flex-direction: column; align-items: center; justify-content: space-between; aspect-ratio: 4 / 5; padding: 18px 12px; background: radial-gradient(#d5d7d352 0.8px, transparent 1.1px) 0 0 / 5px 5px, var(--bg); color: var(--bone); box-shadow: inset 12px 0 0 #0b0a0a, inset 13px 0 0 #d5d7d366; text-transform: uppercase; }
+  .cover b { font: 400 76px/0.9 var(--tall); }
+  .cover i { font: 400 118px/0.8 var(--tall); color: var(--hot); }
+  .cover small { font: 700 12px/1.2 var(--wide); font-stretch: 125%; }
+  .lost-book p { margin: 10px 0 0; font-size: 13px; line-height: 1.45; }
+  .gaps li { padding-block: 9px; border-top: 1px solid var(--bg); line-height: 1.45; }
+  .gaps li:last-child { border-bottom: 1px solid var(--bg); }
+  .gaps b { display: block; font: 700 15px/1.4 var(--wide); font-stretch: 125%; text-transform: uppercase; }
+  .reward { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 26px; }
+  .reward p { margin: 0; }
+  .reward b { display: block; font: 700 clamp(16px, 2.4vw, 20px)/1.3 var(--wide); font-stretch: 125%; text-transform: uppercase; }
+  .reward .btn { flex: none; color: var(--hot); }
+  .reward .btn::before { background: var(--bg); }
+  @media (hover: hover) { .reward .btn:hover::before { background: var(--faint); } }
+  .flyer :focus-visible { outline-color: var(--bg); }
+  .tabs-off { display: flex; border-top: 1px dashed var(--bg); background: linear-gradient(var(--bone) 0 0) top / 100% 7px no-repeat; }
+  .tabs-off span { flex: 1; display: grid; place-items: center; height: 178px; background: var(--bone); border-left: 1px solid var(--bg); writing-mode: vertical-rl; font-size: 13px; font-weight: 700; line-height: 1; transform-origin: top; }
+  .tabs-off span:first-child { border-left: 0; }
+  .tabs-off .gone { height: 11px; border-color: transparent; filter: url(#tear); }
+  .tabs-off span:nth-child(5) { rotate: x 24deg; }
+  .tabs-off span:nth-child(8) { rotate: 2.5deg; }
+  .tabs-off span:nth-child(12) { rotate: -3deg; }
 
   .form { display: grid; gap: 18px; }
   .form label { display: grid; gap: 6px; align-content: start; color: var(--dim); }
@@ -682,7 +713,15 @@ const facts = JSON.stringify({
     td { display: block; border: 0; padding: 0; }
     td.t { width: auto; }
     td:empty { display: none; }
-    .gaps li { grid-template-columns: 1fr; gap: 0; }
+    .flyer { margin-block: 72px; rotate: -1deg; }
+    .flyer::before, .flyer::after { width: 84px; height: 28px; }
+    .flyer::before { left: -20px; } .flyer::after { right: -20px; }
+    .sheet { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 22px; }
+    .lost-book { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: end; margin-bottom: 20px; }
+    .lost-book p { margin: 0; }
+    .cover { padding: 12px 8px 12px 18px; } .cover b { font-size: 42px; } .cover i { font-size: 62px; } .cover small { font-size: 9px; }
+    .reward { flex-direction: column; align-items: flex-start; }
+    .tabs-off span:nth-child(n + 9) { display: none; }
     .events li { grid-template-columns: 6ch 1fr auto; gap: 10px; padding-inline: 0; }
     .terms li { grid-template-columns: 16ch 1fr; }
     .events .label { display: none; }
