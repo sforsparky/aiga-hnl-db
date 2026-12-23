@@ -22,6 +22,7 @@
 
   /* texture */
   --grain: radial-gradient(#0b0a0a66 0.8px, transparent 1px) 0 0 / 3px 3px; /* ink dots, laid over yellow */
+  --grain-light: radial-gradient(#ffffffa6 0.8px, transparent 1px) 0 0 / 3px 3px; /* the same in white, behind small type */
 
   /* type */
   --mono: 'Sometype Mono Variable', ui-monospace, monospace; /* body */

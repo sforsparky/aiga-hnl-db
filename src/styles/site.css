@@ -110,6 +110,7 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 /* yellow hovers are printed like the bars: rough edge, dot grain */
 .mast a, .mega summary { position: relative; isolation: isolate; }
 :is(.mast nav a:not(.btn, .brand), .mega summary, .jump b, .peek figcaption)::before { position: absolute; inset: var(--room, 0); background: var(--grain), var(--hot); z-index: -1; filter: url(#ink); }
+:is(.mast nav a:not(.btn, .brand), .mega summary)::before { background: var(--grain-light), var(--hot); } /* black dots would crowd the small type */
 @media (hover: hover) { :is(.mast nav a:not(.btn, .brand), .mega summary):hover::before, .jump a:hover b::before { content: ''; } }
 .mega[open] summary::before, .peek figcaption::before { content: ''; }
 .panel p { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 14px; padding-top: 8px; line-height: 44px; }
