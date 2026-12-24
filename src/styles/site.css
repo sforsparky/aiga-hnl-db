@@ -193,6 +193,9 @@ h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppe
 .front h1 span { display: block; position: relative; isolation: isolate; width: fit-content; padding: 0 0.1em; white-space: nowrap; }
 .front h1 span::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hot); filter: url(#ink); }
 .front h1 b { display: inline-block; font-weight: 400; filter: url(#press); }
+/* A paper label stuck on crooked, hanging off the title's top corner. Red ink on paper, darkened so it reads at phone size. */
+.front h1 .stamp { position: absolute; left: -2%; bottom: 95%; z-index: 1; padding: 0.4em 0.7em; font-size: max(12px, 0.16em); line-height: 1.2; letter-spacing: 0.02em; color: color-mix(in srgb, var(--red) 80%, var(--bg)); rotate: -5deg; }
+.front h1 .stamp::before { inset: 0; background: var(--bone); }
 .mast:has(+ .front) { position: fixed; margin-right: 0; border: 0; background: none; transition: background var(--medium); }
 .mast.docked:has(+ .front) { background: var(--bg); padding-bottom: 10px; }
 .mast:has(+ .front) .brand { transition: opacity var(--medium); }
