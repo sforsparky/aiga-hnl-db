@@ -49,6 +49,10 @@ export const BOARDS: { president: string; label: string; years: number[]; source
     people: [['Vice President', 'Matt Honda'], ['Secretary', 'Mihaela Banu'], ['Treasurer', 'Stevie-Lyn Kim'], ['Communications', 'Lilian Cheng'], ['Web & Interactive', 'Mark Guillermo'], ['At Large', 'Alex Kawamoto'], ['Education', 'Scott Kawamura'], ['Logistics', 'Dori Leong'], ['Sponsorship', 'Di Salas']],
   },
   {
+    president: 'Malia Wisch', label: '2018', years: [2018], source: 'Board photo from 2018, names from Mark Guillermo',
+    people: [['Board Member', 'Stevie-Lyn Kim'], ['Board Member', 'Lilian Cheng'], ['Board Member', 'Mark Guillermo'], ['Board Member', 'Alex Kawamoto'], ['Board Member', 'Scott Kawamura'], ['Board Member', 'Dori Leong'], ['Board Member', 'Di Salas'], ['Board Member', 'Brent Shiratori']],
+  },
+  {
     president: 'Stevie-Lyn Kim', label: 'Summer 2019', years: [2019], source: 'Chapter website, July 2019',
     people: [['Vice President', 'Chase Conching'], ['Corporate Partnership Director', 'Brent Shiratori'], ['Treasurer / Programming Director', 'Dori Leong'], ['Engagement Director', 'Alex Kawamoto'], ['Communications Chair', 'Lilian Cheng'], ['Digital Director', 'Mark Dean Guillermo']],
   },

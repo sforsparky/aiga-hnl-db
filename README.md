@@ -20,7 +20,7 @@ The 2009 winners are the biggest gap. The home page lists what else is missing.
 
 ## Reusing This
 
-The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos/aigahonolulu/albums/) and are marked All Rights Reserved. The Winners Book and the work shown in it belong to the people who made them. The design news pictures come from Wikimedia Commons, each under the license listed in `src/data/world-images.json`. The code has no open-source license yet.
+The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos/aigahonolulu/albums/) and are marked All Rights Reserved. The portraits of board members belong to the people pictured and whoever took them, so please don’t reuse them. The Winners Book and the work shown in it belong to the people who made them. The design news pictures come from Wikimedia Commons, each under the license listed in `src/data/world-images.json`. The code has no open-source license yet.
 
 ## Where Things Live
 
@@ -34,6 +34,7 @@ The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos
 | `src/styles/site.css` | Every other style, built on the tokens |
 | `src/data/presidents.ts` | Chapter presidents and their terms |
 | `src/data/boards.ts` | Board lists by year, each with where and when it was printed. Names and roles only |
+| `src/data/portraits.ts`, `src/assets/portraits/` | Board members’ portraits, one file per person, named after them. `PORTRAITS` takes them all off the site at once |
 | `src/data/shows.ts` | Venue, judges, president and status for each show, plus the events and their Flickr albums |
 | `src/data/albums.json`, `src/assets/albums/` | Photo count, photographer and cover for each album. `at` aims the crop, across then down, to keep heads in frame |
 | `src/components/` | The pieces pages are made of, such as `Header`, `PageTitle`, `Band` (a section), `Roster` (a board) and `Flyer`, plus the time capsule, the halftone screen, the Browse by Year menu and the draggable timeline |

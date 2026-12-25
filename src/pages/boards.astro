@@ -1,37 +1,80 @@
 ---
 import Base from '@/layouts/Base.astro';
-import Band from '@/components/Band.astro';
 import PageTitle from '@/components/PageTitle.astro';
+import Portrait from '@/components/Portrait.astro';
 import { PRESIDENTS } from '@/data/presidents';
-import Roster from '@/components/Roster.astro';
 import { BOARDS } from '@/data/boards';
+import { known } from '@/data/portraits';
+
+/** Years as a reader would say them: "2004, 2006" or "2011–2015". */
+function span(years: number[]) {
+  const runs: number[][] = [];
+  for (const y of [...new Set(years)].sort()) runs.at(-1)?.at(-1) === y - 1 ? runs.at(-1)!.push(y) : runs.push([y]);
+  return runs.map((r) => (r.length > 1 ? `${r[0]}–${r.at(-1)}` : `${r[0]}`)).join(', ');
+}
+
+// One era for each president with a board list. Everyone in it appears once, with each role they held and the years it was printed.
+const eras = PRESIDENTS.flatMap(({ name, from, to, note }) => {
+  const boards = BOARDS.filter((b) => b.president === name);
+  if (!boards.length) return [];
+  const years = boards.flatMap((b) => b.years), oneYear = new Set(years).size === 1;
+  const people = new Map<string, { name: string; roles: Map<string, number[]> }>();
+  for (const b of boards) for (const [printed, who] of b.people) {
+    const role = printed.replace(' and ', ' & '); // the chapter printed some roles both ways
+    const p = people.get(known(who)) ?? { name: who, roles: new Map<string, number[]>() };
+    p.roles.set(role, [...(p.roles.get(role) ?? []), ...b.years]);
+    people.set(known(who), p);
+  }
+  return [{
+    name, note, id: name.toLowerCase().replace(/[^a-z]+/g, '-'), when: from ? `${from}–${to}` : span(years),
+    sources: [...new Set(boards.map((b) => b.source))],
+    people: [...people.values()].map((p) => ({ name: p.name, roles: [...p.roles].map(([role, ys]) => ({ role, when: oneYear ? '' : span(ys) })) })),
+  }];
+});
+const early = PRESIDENTS.filter((p) => !eras.some((e) => e.name === p.name));
+const first = `${early[0].from}–${early.at(-1)!.to}`;
 ---
 <Base title="Past Boards" description="The presidents and board members who ran AIGA Honolulu, from its founding in 1990 on.">
   <PageTitle slot="title" title="Past Boards">
     <p>The volunteers who ran AIGA Honolulu, from its founding in 1990.</p>
   </PageTitle>
-  <Band title="By President">
-    <Fragment slot="rail">
-      <p>Open a year to see who served with each president. Names and roles are as the chapter printed them.</p>
-      <p>“About” means the chapter named them as a past president but we haven’t found their dates. Those years are our guess from who came before and after.</p>
-    </Fragment>
-    <ul class="events terms">
-      {PRESIDENTS.map(({ name, from, to, likely, note }) => (
-        <li>
-          <span class="dim">{from ? `${likely ? 'About ' : ''}${from}–${to}` : 'Dates unknown'}</span>
-          <div>
-            {name}{note && <small>{note}</small>}
-            {BOARDS.filter((b) => b.president === name).map(({ label, source, people }) => (
-              <details class="team">
-                <summary>{label} Board</summary>
-                <Roster {people} {source} />
-              </details>
-            ))}
-          </div>
-        </li>
-      ))}
-    </ul>
-    <p class="note">Were you on a board, or do you know who was? We’re missing every list before 2004, plus 2005, 2008, 2010, 2018 and 2020.</p>
+
+  <nav class="eras wrap" aria-label="Jump to a president">
+    <a href="#first"><b>{first}</b> First Presidents</a>
+    {eras.map((e) => <a href={`#${e.id}`}><b>{e.when}</b> {e.name}</a>)}
+  </nav>
+
+  <section class="era wrap" id="first">
+    <h2>{first}</h2>
+    <div>
+      <ul class="firsts">
+        {early.map(({ name, from, to, likely, note }) => <li><b>{name}</b> <span>{likely && 'About '}{from}–{to}</span>{note && <small>{note}</small>}</li>)}
+      </ul>
+      <p class="source">“About” means the chapter named them as a past president but we haven’t found their dates. Those years are our guess from who came before and after.</p>
+    </div>
+  </section>
+
+  {eras.map((e) => (
+    <section class="era wrap" id={e.id}>
+      <h2>{e.when}</h2>
+      <div>
+        <div class="lead-by"><Portrait name={e.name} /><p><b>{e.name}</b> President{e.note && <small>{e.note}</small>}</p></div>
+        <ul class="members">
+          {e.people.map((p) => (
+            <li>
+              <Portrait name={p.name} />
+              <b>{p.name}</b>
+              {p.roles.map(({ role, when }) => <span>{role.replaceAll('/', '/\u200b')}{when && <small>{when}</small>}</span>)}
+            </li>
+          ))}
+        </ul>
+        <p class="source">{e.sources.join('. ')}.</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap after">
+    <p class="note">Names and roles are as the chapter printed them, except 2018, which comes from a photo. Were you on a board, or do you know who was? We’re missing every list before 2004, plus 2005, 2008, 2010 and 2020.</p>
     <p><a class="btn" href="/add/" data-kind="Correction">Add Something</a></p>
-  </Band>
+  </section>
 </Base>

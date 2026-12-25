@@ -1,6 +1,7 @@
 ---
-// Who sat on a board: each role with the person who held it, and where the list was printed.
+// Who sat on a board: each role with the person who held it and their portrait, and where the list was printed.
+import Portrait from '@/components/Portrait.astro';
 const { people, source } = Astro.props as { people: [role: string, name: string][]; source?: string };
 ---
-<dl class="roster">{people.map(([role, name]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd>{name}</dd></div>)}</dl>
+<dl class="roster">{people.map(([role, name]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd><Portrait name={name} />{name}</dd></div>)}</dl>
 {source && <p class="source">{source}</p>}

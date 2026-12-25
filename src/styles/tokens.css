@@ -4,7 +4,7 @@
  *
  * Copies that can't read a variable, so change them by hand along with the token:
  *   --bg   the theme-color tag in Base.astro, and the see-through shades (#0b0a0aXX) in site.css
- *   --hot  the hand-inked underline in site.css (%23ffe500), public/favicon.svg and the picture recoloring in scripts/world-images.mjs
+ *   --hot  public/favicon.svg and the picture recoloring in scripts/world-images.mjs
  */
 :root {
   color-scheme: dark;
@@ -22,7 +22,6 @@
 
   /* texture */
   --grain: radial-gradient(#0b0a0a66 0.8px, transparent 1px) 0 0 / 3px 3px; /* ink dots, laid over yellow */
-  --grain-light: radial-gradient(#ffffffa6 0.8px, transparent 1px) 0 0 / 3px 3px; /* the same in white, behind small type */
 
   /* type */
   --mono: 'Sometype Mono Variable', ui-monospace, monospace; /* body */

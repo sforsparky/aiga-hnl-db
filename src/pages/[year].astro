@@ -89,6 +89,7 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
     <Band title="Past Events" id="events">
       <Fragment slot="rail">
         {events.some((e) => e[5]) && <p>Each photo opens its full gallery on the chapter’s <a href="https://www.flickr.com/photos/aigahonolulu/albums/" rel="noopener">Flickr</a>, in a new tab.</p>}
+        {yr >= '2011' && yr <= '2021' && <p>Some of these come from the chapter’s <a href="https://www.facebook.com/aigahonolulu" rel="noopener">Facebook page</a>, retrieved in December 2026.</p>}
         {yr === UNDATED && <p>Know when one of these happened? <a href="/add/" data-kind="Correction">Tell us.</a></p>}
       </Fragment>
       <ul class="events">
