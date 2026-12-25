@@ -23,8 +23,14 @@ const KINDS = ['Memory or Story', 'Photo', 'Poster or Printed Piece', 'Winners L
   <div class="wide send"><button class="btn">Send It In</button> <p id="status" role="status"></p></div>
 </form>
 <div class="sent" id="sent" hidden>
-  <h2 tabindex="-1">Got It. Mahalo!</h2>
-  <p>Your entry is in. It gets read before anything goes on the site.</p>
+  <svg class="gulp" viewBox="34 -14 296 204" aria-hidden="true">
+    <g class="snack"><path d="M-25-32h50v64h-50z" /><path d="M-17-20h34M-17-9h27M-17 2h34M-17 13h20" /></g>
+    <g class="body"><path d="M40 98h120v34a50 50 0 0 1-50 50H90a50 50 0 0 1-50-50z" /><path class="line" d="M41 108h118" /><path class="tag" d="M66 124h68v30H66z" /><text x="100" y="147" text-anchor="middle">Open Late</text></g>
+    <g class="lid"><path d="M36 92V66a54 54 0 0 1 54-54h20a54 54 0 0 1 54 54v26z" /><g class="awake"><circle cx="80" cy="58" r="13" /><circle cx="122" cy="58" r="13" /><circle class="pupil" cx="84" cy="55" r="6" /><circle class="pupil" cx="126" cy="55" r="6" /></g><path class="happy" d="M68 62q12-15 24 0M110 62q12-15 24 0" /></g>
+    <g class="note"><text x="186" y="58">Do not open</text><text x="186" y="88">until <tspan data-later></tspan>.</text><text class="ps" x="212" y="120">Kidding.</text></g>
+  </svg>
+  <h2 tabindex="-1">Gulp. Mahalo!</h2>
+  <p data-said>The time capsule swallowed it whole. Every entry gets read before anything goes on the site.</p>
   <dl></dl>
   <p class="send"><button class="btn" type="button" data-again>Add Another</button> <a class="btn" href="/" data-done>Back to the Archive</a></p>
 </div>
@@ -92,6 +98,16 @@ const KINDS = ['Memory or Story', 'Photo', 'Poster or Printed Piece', 'Winners L
     ask();
   });
 
+  // what the capsule says about each kind of entry; a removal request gets a plain answer and no picture
+  const tasty = (what: string) => ['Gulp. Mahalo!', `The time capsule swallowed ${what} whole. Every entry gets read before anything goes on the site.`];
+  const SAID: Record<string, string[]> = {
+    'Memory or Story': tasty('that story'), 'Photo': tasty('that photo'), 'Poster or Printed Piece': tasty('that print'), 'Winners List or Book': tasty('those winners'), 'Newsletter or Document': tasty('that document'),
+    'Correction': ['Good Catch. Mahalo!', 'The time capsule is eating its words. Someone will check your correction before anything on the site changes.'],
+    'Removal Request': ['Got It.', 'Your request is in. Someone will read it before anything on the site changes.'],
+    other: tasty('it'),
+  };
+  sent.querySelector('[data-later]')!.textContent = String(new Date().getFullYear() + 100);
+
   // ---------- send without leaving the page, then show what was sent ----------
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -115,11 +131,16 @@ const KINDS = ['Memory or Story', 'Photo', 'Poster or Printed Piece', 'Winners L
         row.append(Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v }));
         return row;
       }));
+      const [title, said] = SAID[text('kind')] ?? SAID.other;
+      sent.querySelector('h2')!.textContent = title;
+      sent.querySelector('[data-said]')!.textContent = said;
+      sent.querySelector('.gulp')!.toggleAttribute('hidden', text('kind') === 'Removal Request');
       form.reset();
       ask();
       status.textContent = '';
       form.hidden = true; sent.hidden = false;
-      sent.querySelector('h2')!.focus();
+      sent.querySelector('h2')!.focus({ preventScroll: true });
+      (dialog?.querySelector('.card') ?? sent).scrollIntoView({ block: 'start' }); // the picture sits above the heading
     } catch {
       status.textContent = 'That didn’t go through, and nothing was saved. Your entry is still here, so please try again.';
     }
