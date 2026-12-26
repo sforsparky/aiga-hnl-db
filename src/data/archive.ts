@@ -1,6 +1,7 @@
 // The archive's data, worked out once and shared by every page.
 import winners from './winners.json';
 import albums from './albums.json';
+import facebook from './facebook.json';
 import { SHOWS, EVENTS, canon } from './shows';
 
 /** `team` holds [role, names] pairs, as the winners gallery printed them. */
@@ -42,4 +43,6 @@ export const photosIn = (events: typeof EVENTS) =>
 export const FEATURED = ['028993203', '399627319', '875058820', '780357731', '263349031', '648375604', '096063405', '867000986', '762565889',
   '137196456', '617527749', '836723977', '686290584', '219582451', '842002564', '023067815', '053553619', '461767628']
   .map((end) => Object.entries(covers).find(([path]) => path.endsWith(`${end}.jpg`))![1].default);
+/** The chapter's Facebook picture for an event with no Flickr album, from facebook.json: keyed by date and name, linked to its own album where it has one. */
+export const postOf = ([date, name]: (typeof EVENTS)[number]) => (facebook as Record<string, { photo: string; album?: string }>)[`${date} ${name}`];
 export const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;

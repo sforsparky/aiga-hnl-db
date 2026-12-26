@@ -21,6 +21,12 @@ for (const [date, name, , , , ids = []] of EVENTS) {
   assert(name && (date === '' || (/^\d{4}(-\d\d(-\d\d)?)?$/.test(date) && !Number.isNaN(Date.parse(date)))), `Bad event: ${date} ${name}`);
   for (const id of ids) assert(albums[id] && existsSync(new URL(`../src/assets/albums/${id}.jpg`, import.meta.url)), `No cover for album ${id}`);
 }
+// Facebook pictures: each belongs to one event with no Flickr album, and is saved.
+for (const [key, p] of Object.entries(JSON.parse(readFileSync(new URL('../src/data/facebook.json', import.meta.url), 'utf8')))) {
+  const of = EVENTS.filter((e) => `${e[0]} ${e[1]}` === key);
+  assert(of.length === 1 && !of[0][5], `Facebook picture needs one event with no album: ${key}`);
+  assert(/^\d+$/.test(p.photo) && /^\d*$/.test(p.album ?? '') && existsSync(new URL(`../src/assets/facebook/${p.photo}.jpg`, import.meta.url)), `Bad Facebook picture: ${key}`);
+}
 assert.deepEqual(EVENTS.map((e) => e[0] || '9'), EVENTS.map((e) => e[0] || '9').sort(), 'Events out of date order');
 for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../public${s.book.href}`, import.meta.url)), `No Winners Book saved for ${s.year}`);
 for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../src/assets/books/${s.year}.jpg`, import.meta.url)), `No cover for the ${s.year} Winners Book`);

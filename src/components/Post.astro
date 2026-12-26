@@ -1,0 +1,11 @@
+---
+// An event's picture from the chapter's Facebook page, linking to its album there, or to the photo itself.
+import { Image } from 'astro:assets';
+
+const { photo, album, of } = Astro.props as { photo: string; album?: string; of: string };
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/facebook/*.jpg', { eager: true });
+const href = `https://www.facebook.com/${album ? `media/set/?set=a.${album}` : `photo/?fbid=${photo}`}`;
+---
+<a class="album post" href={href} target="_blank" rel="noopener" aria-label={`${of}: ${album ? 'photo gallery' : 'picture'} on Facebook, opens in a new tab`}>
+  <span class="pic"><Image src={pictures[`../assets/facebook/${photo}.jpg`].default} alt="" width={280} loading="lazy" /></span>
+</a>

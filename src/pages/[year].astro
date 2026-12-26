@@ -6,12 +6,13 @@ import { Image } from 'astro:assets';
 import Arrow from '@/components/Arrow.astro';
 import Dial from '@/components/Dial.astro';
 import Album from '@/components/Album.astro';
+import Post from '@/components/Post.astro';
 import Band from '@/components/Band.astro';
 import Roster from '@/components/Roster.astro';
 import Meanwhile from '@/components/Meanwhile.astro';
 import { ledIn } from '@/data/presidents';
 import { BOARDS } from '@/data/boards';
-import { YEARS, UNDATED, count, aim, photosIn } from '@/data/archive';
+import { YEARS, UNDATED, count, aim, photosIn, postOf } from '@/data/archive';
 
 export const getStaticPaths = () => YEARS.map((y, i) => ({ params: { year: y.yr }, props: { ...y, prev: YEARS[i - 1], next: YEARS[i + 1] } }));
 type Year = (typeof YEARS)[number];
@@ -88,18 +89,20 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
   {events.length > 0 && (
     <Band title="Past Events" id="events">
       <Fragment slot="rail">
-        {events.some((e) => e[5]) && <p>Each photo opens its full gallery on the chapter’s <a href="https://www.flickr.com/photos/aigahonolulu/albums/" rel="noopener">Flickr</a>, in a new tab.</p>}
-        {yr >= '2011' && yr <= '2022' && <p>Some of these come from the chapter’s <a href="https://www.facebook.com/aigahonolulu" rel="noopener">Facebook page</a>, retrieved in December 2026.</p>}
+        {events.some((e) => e[5]) && <p>{events.some(postOf) ? 'Pictures marked ↗ open' : 'Each photo opens'} {events.some(postOf) ? 'a' : 'its'} full gallery on the chapter’s <a href="https://www.flickr.com/photos/aigahonolulu/albums/" rel="noopener">Flickr</a>, in a new tab.{events.some(postOf) && ' Pictures marked “f” open on Facebook.'}</p>}
+        {yr >= '2011' && yr <= '2022' && <p>{events.some(postOf) ? 'Some events and pictures' : 'Some of these'} come from the chapter’s <a href="https://www.facebook.com/aigahonolulu" rel="noopener">Facebook page</a>, retrieved in December 2026.</p>}
         {yr === UNDATED && <p>Know when one of these happened? <a href="/add/" data-kind="Correction">Tell us.</a></p>}
       </Fragment>
       <ul class="events">
-        {events.map(([date, name, sub, venue, who, albums]) => (
-          <li>
+        {events.map((event) => {
+          const [date, name, sub, venue, who, albums] = event, post = postOf(event);
+          return <li>
             <span class="dim">{day(date)}</span>
             <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue) && <small>{[who, venue].filter(Boolean).join(', ')}</small>}</span>
             {albums && <span class="shots"><Album ids={albums} of={[name, sub].filter(Boolean).join(', ')} /></span>}
-          </li>
-        ))}
+            {post && <span class="shots"><Post {...post} of={[name, sub].filter(Boolean).join(', ')} /></span>}
+          </li>;
+        })}
       </ul>
     </Band>
   )}
