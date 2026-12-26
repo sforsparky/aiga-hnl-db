@@ -13,7 +13,7 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/books/*
   {alone
     ? <p><em class={`stamp ${show.state}`}>{show.status}</em></p>
     : <h3><a href={`/${show.year}/`}>{show.year}</a> <em class={`stamp ${show.state}`}>{show.status}</em></h3>}
-  {!alone && show.album && <div class="shots"><Album ids={[show.album]} of={`${show.year} show`} /></div>}
+  {!alone && show.album && <div class="shots"><Album ids={[show.album]} of={`${show.year} show`} credit /></div>}
   {(!alone || show.sources.length > 0) && <dl>
     {!alone && (
       <>

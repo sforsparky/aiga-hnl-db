@@ -12,7 +12,7 @@ import Roster from '@/components/Roster.astro';
 import Meanwhile from '@/components/Meanwhile.astro';
 import { ledIn } from '@/data/presidents';
 import { BOARDS } from '@/data/boards';
-import { YEARS, UNDATED, count, aim, photosIn, postOf } from '@/data/archive';
+import { YEARS, UNDATED, count, aim, photosIn, photosBy, postOf } from '@/data/archive';
 
 export const getStaticPaths = () => YEARS.map((y, i) => ({ params: { year: y.yr }, props: { ...y, prev: YEARS[i - 1], next: YEARS[i + 1] } }));
 type Year = (typeof YEARS)[number];
@@ -95,10 +95,10 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
       </Fragment>
       <ul class="events">
         {events.map((event) => {
-          const [date, name, sub, venue, who, albums] = event, post = postOf(event);
+          const [date, name, sub, venue, who, albums] = event, post = postOf(event), by = photosBy(albums);
           return <li>
             <span class="dim">{day(date)}</span>
-            <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue) && <small>{[who, venue].filter(Boolean).join(', ')}</small>}</span>
+            <span>{name}{sub && <span class="dim">, {sub}</span>}{(who || venue || by) && <small>{[[who, venue].filter(Boolean).join(', '), by && `Photos by ${by}`].filter(Boolean).join('. ')}</small>}</span>
             {albums && <span class="shots"><Album ids={albums} of={[name, sub].filter(Boolean).join(', ')} /></span>}
             {post && <span class="shots"><Post {...post} of={[name, sub].filter(Boolean).join(', ')} /></span>}
           </li>;

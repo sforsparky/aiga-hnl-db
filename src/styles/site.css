@@ -369,10 +369,8 @@ tr:target { outline: 2px solid var(--hot); outline-offset: 2px; }
 .pic::after { content: '↗' / ''; position: absolute; right: 0; bottom: 0; width: 18px; font: 700 var(--text-xs)/18px var(--mono); text-align: center; color: var(--bg); background: var(--hot); }
 .album .label { display: block; padding-top: 3px; }
 .post .pic::after { content: 'f' / ''; }
-.events .album { display: flex; align-items: center; gap: 12px; width: auto; }
-.events .pic { order: 1; width: 84px; height: 56px; }
-.events .label { padding: 0; text-align: right; }
-.events .album + .album .label { display: none; }
+.events .album { width: auto; }
+.events .pic { width: 84px; height: 56px; }
 @media (hover: hover) { .album:hover img { filter: none; } .album:hover .pic::before { opacity: 0; } }
 .album:focus-visible img { filter: none; }
 .album:focus-visible .pic::before { opacity: 0; }
@@ -653,7 +651,6 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
   .reward { flex-direction: column; align-items: flex-start; }
   .tabs-off span:nth-child(n + 9) { display: none; }
   .events li { grid-template-columns: 6ch 1fr auto; gap: 10px; padding-inline: 0; }
-  .events .label { display: none; }
   .events .pic { width: 66px; height: 48px; }
   .events .shots { flex-direction: column; }
   .show > .shots { float: none; margin: 14px 0 0; justify-content: flex-start; }

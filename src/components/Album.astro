@@ -4,12 +4,12 @@ import { Image } from 'astro:assets';
 import albums from '@/data/albums.json';
 import { aim, cover } from '@/data/archive';
 
-const { ids, of } = Astro.props as { ids: string[]; of: string };
+const { ids, of, credit } = Astro.props as { ids: string[]; of: string; credit?: boolean };
 const info = (id: string) => (albums as Record<string, { n: number; by?: string }>)[id];
 ---
 {ids.map((id, i) => (
   <a class="album" href={`https://www.flickr.com/photos/aigahonolulu/albums/${id}`} target="_blank" rel="noopener" aria-label={`${of}${ids.length > 1 ? `, gallery ${i + 1}` : ''}: photo gallery on Flickr, opens in a new tab`}>
     <span class="pic"><Image src={cover(id)} style={aim(cover(id))} alt="" width={280} loading="lazy" /></span>
-    {info(id).by && <span class="label">Photos by {info(id).by}</span>}
+    {credit && info(id).by && <span class="label">Photos by {info(id).by}</span>}
   </a>
 ))}
