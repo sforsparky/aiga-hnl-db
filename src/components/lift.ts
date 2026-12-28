@@ -26,6 +26,10 @@ export function lift() {
   }
   for (const ev of ['pointerover', 'touchstart', 'focusin']) addEventListener(ev, (e) => { const a = linkOf(e); if (a && !still()) fetchBook(a.href).catch(() => {}); }, { passive: true });
 
+  // A tap has no hover before it, so a book in view is fetched ahead of one. Measuring it early leaves the reader's stylesheet in the cache.
+  const near = new IntersectionObserver((seen) => { for (const { isIntersecting, target } of seen) if (isIntersecting && !still()) { near.unobserve(target); fetchBook((target as HTMLAnchorElement).href).then(landing).catch(() => {}); } });
+  for (const a of document.querySelectorAll('.book a.open[href$="/book/"]')) near.observe(a);
+
   /** Where the reader will put the cover: lay its page out unseen, with its own styles kept to itself, and measure. */
   async function landing(doc: Document) {
     const box = document.createElement('div'), room = box.attachShadow({ mode: 'open' });
