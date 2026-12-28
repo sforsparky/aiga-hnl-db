@@ -1,51 +1,23 @@
 ---
-// One show: its facts and its award list. `alone` is for the year's own page, which already has the year, the facts and the photos.
-import { Image } from 'astro:assets';
+// One show: its facts and its award list. `alone` is for the year's own page, which already has the year, the facts, the photos and the book.
 import { fold } from './fold';
-import type { ImageMetadata } from 'astro';
 import Album from './Album.astro';
+import Book from './Book.astro';
 import type { shows } from '@/data/archive';
 const { show, list, alone = false } = Astro.props as (typeof shows)[number] & { alone?: boolean };
 const hasClient = list.some((r) => r.c), hasPrinter = list.some((r) => r.p);
-const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/books/*.jpg', { eager: true });
 ---
 <article class="show">
   {alone
     ? <p><em class={`stamp ${show.state}`}>{show.status}</em></p>
     : <h3><a href={`/${show.year}/`}>{show.year}</a> <em class={`stamp ${show.state}`}>{show.status}</em></h3>}
   {!alone && show.album && <div class="shots"><Album ids={[show.album]} of={`${show.year} show`} credit /></div>}
-  {(!alone || show.sources.length > 0) && <dl>
-    {!alone && (
-      <>
-        <div><dt>show</dt><dd>No. {show.no}{show.venue && `, ${show.venue}`}</dd></div>
-        <div><dt>judges</dt><dd>{show.judges.join(', ')}</dd></div>
-        <div><dt>president</dt><dd>{show.president}</dd></div>
-      </>
-    )}
-    {show.sources.length > 0 && (
-      <div>
-        <dt>source</dt>
-        <dd>
-          {show.sources.map((s, i) => (
-            <Fragment>{i > 0 && ', '}{s.href ? <a href={s.href} rel="noopener">{s.label}</a> : s.label}</Fragment>
-          ))}
-        </dd>
-      </div>
-    )}
+  {!alone && <dl>
+    <div><dt>show</dt><dd>No. {show.no}{show.venue && `, ${show.venue}`}</dd></div>
+    <div><dt>judges</dt><dd>{show.judges.join(', ')}</dd></div>
+    <div><dt>president</dt><dd>{show.president}</dd></div>
   </dl>}
-  {show.book && (
-    <div class="book">
-      <a href={show.book.href} target="_blank" tabindex="-1" aria-hidden="true"><Image src={covers[`/src/assets/books/${show.year}.jpg`].default} alt="" width={440} /></a>
-      <div>
-        <h3>{show.year} Winners Book</h3>
-        <p>“{show.book.title}”</p>
-        <p class="dim">{show.book.pages} pages, contributed by {show.book.link ? <a href={show.book.link} rel="noopener">{show.book.by}</a> : show.book.by}</p>
-        <a class="btn outline" href={show.book.href} target="_blank">View the Digital Book</a>
-        <p class="source">PDF, {show.book.size}</p>
-      </div>
-    </div>
-  )}
-  {show.note && <p class="dim note">{show.note}</p>}
+  {!alone && show.book && <Book year={show.year} book={show.book} />}
   {list.length > 0 ? (
     <table>
       <thead>
@@ -77,4 +49,6 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/books/*
   ) : (
     <p class="note"><a href="/add/" data-kind="Winners List or Book">Have the list? Send it in.</a></p>
   )}
+  {show.sources.length > 0 && <p class="source">Source: {show.sources.map((s, i) => <Fragment>{i > 0 && ', '}{s.href ? <a href={s.href} rel="noopener">{s.label}</a> : s.label}</Fragment>)}</p>}
+  {show.note && <p class="source note">{show.note}</p>}
 </article>

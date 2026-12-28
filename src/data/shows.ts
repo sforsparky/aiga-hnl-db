@@ -14,8 +14,8 @@ export interface Show {
   /** Flickr album of the show night, a key in albums.json. */
   album?: string;
   sources: { label: string; href?: string }[];
-  /** The printed Winners Book, in public/books. Its cover is src/assets/books/<year>.jpg. */
-  book?: { href: string; title: string; pages: number; size: string; by: string; link?: string };
+  /** The printed Winners Book, in public/books. Its cover is src/assets/books/<year>.jpg, and scripts/book-pages.mjs makes the pages the reader turns. `gap` puts a page saying what is left out after that page, so the ones behind it stay on their own side. */
+  book?: { href: string; title: string; pages: number; by: string; link?: string; gap?: { after: number; says: string } };
 }
 
 const WB = 'https://web.archive.org/web/';
@@ -50,14 +50,15 @@ export const SHOWS: Show[] = [
     state: 'full', status: 'Full List',
     note: 'Curtis Fong and Brice Tarling judged the printing awards. The web copy of the book leaves out the addresses and phone numbers in its studio directory.',
     sources: [{ label: '2007 Winners Book' }],
-    book: { href: '/books/hawaiis-5-o-2007-winners-book.pdf', title: 'Know Thyself', pages: 92, size: '15 MB', by: 'Clifford Cheng', link: 'https://www.instagram.com/voicedesign808/' },
+    book: { href: '/books/hawaiis-5-o-2007-winners-book.pdf', title: 'Know Thyself', pages: 92, by: 'Clifford Cheng', link: 'https://www.instagram.com/voicedesign808/' },
   },
   {
     year: 2009, no: 6, album: '72157627436186087', venue: 'Pauahi Tower', president: 'Chris Magpoc',
     judges: ['Joshua Chen', 'Alan Dye', 'Robynne Raye'],
-    state: 'lost', status: 'Not Online',
-    note: 'No winners list has surfaced yet.',
-    sources: [],
+    state: 'full', status: 'Full List',
+    note: 'The list and the web copy come from a proof made two weeks before the show, so details may differ from the printed book. The web copy leaves out pages that weren’t finished and the studio directory.',
+    sources: [{ label: '2009 Winners Book, proof from October 2009' }],
+    book: { href: '/books/hawaiis-5-o-2009-winners-book-proof.pdf', title: 'You’ve Made It!', pages: 55, by: 'Sanford Morioka of Edward Enterprises and Matt Heim of HONBLUE', gap: { after: 52, says: 'Pages 55 to 63 are left out here.' } },
   },
   {
     year: 2011, no: 7, album: '72157630658927654', venue: 'Bishop Museum', president: 'Angelica Rabang',
@@ -114,6 +115,9 @@ const ALIAS: Record<string, string> = {
   'Ostrander & Chu, Inc.': 'Ostrander & Chu',
   'Gilbert and Associates': 'Gilbert & Associates',
   'Gilbert & Associates, LLC': 'Gilbert & Associates',
+  'Jon Duarte Design Group, Inc.': 'Jon Duarte Design Group',
+  'Leimer Cross Design Corporation': 'Leimer Cross Design Group',
+  Orangeroc: 'OrangeRoc',
 };
 export const canon = (firm: string) => ALIAS[firm] ?? firm;
 
@@ -136,7 +140,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2001-05-21', 'Member Draft Party', '', 'Gordon Biersch', ''],
   ['2001-06-30', 'AKA FontBoy', 'A Multimedia Lecture on the Origin of His Type', 'UH Art Auditorium', 'Bob Aufuldish'],
   ['2001-09-05', 'Cosmic Bowling', '', 'Fort Shafter Bowling Lanes', ''],
-  ['2001-10-08', 'Champagne Toast & Mixer', '', 'Hanohano Room Lounge', 'The Hawai‘i’s 5-O judges'],
+  ['2001-10-08', 'Champagne Toast & Mixer', '', 'Hanohano Room Lounge', 'The Hawaii’s 5-O judges'],
   ['2002-02-21', 'Members Only Luncheon', '', '3660 On the Rise', ''],
   ['2002-04-17', 'Designer Dialogue', 'Culture & Design', 'UH Art Auditorium', 'Raul Cabra'],
   ['2002-10-04', 'Annual Membership Party', 'Mini Wine Tasting', 'Honolulu Wine Bar', ''],
@@ -163,7 +167,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2007-08-30', 'Designer Dialogue', 'Michael Osborne Design', 'UH Art Auditorium', 'Michael Osborne'],
   ['2007-09-21', 'Adobe CS3 Workshop', '', 'Honolulu Community College', ''],
   ['2007-10-23', 'Helvetica', 'A Documentary Film, With HIFF', 'Regal Dole Cannery', ''],
-  ['2007-11-17', 'Hawai‘i’s 5-O Award Show', 'Sinner or Saint', 'Honolulu Design Center', '', ['72157603263349031']],
+  ['2007-11-17', 'Hawaii’s 5-O Award Show', 'Sinner or Saint', 'Honolulu Design Center', '', ['72157603263349031']],
   ['2008-01-24', 'Designer Dialogue', 'AdamsMorioka', 'UH Art Auditorium', 'Sean Adams', ['72157622524162604']],
   ['2008-02-23', 'Design L.A.B.', 'High School Student Workshop', 'Mililani High School', ''],
   ['2008-02-28', 'Designer Dialogue', 'The Art of the Poster', 'UH Architecture Auditorium', 'Jeff Matz of Lure Design', ['72157622399654805']],
@@ -178,13 +182,13 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2009-05-07', 'UHM Portfolio Show', 'Boom: The New Deal', 'UH Mānoa', '', ['72157622723026098']],
   ['2009-09-11', 'Designer Dialogue', 'Why We Brand, Why We Buy', '', 'Debbie Millman'],
   ['2009-10-01', 'Designer Dialogue', 'Modern Dog', '', 'Robynne Raye', ['72157622399594437']],
-  ['2009-10-03', 'Hawai‘i’s 5-O Judging Weekend', '', '', 'Joshua Chen, Alan Dye, Robynne Raye', ['72157622524324056']],
+  ['2009-10-03', 'Hawaii’s 5-O Judging Weekend', '', '', 'Joshua Chen, Alan Dye, Robynne Raye', ['72157622524324056']],
   ['2009-10-17', 'Milton Glaser: To Inform and Delight', 'Art+Design Films, With HIFF', 'Regal Dole Cannery', ''],
   ['2009-10-21', 'Objectified', 'Art+Design Films, With HIFF', 'Regal Dole Cannery', ''],
   ['2009-10-22', 'Art & Copy', 'Art+Design Films, With HIFF', 'Regal Dole Cannery', ''],
   ['2009-10-23', 'Died Young, Stayed Pretty', 'Art+Design Films, With HIFF', 'Regal Dole Cannery', ''],
   ['2009-10-30', 'Design Studio Tour', 'Orangeroc & Nomura Design', '', '', ['72157622598735657']],
-  ['2009-11-06', 'Hawai‘i’s 5-O Award Show', 'Make Ideas Thrive', 'Pauahi Tower', '', ['72157627436186087']],
+  ['2009-11-06', 'Hawaii’s 5-O Award Show', 'Make Ideas Thrive', 'Pauahi Tower', '', ['72157627436186087']],
   ['2010-02-12', 'Wine-About-Design Night', 'With the Pele Design Judges', 'Brasserie Du Vin', 'Dwight Douthit, Ruben Esparza'],
   ['2010-03-21', 'Integrating InDesign and Photoshop', '', 'UH Mānoa', 'Sandee Cohen'],
   ['2010-03-31', '1st Annual Design Forum', '', 'Honolulu Community College', '', ['72157623655700885']],
@@ -209,7 +213,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2011-05-12', 'KCC Portfolio Show', 'New Media Arts Demo Reels', 'Kapi‘olani Community College', ''],
   ['2011-08-04', 'Chapter Luncheon', 'Design for Good', 'Indigo', ''],
   ['2011-09-01', 'Designer Dialogue', '', 'UH Art Auditorium', 'Christopher Simmons', ['72157627575179382']],
-  ['2011-11-19', 'Hawai‘i’s 5-O Award Show', '', 'Bishop Museum', '', ['72157630658927654']],
+  ['2011-11-19', 'Hawaii’s 5-O Award Show', '', 'Bishop Museum', '', ['72157630658927654']],
   ['2011-12-01', '5-O Traveling Exhibit', 'Later at Honolulu Hale, R&D and Kahala Mall', 'Design Within Reach', ''],
   ['2012-03-18', 'Design Forum', '', 'UH Mānoa', '', ['72157629617527749']],
   ['2012-03-24', 'Design L.A.B.', 'High School Student Workshop', 'Mililani High School', ''],
@@ -242,7 +246,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2013-10-22', 'Design Symposium', 'Design Week', '', '', ['72157636865606956']],
   ['2013-10-23', 'Design Showcase', 'Design Week', '', '', ['72157636915384596']],
   ['2013-10-25', 'BYOBook', 'Design Week', '', '', ['72157637023067815']],
-  ['2013-10-26', 'Hawai‘i’s 5-O Award Show', 'Design Week', 'Battleship Missouri', '', ['72157637028993203']],
+  ['2013-10-26', 'Hawaii’s 5-O Award Show', 'Design Week', 'Battleship Missouri', '', ['72157637028993203']],
   ['2014-03-13', 'Designer Dialogue', '', '', 'Frank Chimero'],
   ['2014-03-29', '11th Annual Design L.A.B.', 'High School Student Workshop', 'Mililani High School', '', ['72157643185093465']],
   ['2014-05-07', 'HCC Portfolio Show', '', '', '', ['72157644574031305']],
@@ -268,7 +272,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2015-09-17', '99U Local', 'With Interisland Terminal, as Announced', 'Kaka‘ako Agora', 'Matthew Tapia, Denby Freehand-Cole, Jamie Makasobe'],
   ['2015-09-29', 'It Takes Deux to Design', 'Design Week', 'Kaka‘ako Agora', '', ['72157658875058820']],
   ['2015-10-01', 'Speaker Series', 'Design Week, With the 5-O Judges', 'Honolulu Design Center', 'Kelli Anderson, Peter Markatos, Jay Fletcher', ['72157659368144425']],
-  ['2015-10-03', 'Hawai‘i’s 5-O Award Show', 'Design Week', 'The Pacific Club', '', ['72157659053553619']],
+  ['2015-10-03', 'Hawaii’s 5-O Award Show', 'Design Week', 'The Pacific Club', '', ['72157659053553619']],
   ['2015-11-12', 'Cocktails with Creatives', '', 'Proof Public House', ''],
   ['2015-12-10', 'Cocktails with Creatives', '', 'Bar 35', ''],
   ['2016-02-11', 'Cocktails with Creatives', '', 'The Dumb Coq', ''],
@@ -296,7 +300,7 @@ export const EVENTS: [string, string, string, string, string, string[]?][] = [
   ['2017-07-06', 'NoGo Logo', '', 'Manifest', '', ['72157690842002564']],
   ['2017-10-07', 'Design L.A.B.', 'High School Student Workshop, as Announced', '', ''],
   ['2017-10-19', 'Designer Dialogue', 'With the 5-O Judges', 'Impact Hub', 'Joel Beukelman, Mike Peng, Dara Weinberg', ['72157688135458314']],
-  ['2017-10-21', 'Hawai‘i’s 5-O Awards Gala', '', 'Prince Waikiki', '', ['72157686655363412', '72157689858486855']],
+  ['2017-10-21', 'Hawaii’s 5-O Awards Gala', '', 'Prince Waikiki', '', ['72157686655363412', '72157689858486855']],
   ['2017-11-10', 'Graphic Means', 'Documentary Screening', 'Doris Duke Theatre', ''],
   ['2018-02-27', 'Talking Story', '', 'Kouwork', 'Caleb Bennett', ['72157688323205580']],
   ['2018-03-02', 'Designer Dialogue', 'With the Pele Judges, as Announced', '', 'Amy Hood'],

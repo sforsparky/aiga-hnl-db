@@ -42,7 +42,7 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 .stamp.lost::before { background: var(--faint); }
 
 /* ---------- masthead ---------- */
-.mast { background: var(--bone); color: var(--bg); padding: 10px var(--edge) 24px; margin-right: calc(-1 * var(--strip)); border-right: var(--strip) solid transparent; }
+.mast { background: var(--hot); color: var(--bg); padding: 10px var(--edge) 24px; margin-right: calc(-1 * var(--strip)); border-right: var(--strip) solid transparent; }
 .mast a { color: inherit; }
 @media (hover: hover) { .mast a:hover { text-decoration: none; } }
 .mast :focus-visible { outline-color: var(--bg); }
@@ -123,6 +123,15 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 .mast nav > div > [aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
 @media (hover: hover) { .mast .btn:hover { background: none; color: var(--hot); } }
 @media (hover: hover) { .mast .btn:hover::before { background: var(--bg); } }
+/* on the yellow bar, whatever is yellow elsewhere turns black. Over photos the bar is clear, so there it stays yellow. */
+.mast:not(:has(+ .yearhead)) :is(nav > .brand, .btn, .mega[open] summary, .inside) { color: var(--hot); }
+.mast:not(:has(+ .yearhead)) :is(nav > .brand, .btn, nav > div > a, .mega summary)::before, .mast:not(:has(+ .yearhead)) .inside { background: var(--bg); }
+.mast:not(:has(+ .yearhead)) .title p:not(.inside) > a { background-image: linear-gradient(currentColor 0 0); }
+@media (hover: hover) {
+  .mast:not(:has(+ .yearhead)) :is(nav > div > a:not(.btn), .mega summary):hover { color: var(--hot); }
+  .mast:not(:has(+ .yearhead)) :is(nav > .brand, .btn):hover { color: var(--bg); }
+  .mast:not(:has(+ .yearhead)) :is(nav > .brand, .btn):hover::before { background: var(--bone); }
+}
 
 .mosaic { flex: 1; align-self: flex-start; min-height: 100%; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; grid-auto-flow: dense; gap: 4px; }
 .mosaic li { position: relative; width: 100%; height: 100%; aspect-ratio: 3 / 2; overflow: hidden; } /* the ratio sets the least height; 100% fills a taller masthead */
@@ -279,7 +288,7 @@ input:not([type='checkbox']), select, textarea { width: 100%; min-height: 42px; 
 .world { position: relative; isolation: isolate; display: grid; grid-template-columns: 3fr 2fr; aspect-ratio: 5 / 2; margin-block: 28px 72px; padding: 0; background: var(--hot); color: var(--bg); }
 /* The pictures are already mapped from black through yellow to white: see scripts/world-images.mjs. */
 .tile { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
-.tile img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.tile > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
 .world div { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 24px 28px 32px; }
 .world h3 { margin: 18px 0 0; font: 400 clamp(44px, 6vw, 76px)/0.95 var(--tall); text-transform: uppercase; text-wrap: balance; }
 .world p { margin: 14px 0 0; font-size: var(--text-lg); line-height: 1.5; }
@@ -295,12 +304,12 @@ input:not([type='checkbox']), select, textarea { width: 100%; min-height: 42px; 
 .show dl { margin-top: 12px; font-size: var(--text-md); }
 .show dl div { display: grid; grid-template-columns: 11ch 1fr; }
 dt { color: var(--dim); }
-/* the foot of both yellow cards, torn: a ragged strip of the page color laid over it */
-.world::after, .lead::after { content: ''; position: absolute; z-index: 1; inset: auto -12px -14px; height: 19px; background: var(--bg); filter: url(#tear); clip-path: inset(-10px 12px 0); pointer-events: none; }
+/* the foot of every yellow card, torn: a ragged strip of the page color laid over it */
+:is(.world, .lead, .show > .book)::after { content: ''; position: absolute; z-index: 1; inset: auto -12px -14px; height: 19px; background: var(--bg); filter: url(#tear); clip-path: inset(-10px 12px 0); pointer-events: none; }
 /* names the show and gives its facts, large, on a sheet of the same yellow paper as the design news */
 .lead { grid-column: 1 / -1; position: relative; isolation: isolate; display: grid; grid-template-columns: 3fr 2fr; margin-bottom: 14px; background: var(--hot); color: var(--bg); }
 .lead.bare { grid-template-columns: 1fr; }
-.lead > div { container-type: inline-size; display: flex; flex-direction: column; padding: 30px 32px 34px; }
+.lead > div:first-child { container-type: inline-size; display: flex; flex-direction: column; padding: 30px 32px 34px; }
 .lead h2 { font: 400 min(96px, 13.4cqi)/0.95 var(--tall); font-stretch: normal; text-transform: uppercase; }
 .lead p { margin-top: 10px; }
 .lead dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-block: 32px; }
@@ -310,7 +319,7 @@ dt { color: var(--dim); }
 .lead dd { margin: 0; font: 400 clamp(28px, 3vw, 38px)/1.08 var(--tall); text-wrap: balance; }
 .lead .credit { margin-top: auto; font-size: var(--text-xs); overflow-wrap: anywhere; }
 /* the show number, stamped by the end of the title. Multiplied like ink, so the black type stays black under it. */
-.lead > div { position: relative; }
+.lead > div:first-child { position: relative; }
 .seal { position: absolute; top: 14px; right: 12px; width: min(136px, 24cqi); rotate: -12deg; fill: none; stroke: var(--red); mix-blend-mode: multiply; pointer-events: none; }
 .lead.bare .seal { right: 28px; }
 .lead .seal + p { margin-right: min(124px, 24cqi); }
@@ -320,10 +329,53 @@ dt { color: var(--dim); }
 .lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .lead :focus-visible { outline-color: var(--bg); }
 .note { margin-top: 12px; max-width: var(--measure-m); }
-.book { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; margin-top: 24px; padding: 20px; background: var(--field); border: 1px solid var(--faint); }
-.book img { display: block; width: 100%; height: auto; }
-.book h3 { margin-bottom: 8px; font: 400 34px/1 var(--tall); text-transform: uppercase; }
-.book .btn { display: inline-block; margin-top: 18px; }
+/* The Winners Book: a solid book built from its cover, turned to face the words beside it. It lies on the venue picture in a year's yellow card, and has a yellow card of its own on the winners page. */
+.show > .book { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; margin-block: 24px 28px; background: var(--hot); color: var(--bg); }
+.tile .book, .tile .open { position: absolute; inset: 0; }
+.tile .book > .open { padding: 20px 20px 44px; }
+.tile .tome { --turn: -1; width: min(280px, 64%); }
+.eye { position: absolute; right: 16px; bottom: 26px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--bg); }
+.eye svg { width: 28px; fill: none; stroke: var(--hot); stroke-width: 2; stroke-linejoin: round; }
+@media (hover: hover) { .book:hover .eye { background: var(--bone); } .book:hover .eye svg { stroke: var(--bg); } }
+/* With room, the book is bigger than its picture and rises over the top edge; the torn foot cuts it off. */
+@media (min-width: 761px) {
+  .tile:has(.book) { overflow: visible; }
+  .tile .book > .open { align-content: center; padding: 0; clip-path: inset(-100px -100px 0); }
+  .tile .tome { --lean: 3deg; width: min(430px * var(--shape), 97%); }
+}
+:is(.book > .open, .lift) { --d: calc(16px + var(--pages) * 0.2px); --in: calc(var(--d) - 5px); /* the paper, kept clear of the covers so they never flicker together */ perspective: 1300px; }
+.book > .open { display: grid; place-items: center; padding: 56px 24px 64px; }
+[data-landing] body > :not(.lift) { opacity: 0; }
+.settling body > :not(.lift) { transition: opacity 600ms var(--out); }
+[data-landing]::before { content: ''; position: fixed; z-index: 100; left: var(--x); top: var(--y); width: var(--w); height: var(--h); background: var(--cover) 0 0 / 100% 100%; }
+/* the book on its way to the reader, over a page that fades out: see lift.ts */
+.lift { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+.lift .tome { transition: none; }
+.lifting body > :not(.lift) { opacity: 0; transition: opacity 380ms var(--out); pointer-events: none; }
+.book > .open:active { opacity: 1; }
+.tome { position: relative; width: min(290px, 70%); transform-style: preserve-3d; transform: rotateZ(var(--lean, 0deg)) rotateX(-7deg) rotateY(calc(var(--turn, 1) * 26deg)); transition: transform 500ms var(--out); }
+.tome > * { position: absolute; }
+.tome img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tome .front { inset: 0; transform: translateZ(calc(var(--d) / 2)); }
+.tome .front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0a0a59, #ffffff2e 2.5%, #0b0a0a33 5%, transparent 9% 70%, #ffffff1f); }
+.tome .spine { top: 0; bottom: 0; left: calc(var(--d) / -2); width: var(--d); overflow: hidden; transform: rotateY(-90deg); }
+.tome .spine img { width: calc(var(--d) * 28); max-width: none; object-fit: fill; filter: brightness(0.62); } /* the outermost sliver of the cover, stretched around the corner: any more and it repeats the lettering */
+.tome .back { inset: 0; background: #1d1a18; transform: translateZ(calc(var(--d) / -2)); }
+.tome .edge { top: 3px; bottom: 3px; right: calc(3px - var(--in) / 2); width: var(--in); background: repeating-linear-gradient(90deg, #efece4 0 1px, #b9b4a9 1px 2px); transform: rotateY(90deg); }
+.tome .head { left: 0; right: 3px; top: calc(3px - var(--in) / 2); height: var(--in); background: repeating-linear-gradient(#d8d4ca 0 1px, #a39e93 1px 2px); transform: rotateX(90deg); }
+.tome .foot { left: 0; right: 3px; bottom: calc(3px - var(--in) / 2); height: var(--in); background: repeating-linear-gradient(#8d887e 0 1px, #6b675f 1px 2px); transform: rotateX(90deg); }
+.tome .cast { inset: 6% -10% -7% 4%; background: #000; opacity: 0.5; filter: blur(22px); transform: translateZ(calc(var(--d) * -1 - 24px)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book:has(:is(a.open, .btn, .eye):hover) .tome { transform: rotateZ(var(--lean, 0deg)) rotateX(-4deg) rotateY(calc(var(--turn, 1) * 14deg)); }
+}
+.book > div { padding: 32px 32px 40px 8px; }
+.eyebrow { margin: 0 0 10px; font: 650 var(--text-xs)/1.4 var(--wide); letter-spacing: 0.05em; text-transform: uppercase; }
+.book h3 { display: block; margin-bottom: 14px; font: 400 clamp(52px, 7.4vw, 96px)/0.92 var(--tall); font-stretch: normal; text-transform: uppercase; text-wrap: balance; }
+.book a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.book :focus-visible { outline-color: var(--bg); }
+.book .btn { display: inline-block; margin-top: 22px; color: var(--hot); text-decoration: none; }
+.book .btn::before { background: var(--bg); }
+@media (hover: hover) { .book .btn:hover { color: var(--bg); } .book .btn:hover::before { background: var(--bone); } }
 table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: var(--text-md); line-height: 1.45; }
 th { text-align: left; vertical-align: bottom; font: 650 var(--text-xs)/1.4 var(--wide); letter-spacing: 0.05em; text-transform: uppercase; color: var(--bone); padding: 0 16px 10px 0; border-bottom: 2px solid var(--dim); }
 td { vertical-align: top; padding: 7px 16px 7px 0; border-top: 1px solid var(--hairline); color: var(--dim); overflow-wrap: anywhere; }
@@ -376,7 +428,7 @@ tr:target { outline: 2px solid var(--hot); outline-offset: 2px; }
 .album:focus-visible .pic::before { opacity: 0; }
 @media (hover: hover) { .album:hover { color: var(--hot); text-decoration: none; } }
 .show > .shots { float: right; margin: 0 0 12px 20px; }
-.show table, .show .note { clear: right; }
+.show :is(table, .note, .book) { clear: right; }
 .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 28px 20px; overflow-wrap: anywhere; }
 .roster div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .roster dt { font-size: var(--text-sm); }
@@ -501,10 +553,15 @@ tr:target { outline: 2px solid var(--hot); outline-offset: 2px; }
 .sent dt { color: var(--dim); }
 .sent dd { overflow-wrap: anywhere; white-space: pre-line; }
 .log { padding: 0; list-style: none; }
-.log li { padding-block: 14px; border-bottom: 1px solid var(--faint); }
+.log li { padding-block: 22px; border-bottom: 1px solid var(--faint); }
 .log li:first-child { padding-top: 0; }
-.log b { font-weight: 600; }
-.log p { max-width: var(--measure-l); margin-top: 4px; }
+.log h3 { font: 400 clamp(36px, 4.4vw, 48px)/1 var(--tall); text-transform: uppercase; }
+@media (hover: hover) { .log h3 a:hover { color: var(--bg); background: var(--hot); box-shadow: 5px 0 var(--hot), -5px 0 var(--hot); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; } }
+/* On the updates page the date is a small label, so what was added leads. */
+.band:has(.log) { gap: 14px; padding-block: 56px 0; }
+.band:has(.log):last-of-type { padding-bottom: 88px; }
+.band:has(.log) h2 { font: 400 var(--text-sm)/1.4 var(--mono); color: var(--dim); }
+.log p { max-width: var(--measure-l); margin-top: 10px; }
 .log small { display: block; margin-top: 4px; font-size: var(--text-sm); color: var(--dim); }
 .prose p { max-width: var(--measure-l); }
 .prose p + p { margin-top: 14px; }
@@ -657,8 +714,12 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
 }
 @media (max-width: 760px) {
   .lead { grid-template-columns: 1fr; }
-  .lead > div { padding: 20px 16px 26px; }
+  .show > .book { grid-template-columns: 1fr; }
+  .show > .book > .open { padding-block: 44px 40px; }
+  .book > div { padding: 0 20px 28px; }
+  .lead > div:first-child { padding: 20px 16px 26px; }
   .lead .tile { order: -1; }
+  .tile:has(.book) { aspect-ratio: 1; }
   .seal, .lead.bare .seal { top: 6px; right: 6px; }
   .lead dl, .lead.bare dl { grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-block: 26px; }
 }
@@ -666,7 +727,6 @@ footer .gloss { text-transform: uppercase; position: absolute; right: max(var(--
   .hop .tabs { gap: 0 10px; flex-wrap: nowrap; }
   .hop .tabs a { font-size: 11px; }
   .hop small { margin-left: 3px; padding-inline: 4px; }
-  .book { grid-template-columns: 1fr; }
 }
 @media (max-width: 345px) {
   .mast nav, .mast nav > div { gap: 0 9px; }

@@ -4,4 +4,4 @@ import Portrait from '@/components/Portrait.astro';
 const { people, source } = Astro.props as { people: [role: string, name: string][]; source?: string };
 ---
 <dl class="roster">{people.map(([role, name]) => <div><dt>{role.replaceAll('/', '/\u200b')}</dt><dd><Portrait name={name} />{name}</dd></div>)}</dl>
-{source && <p class="source">{source}</p>}
+{source && <p class="source">Source: {source}</p>}

@@ -22,7 +22,7 @@ const first = dated.some((y) => y.yr === current) ? current : '2017';
         </ul>
       </section>
     ))}
-    <p class="key"><i></i> 5-O winners <i data-lost></i> 5-O winners, not online</p>
+    <p class="key"><i></i> 5-O winners{dated.some((y) => y.show?.show.state === 'lost') && <> <i data-lost></i> 5-O winners, not online</>}</p>
   </div>
   <div class="peek" aria-hidden="true">
     {dated.map(({ yr, show, events }) => {

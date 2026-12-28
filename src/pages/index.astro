@@ -9,7 +9,7 @@ import albums from '@/data/albums.json';
 import { rows, shows } from '@/data/archive';
 
 const description =
-  'An unofficial archive of AIGA Honolulu: the winners of Hawai‘i’s 5-O design show from 2001 to 2017, and the chapter’s events and photos from 1996 to 2022.';
+  'An unofficial archive of AIGA Honolulu: the winners of Hawaii’s 5-O design show from 2001 to 2017, and the chapter’s events and photos from 1996 to 2022.';
 const found = shows.filter((s) => s.list.length).length;
 const sums = [
   [rows.length, 'awards'],
@@ -59,7 +59,7 @@ const boards = [
       {sums.map(([n, what]) => <div><dt>{what}</dt><dd>{n}</dd></div>)}
     </dl>
     <div class="next">
-      <p>The winners of Hawai‘i’s 5-O, the chapter’s design competition, and the events and photos around it. <a href="/winners/">Search Every Winner</a></p>
+      <p>The winners of Hawaii’s 5-O, the chapter’s design competition, and the events and photos around it. <a href="/winners/">Search Every Winner</a></p>
       <a class="btn" href="/add/">Add Something</a>
     </div>
   </section>
@@ -99,7 +99,7 @@ const boards = [
 
   <Band title="The Time Capsule" id="capsule" hidden>
     <Fragment slot="rail">
-      <p>Every sheet is one award from Hawai‘i’s 5-O. <b class="hot">Yellow</b> ones were the judges’ top picks. Point at a year to look inside.</p>
+      <p>Every sheet is one award from Hawaii’s 5-O. <b class="hot">Yellow</b> ones were the judges’ top picks. Point at a year to look inside.</p>
       <p class="inside" id="inside" aria-live="polite"></p>
     </Fragment>
     <div class="capsule">

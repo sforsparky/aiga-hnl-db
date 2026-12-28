@@ -78,6 +78,19 @@ const facts = JSON.stringify({
         visualViewport.addEventListener('resize', fit);
       }
     </script>
+    {/* Coming back from the book reader, hold its cover in place until the page is ready to take it: see lift.ts. */}
+    <script is:inline>
+      try {
+        const root = document.documentElement, held = sessionStorage.getItem('landing'), at = JSON.parse(held);
+        sessionStorage.removeItem('landing');
+        if (at && at.path === location.pathname) {
+          for (const [name, px] of [['--x', at.left], ['--y', at.top], ['--w', at.width], ['--h', at.height]]) root.style.setProperty(name, `${px}px`);
+          root.style.setProperty('--cover', `url("${at.src}")`);
+          root.dataset.landing = held;
+          setTimeout(() => delete root.dataset.landing, 4000); // never leave the page hidden
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the Content</a>

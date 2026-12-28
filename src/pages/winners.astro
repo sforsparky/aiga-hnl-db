@@ -6,9 +6,9 @@ import Show from '@/components/Show.astro';
 import { rows, shows } from '@/data/archive';
 const found = shows.filter((s) => s.list.length).length;
 ---
-<Base title="Every 5-O Winner" description={`Search ${rows.length} winners of Hawai‘i’s 5-O, AIGA Honolulu’s design competition, from 2001 to 2017.`}>
+<Base title="Every 5-O Winner" description={`Search ${rows.length} winners of Hawaii’s 5-O, AIGA Honolulu’s design competition, from 2001 to 2017.`}>
   <PageTitle slot="title" title="5-O Winners">
-    <p>Hawai‘i’s 5-O was the chapter’s design competition, from the first show in 2001 to the tenth in 2017.</p>
+    <p>Hawaii’s 5-O was the chapter’s design competition, from the first show in 2001 to the tenth in 2017.</p>
     <p class="inside">{rows.length} awards from {found} of {shows.length} shows</p>
   </PageTitle>
 
@@ -34,6 +34,7 @@ const found = shows.filter((s) => s.list.length).length;
 
 <script>
   import { fold } from '@/components/fold';
+  import { lift } from '@/components/lift';
   const $ = <T extends HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
   const one = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
   const q = one<HTMLInputElement>('#q');
@@ -68,4 +69,5 @@ const found = shows.filter((s) => s.list.length).length;
   q.value = new URLSearchParams(location.search).get('q') ?? '';
   one('#tools').hidden = false;
   apply();
+  lift(); // last, once the page has its full height
 </script>

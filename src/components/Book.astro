@@ -1,0 +1,24 @@
+---
+// A Winners Book as a solid object. Opens the page-turning reader at /<year>/book/. `over` lays it on a picture, with only a button; the reader has the details.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Show } from '@/data/shows';
+const { year, book, over } = Astro.props as { year: number; book: NonNullable<Show['book']>; over?: boolean };
+const covers = import.meta.glob<{ default: ImageMetadata }>('/src/assets/books/*.jpg', { eager: true });
+const cover = covers[`/src/assets/books/${year}.jpg`].default;
+---
+<div class="book" style={`--pages:${book.pages}`}>
+  <a class="open" href={`/${year}/book/`} tabindex="-1" aria-hidden="true">
+    <span class="tome" style={`--shape:${cover.width / cover.height};aspect-ratio:var(--shape)`}>
+      <i class="cast"></i><i class="back"></i><i class="head"></i><i class="foot"></i><i class="edge"></i>
+      <span class="spine"><Image src={cover} alt="" width={640} /></span>
+      <span class="front"><Image src={cover} alt="" width={640} /></span>
+    </span>
+  </a>
+  {over ? <a class="eye" href={`/${year}/book/`} aria-label={`View the ${year} Winners Book`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z" /><circle cx="12" cy="12" r="3.2" /></svg></a> : <div>
+    <p class="eyebrow">{year} Winners Book</p>
+    <h3>{book.title}</h3>
+    <p>{book.pages} pages, contributed by {book.link ? <a href={book.link} rel="noopener">{book.by}</a> : book.by}</p>
+    <p><a class="btn" href={`/${year}/book/`}>Open the Book</a></p>
+  </div>}
+</div>

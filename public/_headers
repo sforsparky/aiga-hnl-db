@@ -8,3 +8,7 @@
 # These file names change whenever the file does, so browsers can keep them for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Page pictures for the book reader. They keep their names when a better scan replaces them, so only a day.
+/books/:year/*
+  Cache-Control: public, max-age=86400

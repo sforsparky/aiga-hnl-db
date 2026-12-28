@@ -1,6 +1,6 @@
 # AIGA Honolulu Time Capsule
 
-An unofficial archive of AIGA Honolulu: the winners of Hawai‘i’s 5-O design show, and the chapter’s events and photos. It lives at [aigahnl.inmydna.com](https://aigahnl.inmydna.com). It isn’t run by AIGA.
+An unofficial archive of AIGA Honolulu: the winners of Hawaii’s 5-O design show, and the chapter’s events and photos. It lives at [aigahnl.inmydna.com](https://aigahnl.inmydna.com). It isn’t run by AIGA.
 
 ## Contributing
 
@@ -16,18 +16,18 @@ To fix a credit or add a record here, [open an issue](https://github.com/sforspa
 
 Everything here is public, so leave out email addresses, phone numbers and home addresses. Use the form for anything private.
 
-The 2009 winners are the biggest gap. The home page lists what else is missing.
+The rest of the 2011 winners are the biggest gap. The home page lists what else is missing.
 
 ## Reusing This
 
-The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos/aigahonolulu/albums/) and are marked All Rights Reserved. The portraits of board members belong to the people pictured and whoever took them, so please don’t reuse them. The Winners Book and the work shown in it belong to the people who made them. The design news pictures come from Wikimedia Commons, each under the license listed in `src/data/world-images.json`. The code has no open-source license yet.
+The event photos are from the chapter’s [Flickr](https://www.flickr.com/photos/aigahonolulu/albums/) and are marked All Rights Reserved. The portraits of board members belong to the people pictured and whoever took them, so please don’t reuse them. The Winners Books and the work shown in them belong to the people who made them. The design news pictures come from Wikimedia Commons, each under the license listed in `src/data/world-images.json`. The code has no open-source license yet.
 
 ## Where Things Live
 
 | Path | What it holds |
 |---|---|
 | `src/data/winners.json` | The awards shown on the site. `team` holds role and name pairs, as the gallery printed them |
-| `public/books/` | Winners Books, shrunk for the web. Studio addresses and phone numbers are taken out first. Each needs its cover in `src/assets/books/` |
+| `public/books/` | Winners Books, shrunk for the web. Studio addresses and phone numbers are taken out first. Each needs its cover in `src/assets/books/` and page pictures from `node scripts/book-pages.mjs 2009` |
 | `src/data/world.json` | One piece of design news for each year: title, note and Wikipedia page |
 | `src/data/world-images.json` | The Wikimedia Commons picture and credit for each piece of design news. Add a file name, then run `node scripts/world-images.mjs` |
 | `src/styles/tokens.css` | The design tokens: colors, type, sizes, spacing at the page edge and motion |

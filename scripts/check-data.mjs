@@ -1,10 +1,10 @@
 // Guards the hand-edited data: known totals, complete rows, and nothing private.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const text = readFileSync(new URL('../src/data/winners.json', import.meta.url), 'utf8');
 const rows = JSON.parse(text);
-const EXPECTED = { 2001: 5, 2002: 8, 2003: 56, 2005: 61, 2007: 66, 2011: 20, 2013: 54, 2015: 51, 2017: 53 }; // update when records are added
+const EXPECTED = { 2001: 5, 2002: 8, 2003: 56, 2005: 61, 2007: 66, 2009: 46, 2011: 20, 2013: 54, 2015: 51, 2017: 53 }; // update when records are added
 const counts = {};
 for (const r of rows) {
   assert(r.t && r.a && Number.isInteger(r.y), `Incomplete row: ${JSON.stringify(r)}`);
@@ -27,8 +27,15 @@ for (const [key, p] of Object.entries(JSON.parse(readFileSync(new URL('../src/da
   assert(of.length === 1 && !of[0][5], `Facebook picture needs one event with no album: ${key}`);
   assert(/^\d+$/.test(p.photo) && /^\d*$/.test(p.album ?? '') && existsSync(new URL(`../src/assets/facebook/${p.photo}.jpg`, import.meta.url)), `Bad Facebook picture: ${key}`);
 }
+assert(!/Hawai‘i.s 5-O/.test(text + JSON.stringify([EVENTS, SHOWS])), 'The show’s official name is Hawaii’s 5-O, with no ‘okina');
 assert.deepEqual(EVENTS.map((e) => e[0] || '9'), EVENTS.map((e) => e[0] || '9').sort(), 'Events out of date order');
 for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../public${s.book.href}`, import.meta.url)), `No Winners Book saved for ${s.year}`);
+for (const { year, book } of SHOWS) {
+  if (!book) continue;
+  const pages = new URL(`../public/books/${year}/`, import.meta.url);
+  assert(existsSync(pages) && readdirSync(pages).filter((f) => f.endsWith('.webp')).length === book.pages, `Page pictures for the ${year} Winners Book don’t match its page count: run scripts/book-pages.mjs ${year}`);
+  assert((book.pages + (book.gap ? 1 : 0)) % 2 === 0, `The ${year} Winners Book needs an even page count, so its back cover falls on the back`);
+}
 for (const s of SHOWS) assert(!s.book || existsSync(new URL(`../src/assets/books/${s.year}.jpg`, import.meta.url)), `No cover for the ${s.year} Winners Book`);
 for (const s of SHOWS) assert(!s.album || albums[s.album], `Unknown album on the ${s.year} show`);
 assert(!/@[a-z]|\d{3}[-.]\d{4}/i.test(JSON.stringify(EVENTS)), 'Email address or phone number in the events');

@@ -501,7 +501,7 @@
   {
 "y": 2005,
 "a": "Best in Show, Print Excellence",
-"t": "Hawai‘i’s 5-O Winners Book 2003",
+"t": "Hawaii’s 5-O Winners Book 2003",
 "f": "Stacey Leong Design",
 "p": "Edward Enterprises, Inc."
 },
@@ -619,14 +619,14 @@
   {
 "y": 2005,
 "a": "Award of Excellence, Design",
-"t": "Hawai‘i’s 5-O in 05",
+"t": "Hawaii’s 5-O in 05",
 "f": "Sae Design",
 "p": "Edward Enterprises, Inc."
 },
   {
 "y": 2005,
 "a": "Award of Excellence, Design",
-"t": "Hawai‘i’s 5-O Winners Book 2003",
+"t": "Hawaii’s 5-O Winners Book 2003",
 "f": "Stacey Leong Design",
 "p": "Edward Enterprises, Inc."
 },
@@ -853,7 +853,7 @@
   {
 "y": 2005,
 "a": "Award of Excellence, Printing",
-"t": "Hawai‘i’s 5-O in 05",
+"t": "Hawaii’s 5-O in 05",
 "f": "Sae Design",
 "p": "Edward Enterprises, Inc."
 },
@@ -897,7 +897,7 @@
   {
 "y": 2007,
 "a": "Top 5",
-"t": "Hawai‘i’s 5-O Online",
+"t": "Hawaii’s 5-O Online",
 "f": "Giddy Machine LLC",
 "c": "AIGA Honolulu Chapter",
 "p": "www.aigahonolulu.org/hi50/",
@@ -915,7 +915,7 @@
   {
 "y": 2007,
 "a": "Top 5",
-"t": "Sinner or Saint, 2007 Hawai‘i’s 5-O Call for Entries",
+"t": "Sinner or Saint, 2007 Hawaii’s 5-O Call for Entries",
 "f": "VOICE",
 "c": "AIGA Honolulu Chapter",
 "p": "Edward Enterprises, Inc. and Obun Hawai‘i Group",
@@ -1454,6 +1454,407 @@
 "a": "Top Student",
 "t": "The Itinerary of the Mundane",
 "f": "Brian Laura",
+"team": [["School", "University of Hawai‘i at Mānoa"]]
+},
+  {
+"y": 2009,
+"a": "Top 5",
+"t": "31st Annual Commitment to Excellence Art Exhibition Collateral",
+"f": "Nomura Design",
+"c": "Honolulu Japanese Chamber of Commerce",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Michael Nomura"], ["Illustrators", "Jordan Higa, Raymond Poon"], ["Special Consultant", "Mark Ibara"]]
+},
+  {
+"y": 2009,
+"a": "Top 5",
+"t": "deaf to Deaf",
+"f": "Jonathan Chinen",
+"c": "University of Hawai‘i at Mānoa",
+"team": [["Designer & Photographer", "Jonathan Chinen"]]
+},
+  {
+"y": 2009,
+"a": "Top 5",
+"t": "Know Thyself, AIGA Design Show Catalog",
+"f": "VOICE",
+"c": "AIGA Honolulu",
+"p": "Electric Pencil and Hagadone Printing Company",
+"team": [["Art Director", "Clifford Cheng"], ["Illustrators", "Jesse Arneson, Kris Chau, Clifford Cheng, Arne Knudson, Scott Na‘auao"], ["Photographer", "Marc Schecter"], ["Special Consultants", "Matt Heim, Manfred Nagel"]]
+},
+  {
+"y": 2009,
+"a": "Top 5",
+"t": "Letterpress Notecards",
+"f": "Design Logix",
+"c": "Design Logix",
+"p": "Electric Pencil",
+"team": [["Art Directors", "Lori Nuha, Carrie Wedemeyer"], ["Illustrator", "Lori Nuha"]]
+},
+  {
+"y": 2009,
+"a": "Top 5",
+"t": "Mauna Kea Beach Hotel Print Collateral",
+"f": "Sae Design",
+"c": "Mauna Kea Beach Hotel",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Saedene Ota"]]
+},
+  {
+"y": 2009,
+"a": "Top 3 Web",
+"t": "Hank’s Haute Dogs Website",
+"f": "Wall-to-Wall Studios",
+"c": "Hank’s Haute Dogs",
+"p": "www.hankshautedogs.com",
+"team": [["Art Directors", "Jesse Arneson, Ryan Yamamoto"], ["Illustrators", "Kelli Ann Harada, Ryan Yamamoto"]]
+},
+  {
+"y": 2009,
+"a": "Top 3 Web",
+"t": "Hawaiian Modern Website",
+"f": "Wall-to-Wall Studios",
+"c": "Honolulu Academy of Art",
+"p": "www.honoluluacademy.org/ossipoff",
+"team": [["Art Directors", "Jesse Arneson, Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Top 3 Web",
+"t": "Heroes & Villains Website",
+"f": "Wall-to-Wall Studios",
+"c": "The GIFT Foundation of Hawai‘i",
+"p": "www.thegiftfoundationofhawaii.org/2007",
+"team": [["Art Directors", "Jesse Arneson, Mark Guillermo, Scott Na‘auao, Mark Pinkerton, Ryan Yamamoto"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "2008 Environmental Council Annual Report",
+"f": "Design Workshop, University of Hawai‘i at Mānoa",
+"c": "State of Hawai‘i Environmental Council",
+"p": "Electric Pencil",
+"team": [["Art Director", "Anne Bush"], ["Photographer", "Alban Cooper"], ["Illustrators", "Alban Cooper, Anna Fujishige, Etsuko Ono, Megan Wong"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "30th Annual Commitment to Excellence Art Exhibition Poster",
+"f": "Nomura Design",
+"c": "Honolulu Japanese Chamber of Commerce",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Michael Nomura"], ["Illustrator", "Raymond Poon"], ["Special Consultant", "Mark Ibara"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "80th Anniversary Poster",
+"f": "Laird Christianson Advertising",
+"c": "Hawaiian Airlines",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Brad Osborn"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Anara Spa Amenities Book",
+"f": "Grand Hyatt Kaua‘i Resort & Spa",
+"c": "Grand Hyatt Kaua‘i Resort & Spa",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Cindi Ceballos"], ["Photographer", "Grand Hyatt Stock Photos"], ["Special Consultant", "Kathy Britzmann"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Artists of Hawai‘i Microsite",
+"f": "Wall-to-Wall Studios",
+"c": "Honolulu Academy of Art",
+"p": "www.artistsofhi.org",
+"team": [["Art Director & Illustrator", "Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Artists of Hawai‘i Program",
+"f": "Wall-to-Wall Studios",
+"c": "Honolulu Academy of Art",
+"p": "Electric Pencil",
+"team": [["Art Director & Illustrator", "Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Asian Sensation Brochure",
+"f": "Wall-to-Wall Studios",
+"c": "Honolulu Academy of Art",
+"p": "Hagadone Printing Company",
+"team": [["Art Director", "Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Asian Sensation Mailer",
+"f": "Wall-to-Wall Studios",
+"c": "Honolulu Academy of Art",
+"p": "Hagadone Printing Company",
+"team": [["Art Director", "Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "BTBJ Microsite",
+"f": "Wall-to-Wall Studios",
+"c": "American Heart Association",
+"p": "www.btbjhawaii.org/2008",
+"team": [["Art Directors", "Scott Na‘auao, Mark Pinkerton, Ryan Yamamoto"], ["Illustrators", "Scott Na‘auao, Mark Pinkerton"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "BWA Brochure",
+"f": "Jon Duarte Design Group, Inc.",
+"c": "Benjamin Woo Architects",
+"p": "Electric Pencil",
+"team": [["Art Director & Photographer", "Jon Duarte"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Chinatown Chase Website",
+"f": "Wall-to-Wall Studios",
+"c": "Chinatown Chase",
+"p": "www.chinatownchase.com",
+"team": [["Art Director", "Scott Na‘auao"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Chinese in Hawai‘i 220 Years Logo",
+"f": "VOICE",
+"c": "Chinese in Hawai‘i 220",
+"team": [["Art Director", "Clifford Cheng"], ["Special Consultant", "Ginny Young"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Esterline 2007 Annual Report",
+"f": "Leimer Cross Design Corporation",
+"c": "Esterline Corporation",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director & Designer", "Kerry Leimer"], ["Photographers", "Tyler Boley, Keith Skelton"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Executive Notecard Set",
+"f": "Design Logix",
+"c": "Hilton Hawaiian Village",
+"p": "Electric Pencil",
+"team": [["Art Director", "Lori Nuha"], ["Illustrator", "Ruth Moen"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Hale Makua Holiday Card & Brochure",
+"f": "Sae Design",
+"c": "Hale Makua",
+"p": "Electric Pencil",
+"team": [["Art Director", "Saedene Ota"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Helumoa Brochure",
+"f": "Stacey Leong Design",
+"c": "Royal Hawaiian Center",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Directors", "Karyn Yasui Lau, Stacey Leong Mills"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Heroes & Villains Invitation",
+"f": "Wall-to-Wall Studios",
+"c": "The GIFT Foundation of Hawai‘i",
+"p": "Electric Pencil",
+"team": [["Art Director", "Mark Pinkerton"], ["Illustrator", "Jesse Arneson"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Islands Hospice Logo & Stationery",
+"f": "Nomura Design",
+"c": "Islands Hospice",
+"p": "General Printing",
+"team": [["Art Director", "Michael Nomura"], ["Illustrator", "Raymond Poon"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "J.J. Dolan’s Logo",
+"f": "Wall-to-Wall Studios",
+"c": "J.J. Dolan’s",
+"team": [["Art Director & Illustrator", "Jesse Arneson"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "J.J. Dolan’s Signage",
+"f": "Wall-to-Wall Studios",
+"c": "J.J. Dolan’s",
+"team": [["Art Directors", "Mark Pinkerton, Scott Na‘auao"], ["Fabricators", "Aloha Graphics, Signs by Dey"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "J.J. Dolan’s Website",
+"f": "Wall-to-Wall Studios",
+"c": "J.J. Dolan’s",
+"p": "www.jjdolans.com",
+"team": [["Art Directors", "Mark Guillermo, Jesse Arneson"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Kong Lung Trading Identity Package",
+"f": "Happy Hour",
+"c": "Kong Lung Trading",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Kenny Gibbs"], ["Special Consultant", "Kristi Gibbs"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Magic Retro Campaign",
+"f": "Hagadone Printing Company",
+"c": "Hagadone Printing Company",
+"p": "Hagadone Printing Company",
+"team": [["Art Director & Illustrator", "Wendy Hiraoka"], ["Special Consultant", "Sherry Bruce"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Makana Esthetics Wellness Academy Website",
+"f": "Stacey Leong Design",
+"c": "Makana Esthetics Wellness Academy",
+"p": "www.makanaacademy.com",
+"team": [["Art Director", "Stacey Leong Design"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Mānoa Alcohol Project Student Planner",
+"f": "Design Workshop, University of Hawai‘i at Mānoa",
+"c": "Mānoa Alcohol Project (MAP)",
+"team": [["Art Director", "Michelle Saoit"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "New Year’s Cards and Invitation",
+"f": "Stacey Leong Design",
+"c": "Stacey Leong Design",
+"p": "Service Printers Hawaii",
+"team": [["Art Directors", "Karyn Yasui Lau, Stacey Leong Mills"], ["Illustrators", "Karyn Yasui Lau, Alexis Trono"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Nomura Design Rebrand",
+"f": "Nomura Design",
+"c": "Nomura Design",
+"p": "Electric Pencil and Edward Enterprises, Inc.",
+"team": [["Art Director", "Michael Nomura"], ["Illustrator", "Raymond Poon"], ["Photographers", "Various"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Nothing Seminar Campaign",
+"f": "Hagadone Printing Company",
+"c": "Hagadone Printing Company",
+"p": "Hagadone Printing Company",
+"team": [["Art Director", "Wendy Hiraoka"], ["Special Consultant", "Sherry Bruce"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Ola Grand Waikikian Lifestyle",
+"f": "O‘ahu Publications",
+"c": "Hilton Grand Vacations",
+"p": "Hagadone Printing Company",
+"team": [["Art Director", "Gina Lambert"], ["Designer", "Cody Kawamoto"], ["Photographers", "Various"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Private Insurance Worldwide Identity System",
+"f": "Stacey Leong Design",
+"c": "Private Insurance Worldwide",
+"p": "Edward Enterprises, Inc., Electric Pencil and Service Printers Hawaii",
+"team": [["Art Director", "Karyn Yasui Lau"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Small Things",
+"f": "Jon Duarte Design Group, Inc.",
+"c": "REHAB Foundation",
+"p": "Electric Pencil",
+"team": [["Art Director & Photographer", "Jon Duarte"], ["Illustrator", "Laurie Nakasato"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Spring ’09 HIFF Poster",
+"f": "Orangeroc",
+"c": "Hawaii International Film Festival",
+"team": [["Art Directors", "Melinda Mullis, Kristen Makanoa"], ["Illustrator", "Mike Schutz"], ["Photographer", "Mike Danzeisen"], ["Special Consultant", "Andy Jackson"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "The Bean Counter Signage",
+"f": "Wall-to-Wall Studios",
+"c": "The Bean Counter",
+"team": [["Art Director & Illustrator", "Mark Pinkerton"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Wagnervision Website",
+"f": "Wall-to-Wall Studios",
+"c": "Brett Wagner",
+"p": "www.wagnervision.com",
+"team": [["Art Directors", "Scott Na‘auao, Mark Guillermo"]]
+},
+  {
+"y": 2009,
+"a": "Award of Excellence",
+"t": "Wedding Invitation",
+"f": "Bright Child Design",
+"c": "J&K",
+"p": "General Printing",
+"team": [["Art Director & Illustrator", "Lauren Hara"]]
+},
+  {
+"y": 2009,
+"a": "Top Student",
+"t": "BOOM: The New Deal",
+"f": "Michelle Saoit",
+"team": [["School", "University of Hawai‘i at Mānoa"]]
+},
+  {
+"y": 2009,
+"a": "Top Student",
+"t": "deaf to Deaf",
+"f": "Jonathan Chinen",
+"team": [["School", "University of Hawai‘i at Mānoa"]]
+},
+  {
+"y": 2009,
+"a": "Top Student",
+"t": "Liliha: Draw/Withdraw",
+"f": "Jonathan Chinen",
 "team": [["School", "University of Hawai‘i at Mānoa"]]
 },
   {
@@ -2465,7 +2866,7 @@
   {
 "y": 2015,
 "a": "Top 5",
-"t": "Hawai‘i’s 5-O 2013",
+"t": "Hawaii’s 5-O 2013",
 "f": "Wall-to-Wall Studios",
 "c": "AIGA Honolulu"
 },
@@ -2503,7 +2904,7 @@
   {
 "y": 2017,
 "a": "Award of Excellence",
-"t": "AIGA Honolulu – 2015 Hawai‘i’s 5-O Collateral",
+"t": "AIGA Honolulu – 2015 Hawaii’s 5-O Collateral",
 "f": "Clarence Lee Design"
 },
   {

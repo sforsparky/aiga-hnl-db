@@ -15,7 +15,7 @@ const days = [...new Set(UPDATES.map((u) => u.date))];
       <Fragment slot="title"><time datetime={date}>{day(date)}</time></Fragment>
       <ul class="log">
         {UPDATES.filter((u) => u.date === date).map(({ what, more, href, by, link }) => (
-          <li>{href ? <a href={href}>{what}</a> : <b>{what}</b>}<p>{more}</p>{by && <small>Contributed by {link ? <a href={link} rel="noopener">{by}</a> : by}</small>}</li>
+          <li><h3>{href ? <a href={href}>{what}</a> : what}</h3><p>{more}</p>{by && <small>Contributed by {link ? <a href={link} rel="noopener">{by}</a> : by}</small>}</li>
         ))}
       </ul>
     </Band>
