@@ -142,6 +142,8 @@ mark::before, .stamp::before { content: ''; position: absolute; inset: 0.12em 0;
 .title > div { flex: 1 1 300px; padding-bottom: 10px; }
 .title p { max-width: var(--measure-s); font-size: var(--text-lg); line-height: 1.5; }
 h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppercase; margin-left: -0.02em; filter: url(#press); }
+/* each its own layer: without one Safari redraws the rough print on every frame of a scroll */
+:is(h1, .front h1 b, .flyer h2), .front h1 span::before, .flyer::before, .flyer::after, .sheet::before { will-change: transform; }
 .inside { margin-top: 12px; width: fit-content; padding: 4px 10px; background: var(--hot); font-weight: 700; }
 .inside a { display: inline-block; text-decoration: underline; text-underline-offset: 0.25em; }
 
