@@ -1862,43 +1862,439 @@
 "a": "Top 5 Print & Environmental",
 "t": "Domo",
 "f": "Sae Design",
-"p": "Edward Enterprises, Inc."
+"c": "Sae Design",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Saedene Ota"], ["Designer", "Zenobia Lakdawalla"]]
 },
   {
 "y": 2011,
 "a": "Top 5 Print & Environmental",
-"t": "Hilton Grand Vacation Club Guest Collateral",
+"t": "Hilton Grand Vacations Club Guest Collateral: Total Visual Design",
 "f": "Clarence Lee Design",
-"p": "Electric Pencil"
+"c": "Hilton Grand Vacations",
+"p": "Electric Pencil",
+"team": [["Art Directors", "Brennan Simcock, Laron Miyashiro"], ["Designers", "Laron Miyashiro, Etsuko Ono"]]
 },
   {
 "y": 2011,
 "a": "Top 5 Print & Environmental",
 "t": "HONOLULU Magazine July 2011 Cover",
 "f": "HONOLULU Magazine",
-"p": "Hagadone Printing Co."
+"c": "HONOLULU Magazine",
+"p": "Hagadone Printing Company",
+"team": [["Art Directors & Designers", "Kristin Lipman, Cody Kawamoto"], ["Illustrator", "Elizabeth Baddeley"], ["Photographer", "Olivier Koning"]]
 },
   {
 "y": 2011,
 "a": "Top 5 Print & Environmental",
 "t": "Leather Soul Retail Collateral",
 "f": "Wall-to-Wall Studios",
-"p": "Electric Pencil"
+"c": "Leather Soul",
+"p": "Electric Pencil",
+"team": [["Art Director & Designer", "Mark Pinkerton"]]
 },
   {
 "y": 2011,
 "a": "Top 5 Print & Environmental",
 "t": "Re-Collection",
 "f": "Anne Bush Design",
-"p": "Various"
+"c": "The Contemporary Museum",
+"p": "Various",
+"team": [["Art Director", "Anne Bush"], ["Designers", "Anne Bush, Allyn Bromley"], ["Photographer", "Brad Goda (Documentation)"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "33rd Annual C.T.E. Art Exhibition Collateral",
+"f": "Nomura Design",
+"c": "Honolulu Japanese Chamber of Commerce (HJCC)",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Michael Nomura"], ["Designers", "Raymond Poon, Lauren Trangmar"], ["Special Consultant", "Mark Ibara"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Anonymous Angels Logo",
+"f": "Sae Design",
+"c": "Anonymous Angels",
+"team": [["Art Director", "Saedene Ota"], ["Designer", "Somxay Thammas"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "archawai‘i Collateral",
+"f": "BFA Design Workshop",
+"c": "University of Hawai‘i at Mānoa School of Architecture",
+"p": "Hagadone Printing Company",
+"team": [["Art Director", "Anne Bush"], ["Designers", "Adine Close, John Bennet Cruz, Hao In Kuan, Yonghao Yan"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Care, Life, Hope, Trust",
+"f": "Sae Design",
+"c": "Hale Makua Health Services",
+"p": "Electric Pencil",
+"team": [["Art Director", "Saedene Ota"], ["Designer", "Zenobia Lakdawalla"], ["Photographer", "Dana Edmunds"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Cinco de Mayo",
+"f": "Omnia Design Studio",
+"c": "Royal Hawaiian Center",
+"p": "Hagadone Printing Company, Active Sign Co.",
+"team": [["Designer", "Chris Hendricks"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Clarence Lee Design Sales Promotion Folder",
+"f": "Clarence Lee Design",
+"c": "Clarence Lee Design",
+"p": "Electric Pencil",
+"team": [["Art Director", "Kuni Yamamoto"], ["Designer", "Laron Miyashiro"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Coming of Age: 2010 Annual Report",
+"f": "Jon Duarte Design Group",
+"c": "Hawai‘i Community Foundation",
+"p": "Electric Pencil",
+"team": [["Art Director & Designer", "Jon Duarte"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Eden in Love Logo & Exterior Sign",
+"f": "Lewis & Montgomery/AIDIA Studio",
+"c": "Eden in Love",
+"p": "Various",
+"team": [["Art Director & Designer", "Jennifer Tanabe"], ["Fabricator", "Doug Williams Wood Carving"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hawaii Guides & Hiking Logo",
+"f": "Knoend",
+"c": "Hawaii Guides & Hiking",
+"p": "Valenti Print Group",
+"team": [["Designer", "Ivy Chuang"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hawai‘i Pacific Health 2011 Employee Giving Campaign",
+"f": "Lewis & Montgomery/AIDIA Studio",
+"c": "Hawai‘i Pacific Health",
+"p": "Valenti Print Group",
+"team": [["Art Director", "Jennifer Tanabe"], ["Designers", "Jennifer Tanabe, Kalana Leong"], ["Special Consultant", "Brent Shiratori"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hawai‘i Permanente Medical Group 50th Anniversary Gala Gift",
+"f": "VOICE",
+"c": "Hawai‘i Permanente Medical Group",
+"p": "Edward Enterprises, Inc.",
+"team": [["Designer", "Clifford Cheng"], ["Special Consultants", "Mark Ibara, Richele Thornburg"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hawaiian Airlines 80th Anniversary Postcards",
+"f": "Anthology Marketing Group",
+"c": "Hawaiian Airlines",
+"p": "Electric Pencil",
+"team": [["Art Director", "Brad Osborn"], ["Designer", "Mike Janowsky"], ["Illustrator", "Jun Park"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hawai‘i’s Printers Print Green Brochure",
+"f": "Stacey Leong Design",
+"c": "Hawai‘i’s Printers",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Stacey Leong Mills"], ["Designers", "Karyn Yasui Lau, Alexis Trono"], ["Special Consultant", "Jason Black"], ["Photographer", "Stacey Leong Design"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Hilton Hawaiian Village Holiday Card",
+"f": "Mozaic",
+"c": "Hilton Hawaiian Village",
+"p": "Electric Pencil",
+"team": [["Art Director & Designer", "Carrie Wedemeyer"], ["Illustrator", "Ruth Moen"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "‘I‘iwi Pop Holiday Cards",
+"f": "Mozaic",
+"c": "Mozaic Paper",
+"p": "Electric Pencil",
+"team": [["Designer & Illustrator", "Lori Nuha"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "‘Iolani School Capital Campaign",
+"f": "Stacey Leong Design",
+"c": "‘Iolani School",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director & Designer", "Stacey Leong Mills"], ["Photographer", "Visionari"], ["Special Consultant", "Jyun Kanemura"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "‘Iolani School Planned Giving Campaign",
+"f": "Stacey Leong Design",
+"c": "‘Iolani School",
+"p": "Service Printers Hawaii",
+"team": [["Art Director", "Stacey Leong Mills"], ["Designer", "Karyn Yasui Lau"], ["Photographer", "Nash Whitten"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "J.T.B. Hawaii ‘Oli ‘Oli Station Exhibition Design & Signage",
+"f": "Clarence Lee Design",
+"c": "JTB Hawaii",
+"team": [["Art Director", "Kuni Yamamoto"], ["Designer", "Laron Miyashiro"], ["Fabricators", "Fleet Street, Creative Signs & Graphics, Pacific Sign & Graphics"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Kaua‘i Heritage Properties Company Logo",
+"f": "Davidson Design & Advertising",
+"c": "Kaua‘i Heritage Properties",
+"p": "Hagadone Printing Company",
+"team": [["Art Director & Designer", "Heidi Davidson"], ["Illustrator", "Neil Aspinall"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Kuki‘o Letterhead",
+"f": "Info Grafik",
+"c": "Kuki‘o",
+"p": "Electric Pencil",
+"team": [["Art Director & Designer", "Fran Butera"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Looking for Edward Gorey",
+"f": "University of Hawai‘i Art Gallery",
+"c": "University of Hawai‘i Art Gallery",
+"p": "FCA Hawaii",
+"team": [["Art Director", "Lisa Yoshihara"], ["Designer", "Wayne Kawamoto"], ["Photographers", "Wayne Kawamoto, Christine Takata"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Love Japan T-Shirt",
+"f": "Lewis & Montgomery/AIDIA Studio",
+"c": "Kinohi Designs",
+"p": "Happy Shirts",
+"team": [["Designer & Illustrator", "Jennifer Tanabe"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Matsuo Wedding Invitation, R.S.V.P. Card & Table Assignment Cards",
+"f": "Bright Child Design",
+"c": "Jaci and Reid Matsuo",
+"p": "Electric Pencil",
+"team": [["Art Director & Illustrator", "Lauren Hara"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "M.F.E. Brochure",
+"f": "Wall-to-Wall Studios",
+"c": "The University of Hawai‘i Shidler College of Business",
+"p": "Electric Pencil",
+"team": [["Art Director", "Mark Pinkerton"], ["Designer", "Aki Arios"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Mozaic Self-Promotion Announcement",
+"f": "Mozaic",
+"c": "Mozaic",
+"p": "Electric Pencil",
+"team": [["Art Director", "Deby Chock"], ["Designer", "Lori Nuha"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Mozaic Stationery",
+"f": "Mozaic",
+"c": "Mozaic",
+"p": "Electric Pencil",
+"team": [["Art Director", "Carrie Wedemeyer"], ["Designer", "Lori Nuha"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "[no brand] T-Shirt Packaging",
+"f": "[no brand]",
+"c": "[no brand]",
+"p": "[no brand] In-House",
+"team": [["Designer", "Brian Beaty"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Nutcracker Poster 2009",
+"f": "Wall-to-Wall Studios",
+"c": "Ballet Hawaii",
+"p": "Ballet Hawaii In-House",
+"team": [["Designer & Illustrator", "Jesse Arneson"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Nutcracker Poster 2010",
+"f": "Wall-to-Wall Studios",
+"c": "Ballet Hawaii",
+"p": "Ballet Hawaii In-House",
+"team": [["Designer & Illustrator", "Jesse Arneson"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Orasi Design Company Stationery",
+"f": "Orasi Design",
+"c": "Orasi Design",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Stacie Taira Koike"], ["Designer", "Kyle Higa"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Rehabilitation Hospital of the Pacific Annual Report 2010",
+"f": "Wall-to-Wall Studios",
+"c": "Rehabilitation Hospital of the Pacific",
+"p": "Electric Pencil",
+"team": [["Art Director", "Malia Wisch"], ["Designer", "Ryan Yamamoto"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Rehabilitation Hospital of the Pacific Capital Campaign Brochure",
+"f": "Wall-to-Wall Studios",
+"c": "Rehabilitation Hospital of the Pacific",
+"p": "Electric Pencil",
+"team": [["Art Director", "Malia Wisch"], ["Designer", "Ryan Yamamoto"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Rise and Support",
+"f": "Motive Projects",
+"c": "Motive Projects",
+"p": "Image IV Inc.",
+"team": [["Designer", "Ryan Hirata"], ["Illustrator", "Matt Cox"], ["Special Consultant", "Malu Takahashi"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Ritz Carlton Kapalua Spa Brochure",
+"f": "Kapalua Marketing",
+"c": "The Ritz Carlton Kapalua",
+"p": "Electric Pencil",
+"team": [["Designer", "Karen Thompson"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Simply Chic",
+"f": "Sae Design",
+"c": "Waikiki Parc Hotel",
+"p": "Edward Enterprises, Inc.",
+"team": [["Art Director", "Saedene Ota"], ["Designer", "Zenobia Lakdawalla"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "S.L.D. “Hawai‘i Pono‘i” 2010 Self-Promotion Calendar",
+"f": "Stacey Leong Design",
+"c": "Stacey Leong Design",
+"p": "Service Printers Hawaii",
+"team": [["Art Director", "Stacey Leong Mills"], ["Designers", "Stacey Leong Mills, Karyn Yasui Lau"], ["Photography", "Hawai‘i State Archives"], ["Special Consultant", "William Kamana‘olana Mills"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "S.L.D. New Year’s Cards (2010 & 2011)",
+"f": "Stacey Leong Design",
+"c": "Stacey Leong Design",
+"p": "Edward Enterprises, Inc., Service Printers Hawaii",
+"team": [["Art Director", "Stacey Leong Mills"], ["Designer & Illustrator", "Karyn Yasui Lau"], ["Special Consultant", "Mark Ibara"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "This Should Be Bigger",
+"f": "Wall-to-Wall Studios",
+"c": "JET Graphics",
+"p": "Electric Pencil, JET Graphics, Zoombis",
+"team": [["Art Director", "Mark Pinkerton"], ["Designers", "Mark Pinkerton, JET Graphics"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Tori Richard Limited Edition Lookbook",
+"f": "Tori Richard, Ltd.",
+"c": "Tori Richard, Ltd.",
+"p": "Tori Richard In-House",
+"team": [["Designer", "Maile Soon"], ["Illustrator", "Tori Richard Historic Archives"], ["Photographer", "Adam Jung"], ["Special Consultants", "Agatha Karpowicz, Eida Carrillo, Yoon Cho"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Transformations",
+"f": "PacificBasin Communications",
+"c": "aio Hawaii",
+"p": "Obun Hawaii Group",
+"team": [["Art Director, Designer & Illustrator", "Odeelo Dayondon"], ["Photographers", "Odeelo Dayondon, Tiffany Hill"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Tropical Wings Letterpress Note Cards",
+"f": "Mozaic",
+"c": "Mozaic Paper",
+"p": "Electric Pencil",
+"team": [["Designer & Illustrator", "Lori Nuha"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Trump Waikīkī Luxury Brochure & Folder",
+"f": "Ledbetter Kennedy Design",
+"c": "Trump Waikiki Hotel",
+"p": "Electric Pencil",
+"team": [["Art Directors", "Steven Ledbetter, Lorry Kennedy"], ["Designer", "Lorry Kennedy"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Print & Environmental",
+"t": "Y.W.C.A. Membership Gift + Invite Collateral",
+"f": "Synergy Design",
+"c": "YWCA of O‘ahu",
+"p": "Edward Enterprises, Inc., Electric Pencil",
+"team": [["Art Director", "Jan Olin Nakamura"], ["Designer", "Mar Yagin"]]
 },
   {
 "y": 2011,
 "a": "Top 3 Web",
-"t": "Childrenʻs Museum of South Dakota Website",
+"t": "Children’s Museum of South Dakota Website",
 "f": "Wall-to-Wall Studios",
-"c": "Childrenʻs Museum of South Dakota",
-"p": "www.prairieplay.org"
+"c": "Children’s Museum of South Dakota",
+"p": "www.prairieplay.org",
+"team": [["Art Director", "James Nesbitt"], ["Designer", "Scott Na‘auao"]]
 },
   {
 "y": 2011,
@@ -1906,32 +2302,26 @@
 "t": "Jet Graphics Website",
 "f": "Wall-to-Wall Studios",
 "c": "JET Graphics",
-"p": "www.jetgraphics.net"
+"p": "www.jetgraphics.net",
+"team": [["Art Director", "Mark Pinkerton"], ["Designer", "Ryan Yamamoto"]]
 },
   {
 "y": 2011,
 "a": "Top 3 Web",
-"t": "Movmt Studio",
+"t": "Movmt Studio Website",
 "f": "Movmt Studio",
 "c": "Movmt Studio",
 "p": "www.movmt.com",
-"n": "Another chapter record credits Janette D. Council."
-},
-  {
-"y": 2011,
-"a": "Award of Excellence, Web",
-"t": "‘Imiloa Website",
-"f": "Wall-to-Wall Studios",
-"c": "‘Imiloa Astronomy Center",
-"p": "www.imiloahawaii.org"
+"team": [["Designer", "Janette D. Council"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
 "t": "archawai‘i Website",
 "f": "BFA Design Workshop",
-"c": "University of Hawai‘i at Mānoa, School of Architecture",
-"p": "www.arch.hawaii.edu"
+"c": "University of Hawai‘i at Mānoa School of Architecture",
+"p": "www.arch.hawaii.edu",
+"team": [["Art Director", "Anne Bush"], ["Designers", "Adine Close, John Bennet Cruz, Hao In Kuan, Yonghao Yan"]]
 },
   {
 "y": 2011,
@@ -1939,15 +2329,26 @@
 "t": "Bodhtree Solutions Website",
 "f": "OrangeRoc",
 "c": "Bodhtree Solutions",
-"p": "www.bodhtree.com"
+"p": "www.bodhtree.us",
+"team": [["Art Directors", "Melinda Mullis, Kristen Makanoa"], ["Designer", "Mike Ito"], ["Illustrators", "Dongyun Lee, Jon Reinfurt, Kristen Makanoa"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
-"t": "Hot Hub Hawai‘i Website",
+"t": "H.O.T. Hub Hawaii Website",
 "f": "OrangeRoc",
-"c": "Hawai‘i Opera Theater",
-"p": "www.hothubhawaii.org"
+"c": "Hawaii Opera Theater",
+"p": "www.hothubhawaii.org",
+"team": [["Art Directors", "Melinda Mullis, Kristen Makanoa"], ["Designers", "Mike Ito, Chanelle Young"]]
+},
+  {
+"y": 2011,
+"a": "Award of Excellence, Web",
+"t": "‘Imiloa Website",
+"f": "Wall-to-Wall Studios",
+"c": "‘Imiloa Astronomy Center",
+"p": "www.imiloahawaii.org",
+"team": [["Art Director", "Bernard Uy"], ["Designer", "Scott Na‘auao"]]
 },
   {
 "y": 2011,
@@ -1955,57 +2356,79 @@
 "t": "Janette D. Council Website",
 "f": "Janette D. Council",
 "c": "Janette D. Council",
-"p": "www.jdcouncil.com"
+"p": "www.jdcouncil.com",
+"team": [["Designer", "Janette D. Council"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
-"t": "Philpotts Website",
+"t": "Philpotts Interiors Website",
 "f": "Wall-to-Wall Studios",
-"c": "Philpotts Interior",
-"p": "www.philpotts.net"
+"c": "Philpotts Interiors",
+"p": "www.philpotts.net",
+"team": [["Art Director", "Bernard Uy"], ["Designers", "Scott Na‘auao, Aki Arios"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
-"t": "Turtle Bay SEIS Website",
+"t": "Turtle Bay S.E.I.S. Website",
 "f": "Orasi Design",
-"c": "Turtle Bay",
-"p": "www.turtlebayseis.com"
+"c": "Turtle Bay Resort",
+"p": "www.turtlebayseis.com",
+"team": [["Art Director", "Stacie Taira Koike"], ["Designer", "Rina Soeda"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
-"t": "UH Center for South Asian Studies Website",
+"t": "University of Hawai‘i Center for South Asian Studies Website",
 "f": "Stacey Leong Design",
-"c": "UH Center for South Asian Studies",
-"p": "www.hawaii.edu/csas"
+"c": "University of Hawai‘i Center for South Asian Studies",
+"p": "www.hawaii.edu/csas",
+"team": [["Art Director", "Stacey Leong Mills"], ["Designer", "Alexis Trono"]]
 },
   {
 "y": 2011,
 "a": "Award of Excellence, Web",
 "t": "Wall-to-Wall Holiday Promo",
 "f": "Wall-to-Wall Studios",
-"c": "Wall-to-Wall",
-"p": "www.wwhnl.com/holiday"
+"c": "Wall-to-Wall Studios",
+"p": "www.wwhnl.com/holiday",
+"team": [["Art Directors", "Scott Na‘auao, Mark Pinkerton"], ["Designer", "Scott Na‘auao"]]
 },
   {
 "y": 2011,
-"a": "Top Student",
+"a": "Outstanding Student",
 "t": "B.F.A. Commons Gallery Exhibition",
-"f": "B.F.A. Design Workshop (instructor Anne Bush)"
+"f": "BFA Design Workshop",
+"team": [["School", "University of Hawai‘i at Mānoa"], ["Instructor", "Anne Bush"], ["Designers", "Joseph Abad, Jr., William Barron, Sheena Cole, Christina Delima, Jeffrey Gress, Allison Hanabusa, Matthew Higa, Christopher Lee, Charis Peich, Leniebelle Suetos"]]
 },
   {
 "y": 2011,
-"a": "Top Student",
-"t": "Chinatown:: Place / Space",
-"f": "Yanghao Yan (instructor Anne Bush)"
+"a": "Outstanding Student",
+"t": "Chinatown :: Place | Space",
+"f": "Yonghao Yan",
+"team": [["School", "University of Hawai‘i at Mānoa"], ["Instructor", "Anne Bush"]]
 },
   {
 "y": 2011,
-"a": "Top Student",
+"a": "Outstanding Student",
 "t": "SerifSanSerif",
-"f": "Lauren Trangmar (instructor David Ulrich)"
+"f": "Lauren Trangmar",
+"team": [["School", "University of Hawai‘i at Mānoa Outreach College, Pacific New Media"], ["Instructor", "David Ulrich"]]
+},
+  {
+"y": 2011,
+"a": "Student Honorable Mention",
+"t": "The Cage",
+"f": "Yonghao Yan",
+"team": [["School", "University of Hawai‘i at Mānoa"], ["Instructor", "Chae Ho Lee"]]
+},
+  {
+"y": 2011,
+"a": "Student Honorable Mention",
+"t": "The Gateway: Chinatown",
+"f": "Joseph Abad, Jr.",
+"team": [["School", "University of Hawai‘i at Mānoa"], ["Instructor", "Anne Bush"]]
 },
   {
 "y": 2013,

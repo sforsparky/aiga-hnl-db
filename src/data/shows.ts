@@ -63,18 +63,26 @@ export const SHOWS: Show[] = [
   {
     year: 2011, no: 7, album: '72157630658927654', venue: 'Bishop Museum', president: 'Angelica Rabang',
     judges: ['Sean Adams', 'Lucille Tenazas', 'Christopher Simmons'],
-    state: 'part', status: '20 of 65',
-    note: 'Sixty-five pieces were recognized. Only the top print picks, the web awards and the student awards have turned up.',
+    state: 'full', status: 'Full List',
+    note: 'The list comes from the award certificates, one for each of the 65 pieces recognized. The book was put back together from its design files, so details may differ from the printed one. The web copy leaves out its directory of addresses and phone numbers, the president’s signature and one unfinished ad.',
     sources: [
+      { label: '2011 award certificates, November 2011' },
+      { label: '2011 Winners Book, design files from November 2011' },
       { label: 'Archived chapter site, web winners', href: `${WB}20120129065655/http://www.aigahonolulu.org/HI50/web.html` },
       { label: 'Chapter newsletter, December 2011' },
     ],
+    book: { href: '/books/hawaiis-5-o-2011-winners-book.pdf', title: 'Hawaii’s 5-O 2011', pages: 97, by: 'Angelica Rabang', gap: { after: 87, says: 'One unfinished ad is left out here.' } },
   },
   {
     year: 2013, no: 8, album: '72157637028993203', venue: 'Battleship Missouri', president: 'Angelica Rabang',
     judges: ['Joseph Duffy', 'Josh Kenyon', 'Alissa Walker'],
     state: 'full', status: 'Full List',
-    sources: [{ label: 'Archived winners gallery', href: `${WB}20170917212247/http://winners.aigahonolulu.org:80/2013-winners/` }],
+    note: 'The web copy of the book leaves out its directory of addresses and phone numbers, the president’s signature and one unfinished ad. Details may differ from the printed book.',
+    sources: [
+      { label: 'Archived winners gallery', href: `${WB}20170917212247/http://winners.aigahonolulu.org:80/2013-winners/` },
+      { label: '2013 Winners Book' },
+    ],
+    book: { href: '/books/hawaiis-5-o-2013-winners-book.pdf', title: 'Book of Valor', pages: 95, by: 'Angelica Rabang', gap: { after: 84, says: 'One unfinished ad is left out here.' } },
   },
   {
     year: 2015, no: 9, album: '72157659053553619', venue: 'The Pacific Club', president: 'Malia Wisch',

@@ -16,7 +16,7 @@ To fix a credit or add a record here, [open an issue](https://github.com/sforspa
 
 Everything here is public, so leave out email addresses, phone numbers and home addresses. Use the form for anything private.
 
-The rest of the 2011 winners are the biggest gap. The home page lists what else is missing.
+The 2001 and 2002 winners below the top picks are the biggest gap. The home page lists what else is missing.
 
 ## Reusing This
 

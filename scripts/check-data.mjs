@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 const text = readFileSync(new URL('../src/data/winners.json', import.meta.url), 'utf8');
 const rows = JSON.parse(text);
-const EXPECTED = { 2001: 5, 2002: 8, 2003: 56, 2005: 61, 2007: 66, 2009: 46, 2011: 20, 2013: 54, 2015: 51, 2017: 53 }; // update when records are added
+const EXPECTED = { 2001: 5, 2002: 8, 2003: 56, 2005: 61, 2007: 66, 2009: 46, 2011: 65, 2013: 54, 2015: 51, 2017: 53 }; // update when records are added
 const counts = {};
 for (const r of rows) {
   assert(r.t && r.a && Number.isInteger(r.y), `Incomplete row: ${JSON.stringify(r)}`);
