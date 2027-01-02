@@ -58,11 +58,15 @@ export function dial() {
         if (i === home) el.style.visibility = seen ? '' : 'hidden'; // the year you are on keeps the page's height
         else if (!seen) { if (el.parentNode === host) el.remove(); }
         else if (el.parentNode !== host) { if (host === head) nav.before(el); else main.append(el); }
-        el.style.transform = seen && off ? `translateX(${off * 100}%)` : '';
+        el.style.transform = seen && off ? `translate3d(${off * 100}%, 0, 0)` : '';
       }
       const note = title.querySelector<HTMLElement>('.scrawl')!; // trails its year in from the same side
-      note.style.opacity = off ? String(Math.max(0, 1 - 1.5 * Math.abs(off))) : '';
-      note.style.translate = off ? `${off * 160}px` : '';
+      if (seen) {
+        note.style.opacity = off ? String(Math.max(0, 1 - 1.5 * Math.abs(off))) : '';
+        note.style.translate = off ? `${off * 160}px` : '';
+      } else if (note.style.opacity || note.style.translate) {
+        note.style.opacity = note.style.translate = '';
+      }
     }
   }
   function light(near: number) { links.forEach((a, i) => a.toggleAttribute('data-on', i === near)); }
@@ -91,6 +95,7 @@ export function dial() {
     held = dragged = busy = false;
     p = home;
     strip.style.setProperty('--at', String(home));
+    strip.style.transform = '';
     place(home, home === last ? home - 1 : home + 1, 0);
     light(-1);
     main.classList.remove('sliding');
@@ -109,10 +114,49 @@ export function dial() {
     if (!pages.has(to)) { location.href = links[to].href; return; } // could not fetch it: open it the ordinary way
     const far = !dragged, from = Number(strip.style.getPropertyValue('--at')), start = performance.now(), time = far ? 420 : 240;
     main.classList.add('sliding');
+    if (far && !still()) {
+      light(to);
+      const outPage = pages.get(home)!, inPage = pages.get(to)!;
+      const side = to > home ? 1 : -1;
+      inPage.pane.inert = true;
+      for (const [el, host] of [[inPage.photos, head], [inPage.title, head], [inPage.pane, main]] as const) {
+        if (el.parentNode !== host) { if (host === head) nav.before(el); else main.append(el); }
+        el.style.transform = `translate3d(${side * 100}%, 0, 0)`;
+      }
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); // let Safari paint the incoming layer before animating, matching lift.ts
+      const ease = { duration: time, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' } as const;
+      const anims: Animation[] = [
+        strip.animate([
+          { transform: `translate3d(calc(${from + 0.5} * -1 * var(--step)), 0, 0)` },
+          { transform: `translate3d(calc(${to + 0.5} * -1 * var(--step)), 0, 0)` },
+        ], ease),
+        ...[outPage.photos, outPage.title, outPage.pane].map((el) => el.animate([
+          { transform: 'translate3d(0, 0, 0)' },
+          { transform: `translate3d(${-side * 100}%, 0, 0)` },
+        ], ease)),
+        ...[inPage.photos, inPage.title, inPage.pane].map((el) => el.animate([
+          { transform: `translate3d(${side * 100}%, 0, 0)` },
+          { transform: 'translate3d(0, 0, 0)' },
+        ], ease)),
+      ];
+      const outNote = outPage.title.querySelector<HTMLElement>('.scrawl');
+      const inNote = inPage.title.querySelector<HTMLElement>('.scrawl');
+      if (outNote) anims.push(outNote.animate([{ opacity: 1, translate: '0px' }, { opacity: 0, translate: `${-side * 160}px` }], ease));
+      if (inNote) anims.push(inNote.animate([{ opacity: 0, translate: `${side * 160}px` }, { opacity: 1, translate: '0px' }], ease));
+      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+      for (const a of anims) a.cancel();
+      arrive(to);
+      return;
+    }
+    if (far) light(to);
     const step = (now: number) => {
       const t = still() ? 1 : Math.min(1, Math.max(0, now - start) / time);
       const e = far ? (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2) : 1 - (1 - t) ** 3;
-      if (far) { strip.style.setProperty('--at', String(from + (to - from) * e)); place(home, to, e); light(to); }
+      if (far) {
+        const at = from + (to - from) * e;
+        strip.style.transform = `translate3d(calc(${at + 0.5} * -1 * var(--step)), 0, 0)`;
+        place(home, to, e);
+      }
       else draw(from + (to - from) * e);
       if (t < 1) requestAnimationFrame(step); else arrive(to);
     };

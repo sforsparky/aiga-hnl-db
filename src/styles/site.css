@@ -185,7 +185,7 @@ h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppe
 .photos div { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; }
 .photos:not(:empty) { animation: develop 0.3s; }
 .photos span { flex: 1 1 0; position: relative; overflow: hidden; }
-.photos img { position: absolute; width: 100%; height: 100%; object-fit: cover; filter: url(#expose); }
+.photos img { position: absolute; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.18) contrast(0.9); transform: translateZ(0); } /* GPU filter matching mobile: SVG url(#expose) stalls Safari while sliding */
 /* one or two have come loose: still in their own spot, but tilted, edged like prints and
    out of the fade. The scale keeps the tilted frame over its whole cell, so nothing shows behind it. */
 .photos .snap { z-index: 3; overflow: visible; rotate: 1.5deg; scale: 1.1; box-shadow: 0 0 0 3px var(--bone), 0 5px 16px 3px #0008; }
@@ -193,7 +193,7 @@ h1 { font: 400 clamp(60px, 15.2vw, 260px)/0.86 var(--tall); text-transform: uppe
 .photos .snap:only-child { z-index: 1; } /* full height, so back in the fade: the timeline sits on it */
 .photos .snap::after { background-size: 218px; opacity: 0.36; } /* evens out the scale, and the fade that softens the wall's grain */
 .photos .snap:only-child::after { content: none; } /* the wall's own grain covers it there */
-.photos .snap img { filter: url(#expose) brightness(0.82); }
+.photos .snap img { filter: grayscale(1) brightness(0.97) contrast(0.9); }
 .photos::after { z-index: 1; }
 /* a year without photos: its events as posters, the longest word filling each one's width */
 .photos span:has(b) { container-type: inline-size; background: #2b2927; }
@@ -221,7 +221,7 @@ html:has(.front) { --top: 64px; scroll-padding-top: 64px; }
 @property --at { syntax: '<number>'; inherits: false; initial-value: 0; } /* a drag restyles the strip, not every year on it */
 .dial { --step: 104px; position: relative; overflow: clip; padding-bottom: 14px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .dial:active { cursor: grabbing; }
-.dial > div { position: relative; display: flex; width: max-content; margin-left: calc(50% - var(--strip) / 2); transform: translateX(calc((var(--at) + 0.5) * -1 * var(--step))); }
+.dial > div { position: relative; display: flex; width: max-content; margin-left: calc(50% - var(--strip) / 2); transform: translateX(calc((var(--at) + 0.5) * -1 * var(--step))); will-change: transform; }
 .dial > div::before { content: ''; position: absolute; left: calc(var(--step) / 2); right: calc(var(--step) / 2); top: 26.5px; height: 3px; background: var(--hot); }
 .dial a { width: var(--step); display: grid; justify-items: center; line-height: 1.35; color: var(--bone); font-size: var(--text-base); padding-block: 4px; }
 @media (hover: hover) { .dial a:hover { text-decoration: none; color: var(--hot); } }
@@ -237,7 +237,14 @@ html:has(.front) { --top: 64px; scroll-padding-top: 64px; }
 .dial a:is([data-on], [aria-current]:not(.dial:has([data-on]) *)) { color: var(--hot); font-weight: 700; }
 .dial a:is([data-on], [aria-current]:not(.dial:has([data-on]) *)) use { display: inline; }
 .sliding { position: relative; overflow: clip; min-height: 100dvh; }
+.sliding > .pane { will-change: transform; contain: layout style paint; }
 .sliding .pane ~ .pane { position: absolute; inset: 0 0 auto; }
+.sliding :is(.pic img, .world::after, .lead::after, .book::after) { filter: none; }
+.sliding .pic img { filter: grayscale(1) brightness(1.18) contrast(0.9); }
+.yearhead:has(+ .sliding) :is(.photos, .title) { will-change: transform; }
+.yearhead:has(+ .sliding) h1 { filter: none; }
+.yearhead:has(+ .sliding) .photos { animation: none; }
+.yearhead:has(+ .sliding) .photos::after { content: none; }
 
 .pane:has(.hop) { --top: 53px; }
 html:has(.hop) { scroll-padding-block-start: 53px; }
