@@ -28,7 +28,7 @@ const found = shows.filter((s) => s.list.length).length;
     </div>
     <p class="dim count" id="count" aria-live="polite"></p>
     {shows.toReversed().map((s) => <Show {...s} />)}
-    <p id="none" hidden>No award matches that. Try a studio, a client or a printer.</p>
+    <p id="none" hidden>No award matches that. Try a studio, a client or a printer. <button type="button" class="btn outline" id="clear-filters">Clear Filters</button></p>
   </Band>
 </Base>
 
@@ -73,6 +73,7 @@ const found = shows.filter((s) => s.list.length).length;
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   };
   for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; syncUrl(); apply(); });
+  one('#clear-filters').addEventListener('click', () => { q.value = ''; tier = 'all'; syncUrl(); apply(); q.focus(); });
   q.addEventListener('input', () => { syncUrl(); apply(); });
   const initial = new URLSearchParams(location.search);
   q.value = initial.get('q') ?? '';
