@@ -80,5 +80,11 @@ const found = shows.filter((s) => s.list.length).length;
   if (initialTier === 'top' || initialTier === 'student') tier = initialTier;
   one('#tools').hidden = false;
   apply();
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ((e.target as Element).closest('input, select, textarea, dialog') || document.querySelector('dialog[open], .mega[open]')) return;
+    e.preventDefault();
+    q.focus();
+  });
   lift(); // last, once the page has its full height
 </script>
