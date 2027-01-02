@@ -74,4 +74,6 @@ const { UPDATES } = await import('../src/data/updates.ts');
 for (const u of UPDATES) assert(/^\d{4}-\d\d-\d\d$/.test(u.date) && !Number.isNaN(Date.parse(u.date)) && u.what && u.more, `Bad update: ${u.what}`);
 assert.deepEqual(UPDATES.map((u) => u.date), UPDATES.map((u) => u.date).sort().reverse(), 'Updates out of date order');
 assert(!/@/.test(JSON.stringify(UPDATES)), 'Email address in the updates');
+const routes = new Set(['/', '/winners/', '/add/', '/boards/', '/updates/', '/privacy/', '/undated/', ...years.map((y) => `/${y}/`), ...SHOWS.filter((s) => s.book).map((s) => `/${s.year}/book/`)]);
+for (const u of UPDATES) if (u.href?.startsWith('/')) assert(routes.has(u.href.split(/[?#]/)[0]), `Unknown internal link in updates: ${u.href}`);
 console.log(`${rows.length} awards and ${EVENTS.length} events OK`);
