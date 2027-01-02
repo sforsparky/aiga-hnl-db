@@ -5,8 +5,10 @@ import { Image } from 'astro:assets';
 import type { Show } from '@/data/shows';
 import Book from './Book.astro';
 import Seal from './Seal.astro';
+import { BOARDS } from '@/data/boards';
 import venues from '@/data/venues.json';
 const { show } = Astro.props as { show: Show };
+const boardId = BOARDS.some((b) => b.president === show.president) ? show.president.toLowerCase().replace(/[^a-z]+/g, '-') : undefined;
 const pic = (venues as Record<string, { image: string; shows?: string; by: string; license: string; terms: string; source: string }>)[show.venue ?? ''];
 const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/venues/*.jpg', { eager: true });
 ---
@@ -18,7 +20,7 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/venues/
     <dl>
       {show.venue && <div><dt>Venue</dt><dd>{show.venue}</dd></div>}
       <div><dt>Judges</dt>{show.judges.map((j) => <dd>{j}</dd>)}</div>
-      <div><dt>President</dt><dd>{show.president}</dd></div>
+      <div><dt>President</dt><dd>{boardId ? <a href={`/boards/#${boardId}`}>{show.president}</a> : show.president}</dd></div>
     </dl>
     {pic && <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, <a href={pic.terms} rel="license noopener">{pic.license}</a>. Cropped and recolored.</p>}
   </div>
