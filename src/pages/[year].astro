@@ -59,8 +59,8 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
     <div class="title">
       <div class="name"><h1>{label}</h1>
       <p class="scrawl">{sum.replaceAll(' ', '\u00a0').replace('\u00a0&', ' &')}</p></div>
-      {show && !won && <p class="lost">We couldn’t find the {yr} winners online. <a href="/add/" data-kind="Winners List or Book">Got the list? Add it.</a></p>}
-      {posters.length > 0 && yr !== UNDATED && <p class="lost">No photos from {yr} yet. <a href="/add/" data-kind="Photo">Got some? Add them.</a></p>}
+      {show && !won && <p class="lost">We couldn’t find the {yr} winners online. <a href="/add/" data-kind="Winners List or Book" data-year={yr}>Got the list? Add it.</a></p>}
+      {posters.length > 0 && yr !== UNDATED && <p class="lost">No photos from {yr} yet. <a href="/add/" data-kind="Photo" data-year={yr}>Got some? Add them.</a></p>}
     </div>
     <Dial current={yr} />
   </div>
@@ -122,7 +122,7 @@ const day = (iso: string) => iso.length < 7 ? '?' : new Date(`${iso.length < 10 
       {boards.length === 0 && (
         <>
           {led.length > 0 && <Roster people={led.map((p) => [p.likely ? 'Probably President' : 'President', p.name])} />}
-          <p class="note">We haven’t found the {yr} board list. <a href="/add/" data-kind="Correction">Got it? Add it.</a></p>
+          <p class="note">We haven’t found the {yr} board list. <a href="/add/" data-kind="Correction" data-year={yr}>Got it? Add it.</a></p>
         </>
       )}
     </Band>
