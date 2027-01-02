@@ -8,6 +8,7 @@ const { year, book } = Astro.props;
 const { width, height } = await sharp(`public/books/${year}/1.webp`).metadata();
 ---
 <Base title={`${year} Winners Book`} description={`Page through “${book.title},” the Winners Book from Hawaii’s 5-O ${year}, AIGA Honolulu’s design competition. ${book.pages} pages.`} current={String(year)}>
+  <link slot="head" rel="preload" as="image" href={`/books/${year}/1.webp`} type="image/webp" />
   <section class="reader" style={`--ratio:${width / height};--sheets:${book.pages / 2}`} data-dir={`/books/${year}/`} data-pages={book.pages} data-gap={book.gap?.after} data-says={book.gap?.says}>
     {/* Arriving from the card, the book is already in place, so everything around it fades in: see lift.ts. */}
     <script is:inline>
