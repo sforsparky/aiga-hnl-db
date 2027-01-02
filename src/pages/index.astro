@@ -83,7 +83,7 @@ const boards = [
         <ol>
           {b.list.map((f) => (
             <li>
-              <a href={`/winners/?${new URLSearchParams({ q: f.firm })}`}>
+              <a href={`/winners/?${new URLSearchParams({ q: f.firm })}`} title={f.firm}>
                 <span>{f.firm}</span>
                 <span class="bar"><i style={`width:${(f.n / b.list[0].n) * 100}%`}></i></span>
                 <b>{f.n}</b>

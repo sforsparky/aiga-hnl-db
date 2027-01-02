@@ -12,8 +12,8 @@ const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/world/*
   <section class="world wrap">
     <span class="tile"><Image src={pictures[`../assets/world/${pic.image}.jpg`].default} alt={pic.shows ?? news} width={960} loading="lazy" /></span>
     <div>
-      <h2>Meanwhile, in Design</h2>
-      <h3>{news}</h3>
+      <p class="eyebrow">Meanwhile, in Design</p>
+      <h2>{news}</h2>
       <p>{note}</p>
       <a class="more" href={`https://en.wikipedia.org/wiki/${page}`} target="_blank" rel="noopener">Read More on Wikipedia</a>
       <p class="credit">{pic.shows && `${pic.shows}. `}<a href={pic.source} rel="noopener">Photo</a> by {pic.by}, {pic.terms ? <a href={pic.terms} rel="license noopener">{pic.license}</a> : pic.license}. Cropped and recolored.</p>

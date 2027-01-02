@@ -50,12 +50,16 @@ const { width, height } = await sharp(`public/books/${year}/1.webp`).metadata();
 </script>
 
 <style is:global>
-  .reader { --h: max(260px, 100dvh - 300px); --w: min((100vw - 2 * var(--gutter) - 40px) / 2, var(--h) * var(--ratio)); padding: 24px 0 40px; overflow-x: clip; }
+  .reader { --h: max(260px, 100dvh - 300px); --w: min((100vw - 2 * var(--gutter) - 40px) / 2, var(--h) * var(--ratio)); padding: 24px 0 40px; overflow-x: clip; } /* 100vw, not 100%: --w is used in height: calc() too */
   @keyframes arrive { from { opacity: 0; } }
-  .lifted :is(.mast, .reader .top, .turner, footer) { animation: arrive 500ms var(--out) backwards; }
-  .lowering :is(.mast, .reader .top, .turner, .stack, footer) { opacity: 0; transition: opacity 380ms var(--out); pointer-events: none; }
+  .lowering :is(.mast, .reader .top, .turner, .stack, footer) { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lifted :is(.mast, .reader .top, .turner, footer) { animation: arrive 500ms var(--out) backwards; }
+    .lowering :is(.mast, .reader .top, .turner, .stack, footer) { transition: opacity 380ms var(--out); }
+  }
   .reader .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; width: min(100% - 2 * var(--gutter), var(--page-wide)); margin-inline: auto; }
-  .reader h1 { font: 400 48px/1 var(--tall); margin: 4px 0 6px; white-space: nowrap; filter: none; } /* one line even before its font loads, so the book below never shifts */
+  .reader .top > div { min-width: 0; }
+  .reader h1 { font: 400 clamp(32px, 6vw, 48px)/1 var(--tall); margin: 4px 0 6px; min-width: 0; text-wrap: balance; filter: none; }
   .reader .top p { margin: 0; font-size: var(--text-md); }
   .reader .top .eyebrow { font-size: var(--text-xs); }
   .reader .ways { display: flex; gap: 22px; }
@@ -79,21 +83,26 @@ const { width, height } = await sharp(`public/books/${year}/1.webp`).metadata();
   .leaf canvas { position: absolute; inset: 0; width: calc(100% + 0.6px); height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: brightness(calc(1 - var(--dark, 0))); }
   .leaf .back { transform: rotateY(180deg); }
   /* a plain toolbar: every control the same height, ruled off from the next */
-  .turner { display: grid; grid-template-columns: auto auto 1fr auto auto; width: min(100% - 2 * var(--gutter), 640px); margin-inline: auto; border: 1px solid var(--faint); background: var(--field); font-size: var(--text-md); }
+  .turner { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; width: min(100% - 2 * var(--gutter), 640px); margin-inline: auto; border: 1px solid var(--faint); background: var(--field); font-size: var(--text-md); }
   .reader:not(.ready) .turner { visibility: hidden; }
   .turner button { min-height: 46px; padding-inline: clamp(9px, 2.6vw, 20px); }
-  .turner :is(.first-one, .back-one) { border-right: 1px solid var(--faint); }
-  .turner :is(.on-one, .last-one) { border-left: 1px solid var(--faint); }
+  .turner :is(.first-one, .back-one) { border-inline-end: 1px solid var(--faint); }
+  .turner :is(.on-one, .last-one) { border-inline-start: 1px solid var(--faint); }
   .turner button:disabled { color: #6b675f; cursor: default; opacity: 1; }
   @media (hover: hover) { .turner button:not(:disabled):hover { background: var(--hot); color: var(--bg); } }
   .turner :focus-visible { outline-offset: -2px; }
-  .turner form { display: flex; align-items: center; justify-content: center; gap: 0.6ch; color: var(--dim); white-space: nowrap; }
+  .turner form { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4ch 0.6ch; min-width: 0; color: var(--dim); }
   .turner label { display: flex; align-items: center; }
-  .turner .number { width: 6.5ch; height: 30px; margin-left: 1ch; padding: 0; border: 1px solid var(--dim); border-radius: 0; background: var(--bg); color: var(--bone); font: 400 16px/1 var(--mono); text-align: center; } /* 16px, or iPhones zoom in on it */
+  .turner .number { width: 6.5ch; min-height: 30px; margin-inline-start: 1ch; padding: 2px 0; border: 1px solid var(--dim); border-radius: 0; background: var(--bg); color: var(--bone); font: 400 16px/1 var(--mono); text-align: center; } /* 16px, or iPhones zoom in on it */
   .turner .place { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 0; padding-inline: 12px; border: 0; border-radius: 0; border-top: 1px solid var(--faint); background: linear-gradient(var(--dim) 0 0) center / calc(100% - 24px) 2px no-repeat; cursor: pointer; }
   .turner .place::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 20px; border: 0; border-radius: 0; background: var(--hot); }
   .turner .place::-moz-range-thumb { width: 12px; height: 20px; border: 0; border-radius: 0; background: var(--hot); }
-  @media (max-width: 480px) { .turner label { font-size: 0; } }
+  @media (max-width: 480px) {
+    .turner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .turner form { grid-column: 1 / -1; padding: 8px; border-block: 1px solid var(--faint); }
+    .turner :is(.first-one, .on-one) { border-inline-start: 0; border-inline-end: 1px solid var(--faint); }
+    .turner :is(.back-one, .last-one) { border-inline-start: 0; border-inline-end: 0; }
+  }
   @media (max-width: 900px) and (orientation: portrait) { .stage { clip-path: inset(-80px calc(50% - var(--w) / 2)); } .reader { --w: min(100vw - 2 * var(--gutter), var(--h) * var(--ratio)); } .stack { visibility: hidden; } }
   @media (max-height: 500px) { .reader { --h: calc(100dvh - 60px); } .reader { padding-top: 10px; } .stage { padding-block: 12px; } }
 </style>
