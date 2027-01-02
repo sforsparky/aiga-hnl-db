@@ -34,7 +34,7 @@ const hasClient = list.some((r) => r.c), hasPrinter = list.some((r) => r.p);
             <td class="t">{r.t}{r.n && <small>{r.n}</small>}
               {r.team && (
                 <details class="team">
-                  <summary>Team<span class="vh"> for {r.t}</span></summary>
+                  <summary>Team ({r.team.length})<span class="vh"> for {r.t}</span></summary>
                   <dl>{r.team.map(([role, names]) => <div><dt>{role}</dt><dd>{names}</dd></div>)}</dl>
                 </details>
               )}

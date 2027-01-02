@@ -159,6 +159,7 @@ const KINDS = ['Memory or Story', 'Photo', 'Poster or Printed Piece', 'Winners L
       e.preventDefault();
       if (!sent.hidden) again();
       if (a.dataset.kind) { kind.value = a.dataset.kind; ask(); }
+      if (a.dataset.year) year.value = a.dataset.year;
       dialog.showModal();
     });
     done.addEventListener('click', (e) => { e.preventDefault(); dialog.close(); });

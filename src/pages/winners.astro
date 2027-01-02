@@ -28,7 +28,7 @@ const found = shows.filter((s) => s.list.length).length;
     </div>
     <p class="dim count" id="count" aria-live="polite"></p>
     {shows.toReversed().map((s) => <Show {...s} />)}
-    <p id="none" hidden>No award matches that. Try a studio, a client or a printer.</p>
+    <p id="none" hidden>No award matches that. Try a studio, a client or a printer. <button type="button" class="btn outline" id="clear-filters">Clear Filters</button></p>
   </Band>
 </Base>
 
@@ -45,6 +45,7 @@ const found = shows.filter((s) => s.list.length).length;
   function apply() {
     const term = fold(q.value.trim()), narrowed = term !== '' || tier !== 'all';
     let shown = 0;
+    const years: number[] = [];
     for (const sec of shows) {
       let hits = 0;
       for (const tr of sec.querySelectorAll<HTMLElement>('tbody tr')) {
@@ -54,20 +55,37 @@ const found = shows.filter((s) => s.list.length).length;
         if (team) team.open = term !== '' && fold(team.querySelector('dl')!.textContent!).includes(term);
       }
       sec.hidden = narrowed && !hits;
+      if (hits) years.push(Number(sec.querySelector('h3 a')?.textContent?.trim()));
       shown += hits;
     }
     one('#none').hidden = shown > 0;
-    one('#count').textContent = `${shown} of ${total} awards`;
+    const valid = years.filter(Number.isFinite);
+    const range = valid.length > 1 ? ` across ${valid.length} shows (${Math.min(...valid)}–${Math.max(...valid)})` : valid.length === 1 ? ` in ${valid[0]}` : '';
+    one('#count').textContent = `${shown} of ${total} awards${narrowed ? range : ''}`;
     for (const b of tiers) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
   }
-  for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; apply(); });
-  q.addEventListener('input', () => {
+  const syncUrl = () => {
+    const params = new URLSearchParams();
     const term = q.value.trim();
-    history.replaceState(null, '', term ? `?${new URLSearchParams({ q: term })}` : location.pathname);
-    apply();
-  });
-  q.value = new URLSearchParams(location.search).get('q') ?? '';
+    if (term) params.set('q', term);
+    if (tier !== 'all') params.set('tier', tier);
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  };
+  for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; syncUrl(); apply(); });
+  one('#clear-filters').addEventListener('click', () => { q.value = ''; tier = 'all'; syncUrl(); apply(); q.focus(); });
+  q.addEventListener('input', () => { syncUrl(); apply(); });
+  const initial = new URLSearchParams(location.search);
+  q.value = initial.get('q') ?? '';
+  const initialTier = initial.get('tier');
+  if (initialTier === 'top' || initialTier === 'student') tier = initialTier;
   one('#tools').hidden = false;
   apply();
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ((e.target as Element).closest('input, select, textarea, dialog') || document.querySelector('dialog[open], .mega[open]')) return;
+    e.preventDefault();
+    q.focus();
+  });
   lift(); // last, once the page has its full height
 </script>
