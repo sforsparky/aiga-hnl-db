@@ -45,6 +45,7 @@ const found = shows.filter((s) => s.list.length).length;
   function apply() {
     const term = fold(q.value.trim()), narrowed = term !== '' || tier !== 'all';
     let shown = 0;
+    const years: number[] = [];
     for (const sec of shows) {
       let hits = 0;
       for (const tr of sec.querySelectorAll<HTMLElement>('tbody tr')) {
@@ -54,10 +55,13 @@ const found = shows.filter((s) => s.list.length).length;
         if (team) team.open = term !== '' && fold(team.querySelector('dl')!.textContent!).includes(term);
       }
       sec.hidden = narrowed && !hits;
+      if (hits) years.push(Number(sec.querySelector('h3 a')?.textContent?.trim()));
       shown += hits;
     }
     one('#none').hidden = shown > 0;
-    one('#count').textContent = `${shown} of ${total} awards`;
+    const valid = years.filter(Number.isFinite);
+    const range = valid.length > 1 ? ` across ${valid.length} shows (${Math.min(...valid)}–${Math.max(...valid)})` : valid.length === 1 ? ` in ${valid[0]}` : '';
+    one('#count').textContent = `${shown} of ${total} awards${narrowed ? range : ''}`;
     for (const b of tiers) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
   }
   const syncUrl = () => {
