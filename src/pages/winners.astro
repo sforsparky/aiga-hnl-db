@@ -60,13 +60,20 @@ const found = shows.filter((s) => s.list.length).length;
     one('#count').textContent = `${shown} of ${total} awards`;
     for (const b of tiers) b.setAttribute('aria-pressed', String(b.dataset.tier === tier));
   }
-  for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; apply(); });
-  q.addEventListener('input', () => {
+  const syncUrl = () => {
+    const params = new URLSearchParams();
     const term = q.value.trim();
-    history.replaceState(null, '', term ? `?${new URLSearchParams({ q: term })}` : location.pathname);
-    apply();
-  });
-  q.value = new URLSearchParams(location.search).get('q') ?? '';
+    if (term) params.set('q', term);
+    if (tier !== 'all') params.set('tier', tier);
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  };
+  for (const b of tiers) b.addEventListener('click', () => { tier = b.dataset.tier!; syncUrl(); apply(); });
+  q.addEventListener('input', () => { syncUrl(); apply(); });
+  const initial = new URLSearchParams(location.search);
+  q.value = initial.get('q') ?? '';
+  const initialTier = initial.get('tier');
+  if (initialTier === 'top' || initialTier === 'student') tier = initialTier;
   one('#tools').hidden = false;
   apply();
   lift(); // last, once the page has its full height
